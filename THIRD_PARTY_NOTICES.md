@@ -38,3 +38,9 @@ Individual upstream font license sources (checked 2026-11-17):
 React / React DOM: MIT. Vite and its React plugin: MIT. TypeScript: Apache-2.0. Type packages: MIT. Playwright: Apache-2.0 (development verification only). Exact installed versions and transitive licenses are recorded in `docs/audit/dependency-licenses.md`; full notice text is retained in dependency LICENSE files and `package-lock.json` fixes the resolved tree. No Finder state library is needed for Phase 1.
 
 Complete runtime license/copyright text is distributed in `public/licenses/runtime.txt`, copied to `dist/licenses/runtime.txt` by Vite.
+
+## Independently implemented Finder (Phase 2–3)
+
+The user accepted the hardware on 2026-11-17 and authorized continuation. `src/finder/` is a new DOM implementation, not an emulator or an import of GE97/system1.css. `PixelIcon.tsx` contains independently drawn 32×32 monochrome geometric disk/folder/document/trash/apple icons. Apple logo/trademark rights remain with Apple Inc.; no affiliation is implied. The interface uses locally installed system fonts; no original Chicago font, Apple ROM, system executable, third-party icon pack, or GE97 artwork is distributed.
+
+Personal text, original image files and linked blog pages come from the audited user-provided website. Empty projects/photos collections remain empty. Original content is retained under `public/legacy` and remains subject to its original rights.

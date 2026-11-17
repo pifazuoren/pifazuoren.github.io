@@ -1,6 +1,6 @@
-# 孙翌 · Macintosh 128K 主页重构
+# 孙翌 · Macintosh 128K 个人主页
 
-当前只完成 **Phase 0–1：旧站保全、独立 2D 机身与空白 CRT**。必须先人工验收外观；Finder、个人内容窗口、Focus View 和上线不在本次交付范围。
+1984 Macintosh 128K 正面 SVG 机身，搭配独立实现的 System 1 风格 DOM Finder。用户已确认机身外观；主页仅显示电脑和无文字的放大图标，所有个人内容放在屏幕内。
 
 ## 本地运行
 
@@ -11,48 +11,60 @@ npm ci
 npm run dev
 ```
 
-- 机身：<http://127.0.0.1:5173/>
-- 实物对照：<http://127.0.0.1:5173/review.html>
+- 主页：<http://127.0.0.1:5173/>
+- 独立 512×342 Finder 开发页面：<http://127.0.0.1:5173/dev/finder>（开发/本地预览路径，不是 GitHub Pages 已发布路由）
+- 原机照片对照：<http://127.0.0.1:5173/review.html>
 - 完整原站：<http://127.0.0.1:5173/legacy/index.html>
 
+## 操作
+
+- 鼠标双击 Macintosh 软盘，或选中后按 Enter；触屏轻点打开。
+- 打开 About Me、Research、Projects、Photography、Contact、Desk Notes。项目与摄影作品未有原始资料，目录保持为空；简介、研究、兴趣、博客与联系方式来自原站。
+- 拖动标题栏、点击窗口激活置顶、点左上角小框关闭。标题栏聚焦后可用方向键移动，Shift 加速。
+- 机身右下角的图标放大屏幕；右上角返回图标或 Esc 回到机身。窗口状态、位置、选中项与阅读进度在切换时保留。
+- 菜单支持方向键与 Esc；未实现的历史命令为禁用状态。View 的图标/按名称视图只在 Macintosh 窗口活动时可用。
+- 旧 `?open=about,research,interests,contact,blog,notes,wechat,rednote` 参数直接打开新 Finder 内对应内容。
+
+## 验证
+
 ```sh
+node scripts/dependency-licenses.mjs
 npm run build
 npm run verify:preservation
 npm run preview
-node scripts/browser-qa.mjs
+node scripts/finder-qa.mjs
 ```
 
-浏览器验收脚本使用本机 Google Chrome；可用 `CHROME_PATH` 指定另一个 Chromium 可执行文件、`QA_URL` 指定预览地址。输出在 `docs/qa/`，默认预览端口 4173。项目不自动下载浏览器。
+浏览器脚本使用本机 Google Chrome；可通过 `CHROME_PATH` 指定 Chromium 可执行文件、`QA_URL` 指定预览地址。默认预览端口 4173，不自动下载浏览器。当前交互验收产物在 `docs/qa/finder/`；`docs/qa/` 顶层保存 Phase 1 历史截图。旧 `scripts/browser-qa.mjs` 用于 Phase 1 提交的校准页，不适用于已删除外部文字/网格按钮的新首页。
 
-## 机身资产
+## 实现
 
-- `public/hardware/macintosh-128k.svg`：带透明玻璃开孔的原创新 SVG。
-- `scripts/draw-hardware.mjs`：可编辑的独立矢量绘制源。构建时重新生成资产。
-- `src/hardware/geometry.json`：统一 viewBox、共享玻璃裁剪路径、有效光栅装配尺寸；body/bezel 等 bounds 同时用于测量说明，手绘外壳路径仍在绘制脚本内。
-- `MacintoshHardware` / `CRTViewport`：同一 viewBox 等比装配 SVG 与真实 DOM 灰屏，未创建 Finder。
-- 机身外包络 480×680，对应宽高 9.6/13.6；有效光栅 340×227.109375，对应逻辑 512×342。
+- `public/hardware/macintosh-128k.svg` / `scripts/draw-hardware.mjs`：已通过人工外观验收的独立 SVG，无运行时 3D。
+- `src/hardware/geometry.json`：机身、玻璃路径与光栅装配坐标。机身 480×680，宽高 9.6/13.6；有效光栅逻辑 512×342。
+- `MacintoshHardware` / `CRTViewport`：同一装配坐标、ResizeObserver 等比缩放；放大模式保留同一 Finder 子树。
+- `src/finder/`：原创单色图标、菜单、图标打开及有边界的窗口状态。鼠标位移换算为逻辑坐标。
+- `src/content/` / `src/apps/`：原站真实资料、原图与外链。
+- `useReadingProgress`：手机放大采用可读字号，布局变化后保留长文阅读进度。
 
-## 旧站与 Git 历史
+## 原站与历史
 
-原下载目录没有 `.git`，因此完整克隆 `https://github.com/pifazuoren/pifazuoren.github.io.git`，保留全部 16 个原有提交。下载副本的 15 个文件与远程基线逐字节相同，证据见 `docs/audit/local-vs-remote.json`。原下载目录未改动。
+原下载文件夹没有 `.git`，因此完整克隆 `https://github.com/pifazuoren/pifazuoren.github.io.git`，保留全部 16 个原有提交。下载副本的 15 个文件与远程基线逐字节相同，证据在 `docs/audit/local-vs-remote.json`；原下载目录未改动。
 
-- 工作分支：`redesign/macintosh-128k-2d`
-- 原始基线：`720083ec8c703c7b6b3bb90101974a982a3b298a`
-- 本地回滚标签：`archive/pre-macintosh-128k-2d-2026-11-17`
-- 完整原文件：`public/legacy/`，含原首页、博客、图片、外链、CSS 及生成脚本，全部 SHA-256 保留。
-- 构建产物也保留原 `/blog.html`、`/blog/*`、`/TouXiang.png`、`/wechat.jpg`、`/rednote.jpg` 和 CSS URL。原首页可通过 `/legacy/index.html` 访问；原 `?open=about,research,...` 书签自动转到归档并保留查询参数。
+- 分支：`redesign/macintosh-128k-2d`
+- 原站基线：`720083ec8c703c7b6b3bb90101974a982a3b298a`
+- 原站回滚标签：`archive/pre-macintosh-128k-2d-2026-11-17`
+- 已验收机身提交：`f7df579`
+- 完整原文件：`public/legacy/`，全部 SHA256 保留。
+- 构建继续保留 `/blog.html`、`/blog/*`、原图及 CSS URL。旧主页可通过 `/legacy/index.html` 访问。
 
-若只需要查看旧版本，可先确保工作区已保存，再 `git switch main`。回到重构用 `git switch redesign/macintosh-128k-2d`。不要 force-push；本次没有 push、合并或部署。`main` 和回滚标签保留基线，不需要重写任何历史。
+GitHub Pages 用户主页的 `base: '/'` 已配置，构建输出为 `dist/`。本次没有推送、合并或部署；上线需使用构建后的 `dist/`，不能直接把源码当作静态站发布。完整运行时许可与照片 notices 随构建产物保留。
 
-## GitHub Pages 路径
+工作区保存后可用 `git switch main` 查看原站；回到当前实现用 `git switch redesign/macintosh-128k-2d`。机身历史版可在 `f7df579` 查看，不需要重写历史或 force-push。
 
-Vite `base: '/'`，匹配 `pifazuoren.github.io` 用户主页根路径；多页入口包含机身与对照页。`npm run build` 输出 `dist/` 并复制旧资源。最终部署应通过 GitHub Actions 构建并上传该目录。本阶段未添加自动发布 workflow，防止未经外观验收提前替换线上主页。
+## 来源与审计
 
-## 验收与许可
-
-- `docs/PHASE_1_REVIEW.md`：外观偏差、实测结果与停止关卡。
-- `docs/audit/LEGACY_AUDIT.md`：旧站真实资料、外链和迁移清单。
-- `docs/references/research.md`：已观察实物、来源可信度及照片几何校准。
-- `THIRD_PARTY_NOTICES.md`：照片/商标/旧资源/依赖的使用边界。
-
-新站无运行时 3D、第三方字体请求、ROM、iframe 或旧 CSS 机身。旧站资料只保全，不据时间推断新年级，也不虚构论文、项目或摄影作品。
+- `docs/PHASE_2_3_REVIEW.md`：当前交付与浏览器验收。
+- `docs/PHASE_1_REVIEW.md`：历史机身外观验收记录。
+- `docs/audit/LEGACY_AUDIT.md`、`legacy-inventory.json`：原始资料、全外链与字节清单。
+- `docs/references/research.md`：原机照片与尺寸依据。
+- `THIRD_PARTY_NOTICES.md`、`public/licenses/runtime.txt`：素材、商标、字体与软件许可。

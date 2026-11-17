@@ -49,6 +49,6 @@ The user already authorized implementation of Phase 0–1. No additional plan ap
 
 ## Final gate
 
-- [ ] User accepts the hardware appearance (pending; never inferred from automated checks).
+- [x] User accepts the hardware appearance: “可以，不错，继续” (2026-11-17).
 
 Implementation and all requested automated checks complete. No Phase 2 work started. See `docs/PHASE_1_REVIEW.md` and `docs/qa/browser-report.json`.

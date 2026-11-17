@@ -1,11 +1,21 @@
+import { useRef } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useScreenScale } from '../hooks/useScreenScale';
 import { hardware, percentX, percentY } from '../hardware/geometry';
-/** Phase 1: a real DOM surface, no OS or simulated controls. */
-export function CRTViewport({ grid = false }: { grid?: boolean }) {
+/** One mounted desktop, shared between the physical CRT and focus presentation. */
+export function CRTViewport({ grid = false, focused = false, children }: { grid?: boolean; focused?: boolean; children?: ReactNode }) {
   const { raster } = hardware;
-  return <div className="crt-assembly" aria-label={grid ? 'CRT 静态校准网格，512 × 342' : 'CRT 空白灰屏'}>
+  const viewport = useRef<HTMLDivElement>(null);
+  const scale = useScreenScale(viewport, hardware.logical.width, focused);
+  return <div className="crt-assembly" aria-label={children ? 'Macintosh 屏幕' : grid ? 'CRT 静态校准网格，512 × 342' : 'CRT 空白灰屏'}>
     <div className="crt-glass" />
-    <div className={`crt-raster${grid ? ' crt-raster--grid' : ''}`} data-testid="crt-raster"
+    <div ref={viewport} className={`crt-raster${grid ? ' crt-raster--grid' : ''}${children ? ' crt-raster--live' : ''}`} data-testid="crt-raster"
       style={{ left: percentX(raster.x), top: percentY(raster.y), width: percentX(raster.width), height: percentY(raster.height) }}>
+      {children && <div className="finder-scale" style={{
+        width: hardware.logical.width, height: hardware.logical.height,
+        transform: `scale(${scale})`, '--finder-scale': scale,
+        '--finder-content-size': focused && scale < 1 ? `${12 / scale}px` : '12px',
+      } as CSSProperties}>{children}</div>}
       {grid && <svg viewBox="0 0 512 342" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
         <defs><pattern id="calibration-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="currentColor" strokeWidth=".65"/></pattern></defs>
         <rect width="512" height="342" fill="url(#calibration-grid)"/>

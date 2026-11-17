@@ -1,0 +1,415 @@
+/**
+ * Real-browser acceptance for the approved Finder continuation.
+ * Start `npm run preview` separately, then run `node scripts/finder-qa.mjs`.
+ * CHROME_PATH and QA_URL may override the local Chrome and preview URL.
+ * This exercises user actions against the shipped UI; it does not import reducers.
+ */
+import { chromium } from 'playwright';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const out = fileURLToPath(new URL('../docs/qa/finder/', import.meta.url));
+const baseURL = process.env.QA_URL || 'http://127.0.0.1:4173';
+const executablePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const report = { capturedAt: new Date().toISOString(), timezone: 'Asia/Shanghai', baseURL, status: 'running', browser: '', viewports: [], checks: [] };
+await mkdir(out, { recursive: true });
+const browser = await chromium.launch({ executablePath, headless: true });
+report.browser = browser.version();
+let currentPage;
+
+const desktop = page => page.getByTestId('finder-desktop');
+const windowFor = (page, id) => page.getByTestId(`window-${id}`);
+const iconFor = (page, id) => page.getByTestId(`icon-${id}`);
+const contentFor = (page, id) => page.getByTestId(`content-${id}`);
+const closeFor = (page, id) => page.getByTestId(`close-${id}`);
+const titleFor = (page, id) => page.getByTestId(`titlebar-${id}`);
+const near = (actual, expected, tolerance, label) => assert.ok(Math.abs(actual - expected) <= tolerance, `${label}: ${actual} vs ${expected}`);
+
+async function check(name, action) {
+  await action();
+  report.checks.push({ name, status: 'pass' });
+  console.log(`PASS ${name}`);
+}
+
+async function settle(page) {
+  await desktop(page).waitFor({ state: 'visible' });
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map(image => image.decode()));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function shown(page, id) {
+  await windowFor(page, id).waitFor({ state: 'visible' });
+}
+
+async function hidden(page, id) {
+  await windowFor(page, id).waitFor({ state: 'hidden' });
+}
+
+async function metrics(page) {
+  return desktop(page).evaluate(el => {
+    const box = node => {
+      const { x, y, width, height, right, bottom } = node.getBoundingClientRect();
+      return { x, y, width, height, right, bottom };
+    };
+    const r = box(el);
+    const raster = box(document.querySelector('[data-testid="crt-raster"]'));
+    return {
+      viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
+      userAgent: navigator.userAgent,
+      logical: { width: el.offsetWidth, height: el.offsetHeight },
+      desktop: r,
+      raster,
+      scale: { x: r.width / 512, y: r.height / 342 },
+      focused: !!document.querySelector('.focus-mode'),
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      canvasCount: document.querySelectorAll('canvas').length,
+      iframeCount: document.querySelectorAll('iframe').length,
+    };
+  });
+}
+
+async function assertGeometry(page) {
+  const m = await metrics(page);
+  assert.deepEqual(m.logical, { width: 512, height: 342 }, 'Finder keeps its native logical coordinate space');
+  near(m.scale.x, m.scale.y, .0002, 'Finder scales uniformly');
+  near(m.desktop.x, m.raster.x, .15, 'Desktop aligns with CRT x');
+  near(m.desktop.y, m.raster.y, .15, 'Desktop aligns with CRT y');
+  near(m.desktop.width, m.raster.width, .2, 'Desktop fills CRT width');
+  near(m.desktop.height, m.raster.height, .2, 'Desktop fills CRT height');
+  assert.ok(!m.overflow, 'No horizontal page overflow');
+  assert.equal(m.canvasCount, 0, 'No runtime canvas');
+  assert.equal(m.iframeCount, 0, 'No emulator iframe');
+  return m;
+}
+
+async function assertMachineOnlyExterior(page) {
+  const text = await page.evaluate(() => {
+    const finder = document.querySelector('[data-testid="finder-desktop"]');
+    const nodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const visible = [];
+    while (nodes.nextNode()) {
+      const node = nodes.currentNode;
+      const parent = node.parentElement;
+      if (!parent || finder?.contains(parent) || parent.closest('script,style,noscript,svg,[aria-hidden="true"],[hidden]')) continue;
+      const value = node.textContent.trim();
+      if (!value) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rect = range.getBoundingClientRect();
+      const style = getComputedStyle(parent);
+      if (rect.width && rect.height && style.visibility !== 'hidden' && style.display !== 'none') visible.push(value);
+    }
+    return visible;
+  });
+  assert.deepEqual(text, [], 'All visible homepage text belongs inside the Finder screen');
+  assert.equal(await page.locator('.page-header,.page-footer,.exhibit-copy,.review-controls,figcaption').count(), 0, 'Old exterior labels and controls are removed');
+  const control = page.getByRole('button', { name: '放大屏幕', exact: true });
+  assert.equal((await control.innerText()).trim(), '', 'Modern focus control is icon-only');
+  const machine = await page.getByTestId('macintosh').boundingBox();
+  const viewport = page.viewportSize();
+  assert.ok(machine.x >= 0 && machine.y >= 0 && machine.x + machine.width <= viewport.width + .5 && machine.y + machine.height <= viewport.height + .5, 'Complete machine fits the viewport');
+}
+
+async function save(page, filename) {
+  await settle(page);
+  await page.screenshot({ path: `${out}${filename}`, fullPage: false, scale: 'css' });
+}
+
+async function openMenu(page, name) {
+  await page.getByRole('menuitem', { name, exact: true }).click();
+  await page.getByRole('menu', { name: `${name} menu`, exact: true }).waitFor({ state: 'visible' });
+}
+
+async function frameBox(page, id) {
+  const d = await desktop(page).boundingBox();
+  const b = await windowFor(page, id).boundingBox();
+  assert.ok(d && b, `Visible frame ${id}`);
+  const sx = d.width / 512;
+  const sy = d.height / 342;
+  return { x: (b.x - d.x) / sx, y: (b.y - d.y) / sy, width: b.width / sx, height: b.height / sy, desktop: d, scale: sx };
+}
+
+async function dragBy(page, id, dx, dy) {
+  const before = await frameBox(page, id);
+  const title = await titleFor(page, id).boundingBox();
+  const start = { x: title.x + title.width / 2, y: title.y + title.height / 2 };
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x + dx * before.scale, start.y + dy * before.scale, { steps: 8 });
+  await page.mouse.up();
+  const after = await frameBox(page, id);
+  near(after.x - before.x, dx, 1, 'Pointer x delta converted into logical pixels');
+  near(after.y - before.y, dy, 1, 'Pointer y delta converted into logical pixels');
+  return { before, after };
+}
+
+async function dragToOutside(page, id, direction) {
+  const before = await frameBox(page, id);
+  const title = await titleFor(page, id).boundingBox();
+  const size = page.viewportSize();
+  const target = direction === 'top-left'
+    ? { x: Math.max(1, before.desktop.x - 40 * before.scale), y: Math.max(1, before.desktop.y - 40 * before.scale) }
+    : { x: Math.min(size.width - 1, before.desktop.x + before.desktop.width + 80 * before.scale), y: Math.min(size.height - 1, before.desktop.y + before.desktop.height + 80 * before.scale) };
+  await page.mouse.move(title.x + title.width / 2, title.y + title.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(target.x, target.y, { steps: 12 });
+  await page.mouse.up();
+  const frame = await frameBox(page, id);
+  assert.ok(frame.x >= -.1 && frame.y >= 19.9 && frame.x + frame.width <= 512.1 && frame.y + frame.height <= 342.1, 'Dragged window remains fully inside desktop below menu');
+  if (direction === 'top-left') {
+    near(frame.x, 0, .2, 'Left edge clamp');
+    near(frame.y, 20, .2, 'Top edge preserves menu');
+  } else {
+    near(frame.x + frame.width, 512, .2, 'Right edge clamp');
+    near(frame.y + frame.height, 342, .2, 'Bottom edge clamp');
+  }
+  return frame;
+}
+
+async function sameNode(locator, handle, label) {
+  assert.ok(await locator.evaluate((node, original) => node === original, handle), label);
+}
+
+async function desktopBehavior(page, entry) {
+  await check('Desktop double-click opens Macintosh and genuine About content', async () => {
+    await iconFor(page, 'macintosh').dblclick();
+    await shown(page, 'macintosh');
+    assert.equal(await windowFor(page, 'macintosh').getAttribute('aria-label'), 'Macintosh');
+    await iconFor(page, 'about').dblclick();
+    await shown(page, 'about');
+    assert.ok((await contentFor(page, 'about').innerText()).includes('I come from Pudong, Shanghai.'));
+  });
+  await check('Activating an exposed older titlebar raises it; closing restores the remaining window', async () => {
+    const title = await titleFor(page, 'macintosh').boundingBox();
+    const m = await metrics(page);
+    // The upper three logical pixels stay exposed behind the staggered About window.
+    await page.mouse.click(title.x + title.width / 2, title.y + 3 * m.scale.y);
+    assert.equal(await windowFor(page, 'macintosh').getAttribute('data-active'), 'true');
+    const z = await page.locator('[data-window-id="macintosh"],[data-window-id="about"]').evaluateAll(nodes => Object.fromEntries(nodes.map(node => [node.dataset.windowId, Number(getComputedStyle(node).zIndex)])));
+    assert.ok(z.macintosh > z.about, 'Active Macintosh window is above About');
+    await closeFor(page, 'macintosh').click();
+    await hidden(page, 'macintosh');
+    assert.equal(await windowFor(page, 'about').getAttribute('data-active'), 'true');
+    await closeFor(page, 'about').click();
+    await hidden(page, 'about');
+    await page.waitForFunction(() => document.activeElement?.matches('[data-testid="icon-macintosh"]'));
+    assert.equal(await page.locator('[data-window-id]:not([hidden])').count(), 0, 'Last window is closed');
+    assert.ok(await iconFor(page, 'macintosh').isVisible(), 'Closing the last window focuses a visible desktop icon');
+  });
+  await check('File Open/Close and keyboard Enter perform real window actions', async () => {
+    await iconFor(page, 'macintosh').dblclick();
+    await shown(page, 'macintosh');
+    await iconFor(page, 'about').click();
+    await hidden(page, 'about');
+    await openMenu(page, 'File');
+    await page.getByRole('menu', { name: 'File menu' }).getByRole('menuitem', { name: 'Open', exact: true }).click();
+    await shown(page, 'about');
+    await openMenu(page, 'File');
+    await page.getByRole('menu', { name: 'File menu' }).getByRole('menuitem', { name: 'Close', exact: true }).click();
+    await hidden(page, 'about');
+    await iconFor(page, 'about').focus();
+    await iconFor(page, 'about').press('Enter');
+    await shown(page, 'about');
+  });
+  await check('Unsupported Edit commands are natively disabled', async () => {
+    await openMenu(page, 'Edit');
+    const items = page.getByRole('menu', { name: 'Edit menu' }).getByRole('menuitem');
+    assert.ok(await items.count() >= 4);
+    assert.ok((await items.evaluateAll(nodes => nodes.map(node => node.disabled))).every(Boolean));
+    await page.keyboard.press('Escape');
+    await page.getByRole('menu', { name: 'Edit menu' }).waitFor({ state: 'hidden' });
+  });
+
+  await save(page, 'desktop-machine-about-1440x900.png');
+  const desktopHandle = await desktop(page).elementHandle();
+  const aboutHandle = await windowFor(page, 'about').elementHandle();
+  await page.getByRole('button', { name: '放大屏幕', exact: true }).click();
+  await page.locator('.focus-mode').waitFor();
+  await settle(page);
+  await sameNode(desktop(page), desktopHandle, 'Entering focus keeps the original desktop DOM node');
+  await sameNode(windowFor(page, 'about'), aboutHandle, 'Entering focus keeps the open About window node');
+  entry.focus = await assertGeometry(page);
+  await save(page, 'desktop-focus-1440x900.png');
+  await closeFor(page, 'about').click();
+  await iconFor(page, 'notes').dblclick();
+  await shown(page, 'notes');
+  const notesHandle = await contentFor(page, 'notes').elementHandle();
+
+  await check('Focus/return preserves the same window and document reading position', async () => {
+    const scrollable = await contentFor(page, 'notes').evaluate(el => ({ maximum: el.scrollHeight - el.clientHeight, top: el.scrollTop }));
+    assert.ok(scrollable.maximum >= 40, 'Real Desk Notes content scrolls');
+    await contentFor(page, 'notes').hover();
+    await page.mouse.wheel(0, Math.min(80, scrollable.maximum));
+    await page.waitForFunction(() => document.querySelector('[data-testid="content-notes"]').scrollTop > 0);
+    const scrollTop = await contentFor(page, 'notes').evaluate(el => el.scrollTop);
+    await page.getByRole('button', { name: '返回机身', exact: true }).click();
+    await page.locator('.focus-mode').waitFor({ state: 'hidden' });
+    await settle(page);
+    await sameNode(desktop(page), desktopHandle, 'Returning to hardware keeps the desktop node');
+    await sameNode(contentFor(page, 'notes'), notesHandle, 'Returning to hardware keeps the document node');
+    near(await contentFor(page, 'notes').evaluate(el => el.scrollTop), scrollTop, 1, 'Hardware mode preserves scroll position');
+    await page.getByRole('button', { name: '放大屏幕', exact: true }).click();
+    await settle(page);
+    near(await contentFor(page, 'notes').evaluate(el => el.scrollTop), scrollTop, 1, 'Re-entering focus preserves scroll position');
+    entry.preservedScrollTop = scrollTop;
+    await page.getByRole('button', { name: '返回机身', exact: true }).click();
+    await settle(page);
+  });
+  await check('Hardware pointer scaling and all four window boundaries', async () => {
+    entry.hardwareDrag = await dragBy(page, 'notes', 12, 10);
+    entry.topLeftClamp = await dragToOutside(page, 'notes', 'top-left');
+    entry.bottomRightClamp = await dragToOutside(page, 'notes', 'bottom-right');
+  });
+  await check('Focus pointer scaling, live resize, and Escape return preserve the desktop', async () => {
+    await page.getByRole('button', { name: '放大屏幕', exact: true }).click();
+    await settle(page);
+    entry.focusDrag = await dragBy(page, 'notes', -15, -10);
+    const before = await frameBox(page, 'notes');
+    await page.setViewportSize({ width: 1000, height: 760 });
+    await settle(page);
+    const after = await frameBox(page, 'notes');
+    near(after.x, before.x, .2, 'Viewport resize preserves logical window x');
+    near(after.y, before.y, .2, 'Viewport resize preserves logical window y');
+    await sameNode(desktop(page), desktopHandle, 'Resize keeps the desktop node');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await settle(page);
+    await page.keyboard.press('Escape');
+    await page.locator('.focus-mode').waitFor({ state: 'hidden' });
+    await sameNode(desktop(page), desktopHandle, 'Escape returns to the same hardware desktop');
+    await assertGeometry(page);
+  });
+}
+
+async function mobileReadingRoundTrip(page) {
+  await iconFor(page, 'notes').tap();
+  await shown(page, 'notes');
+  await settle(page);
+  const content = contentFor(page, 'notes');
+  const handle = await content.elementHandle();
+  const reading = () => content.evaluate(el => {
+    const maximum = Math.max(0, el.scrollHeight - el.clientHeight);
+    return { top: el.scrollTop, maximum, progress: maximum ? el.scrollTop / maximum : 0 };
+  });
+  const positions = [];
+  for (const [name, progress] of [['bottom', 1], ['middle', .45]]) {
+    // Establish a real scroll position, then exercise both actual touch controls.
+    // No state hook or reducer is imported: assertions observe the rendered document.
+    assert.ok((await reading()).maximum > 40, 'Mobile focus Notes has genuine overflow');
+    await content.evaluate((el, fraction) => { el.scrollTop = (el.scrollHeight - el.clientHeight) * fraction; }, progress);
+    await settle(page);
+    const before = await reading();
+    near(before.progress, progress, .01, `Mobile Notes ${name} starting position`);
+    await page.getByRole('button', { name: '返回机身', exact: true }).tap();
+    await page.locator('.focus-mode').waitFor({ state: 'hidden' });
+    await settle(page);
+    await sameNode(content, handle, `Mobile Notes ${name} keeps document node in hardware`);
+    const hardware = await reading();
+    assert.ok(hardware.maximum > 0, 'Notes remains scrollable at hardware type size');
+    near(hardware.progress, before.progress, .02, `Mobile Notes ${name} reading progress after font reflow`);
+    await page.getByRole('button', { name: '放大屏幕', exact: true }).tap();
+    await page.locator('.focus-mode').waitFor();
+    await settle(page);
+    await sameNode(content, handle, `Mobile Notes ${name} keeps document node on focus return`);
+    const restored = await reading();
+    near(restored.progress, before.progress, .02, `Mobile Notes ${name} reading progress on focus return`);
+    // Browser scrollTop quantizes in the smaller intermediate layout; allow one
+    // such pixel transferred back into the original layout, not a reset/clamp.
+    const roundingTolerance = Math.max(2, Math.ceil(before.maximum / hardware.maximum));
+    near(restored.top, before.top, roundingTolerance, `Mobile Notes ${name} original-layout scrollTop`);
+    positions.push({ name, before, hardware, restored, roundingTolerance });
+  }
+  await closeFor(page, 'notes').tap();
+  await hidden(page, 'notes');
+  await closeFor(page, 'macintosh').tap();
+  await hidden(page, 'macintosh');
+  await page.waitForFunction(() => document.activeElement?.matches('[data-testid="icon-macintosh"]'));
+  assert.equal(await page.locator('[data-window-id]:not([hidden])').count(), 0, 'Touch closes the final window');
+  assert.ok(await iconFor(page, 'macintosh').isVisible(), 'Touch close returns keyboard focus to visible Macintosh icon');
+  report.checks.push({ name: 'Mobile Notes bottom/middle reading survives focus → hardware → focus; final close restores desktop focus', status: 'pass', positions });
+}
+
+async function smallerViewportBehavior(page, name, width, height) {
+  const touch = name === 'mobile';
+  if (touch) await iconFor(page, 'macintosh').tap();
+  else await iconFor(page, 'macintosh').dblclick();
+  await shown(page, 'macintosh');
+  const desktopHandle = await desktop(page).elementHandle();
+  await page.getByRole('button', { name: '放大屏幕', exact: true })[touch ? 'tap' : 'click']();
+  await page.locator('.focus-mode').waitFor();
+  await settle(page);
+  await sameNode(desktop(page), desktopHandle, `${name} focus preserves desktop node`);
+  if (touch) await iconFor(page, 'about').tap();
+  else { await iconFor(page, 'about').focus(); await iconFor(page, 'about').press('Enter'); }
+  await shown(page, 'about');
+  const m = await assertGeometry(page);
+  await save(page, `${name}-focus-${width}x${height}.png`);
+  if (touch) await closeFor(page, 'about').tap();
+  else await closeFor(page, 'about').click();
+  await hidden(page, 'about');
+  if (touch) await mobileReadingRoundTrip(page);
+  if (touch) await page.getByRole('button', { name: '返回机身', exact: true }).tap();
+  else await page.keyboard.press('Escape');
+  await page.locator('.focus-mode').waitFor({ state: 'hidden' });
+  await sameNode(desktop(page), desktopHandle, `${name} return preserves desktop node`);
+  report.checks.push({ name: `${name}: ${touch ? 'single-touch' : 'keyboard'} open, close and focus return`, status: 'pass' });
+  return m;
+}
+
+try {
+  for (const [name, width, height] of [['desktop', 1440, 900], ['laptop', 1280, 800], ['mobile', 390, 844]]) {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: name === 'mobile', hasTouch: name === 'mobile', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    currentPage = page;
+    page.setDefaultTimeout(10000);
+    const errors = [], failedRequests = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(`${message.text()} at ${message.location().url}`); });
+    page.on('requestfailed', request => failedRequests.push({ url: request.url(), failure: request.failure() }));
+    page.on('response', response => { if (response.status() >= 400) failedRequests.push({ url: response.url(), status: response.status() }); });
+    const entry = { name, viewport: { width, height }, errors, failedRequests };
+    report.viewports.push(entry);
+    await page.goto(baseURL, { waitUntil: 'networkidle' });
+    await settle(page);
+    entry.hardware = await assertGeometry(page);
+    await assertMachineOnlyExterior(page);
+    await save(page, `${name}-machine-${width}x${height}.png`);
+    if (name === 'desktop') await desktopBehavior(page, entry);
+    else entry.focus = await smallerViewportBehavior(page, name, width, height);
+
+    if (name === 'desktop') {
+      await check('Old open parameters and blog alias open the corresponding Finder content', async () => {
+        for (const [query, ids] of [['about,contact', ['about', 'contact']], ['notes,wechat,rednote', ['notes', 'wechat', 'rednote']], ['blog,interests', ['notes', 'interests']]]) {
+          await page.goto(`${baseURL}/?open=${query}`, { waitUntil: 'networkidle' });
+          await settle(page);
+          assert.equal(new URL(page.url()).pathname, '/', 'Old bookmarks stay in the new homepage');
+          for (const id of ids) await shown(page, id);
+          if (ids.includes('contact')) {
+            assert.equal(await contentFor(page, 'contact').locator('a[href="https://github.com/pifazuoren"]').count(), 1);
+            assert.equal(await contentFor(page, 'contact').locator('a[href="mailto:lalegebo@gmail.com"]').count(), 1);
+          }
+        }
+      });
+    }
+    assert.deepEqual(errors, [], `${name} has no browser console errors`);
+    assert.deepEqual(failedRequests, [], `${name} has no failed page resources`);
+    await context.close();
+    currentPage = undefined;
+  }
+  report.status = 'passed';
+} catch (error) {
+  report.status = 'failed';
+  report.failure = { message: error.message, stack: error.stack };
+  if (currentPage && !currentPage.isClosed()) {
+    await currentPage.screenshot({ path: `${out}failure.png`, fullPage: false, scale: 'css' }).catch(() => {});
+  }
+  process.exitCode = 1;
+  console.error(error);
+} finally {
+  await writeFile(`${out}browser-report.json`, JSON.stringify(report, null, 2) + '\n');
+  await browser.close();
+  console.log(`Finder QA ${report.status}: ${out}browser-report.json`);
+}

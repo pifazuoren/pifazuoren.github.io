@@ -1,18 +1,42 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { MacintoshHardware } from './components/MacintoshHardware';
+import { FinderDesktop } from './finder/FinderDesktop';
+import { useReadingProgress } from './hooks/useReadingProgress';
+
+const initialOpen = new URLSearchParams(window.location.search).get('open')
+  ?.split(',').map(key => key.trim().toLowerCase()).map(key => key === 'blog' ? 'notes' : key) ?? [];
+
 export default function App() {
-  const [grid, setGrid] = useState(false);
-  return <>
-    <a className="skip-link" href="#machine">跳到机身</a>
-    <header className="page-header">
-      <a className="identity" href="/legacy/index.html" aria-label="孙翌，查看原站"><span className="identity-mark">SY</span><span>孙翌<span className="identity-sub">PERSONAL ARCHIVE</span></span></a>
-      <a className="archive-link" href="/legacy/index.html">原站资料 <span aria-hidden="true">↗</span></a>
-    </header>
-    <main><section className="exhibit" aria-labelledby="exhibit-title">
-      <div className="exhibit-copy"><p className="eyebrow">JANUARY 24, 1984</p><h1 id="exhibit-title">Macintosh <span>128K</span><span className="title-period">.</span></h1><p className="intro">一切，从一台小小的 Macintosh 开始。</p></div>
-      <figure className="hardware-figure" id="machine"><MacintoshHardware grid={grid}/><figcaption><span>APPLE MACINTOSH</span><span>M0001 · 1984</span></figcaption></figure>
-      <div className="review-controls"><button type="button" onClick={() => setGrid(!grid)} aria-pressed={grid}><span className="grid-icon" aria-hidden="true">▦</span>{grid ? '隐藏校准网格' : '显示校准网格'}</button><a href="/review.html">实物照片对照 <span aria-hidden="true">↗</span></a></div>
-    </section></main>
-    <footer className="page-footer"><span className="phase-label"><i aria-hidden="true"/>外观样机 · 等待验收</span><span className="footer-note">此刻，先让时间停在 1984。</span></footer>
-  </>;
+  const [focused, setFocused] = useState(false);
+  const control = useRef<HTMLButtonElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const captureReadingProgress = useReadingProgress(stage, focused);
+  const changeFocus = useCallback((next: boolean) => {
+    captureReadingProgress();
+    setFocused(next);
+  }, [captureReadingProgress]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && focused) {
+        changeFocus(false);
+        control.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [focused, changeFocus]);
+
+  return <main className={`homepage${focused ? ' focus-mode' : ''}`} aria-label="孙翌的 Macintosh 个人主页">
+    <div className="machine-stage" ref={stage}>
+      <button className="screen-control" ref={control} type="button"
+        aria-label={focused ? '返回机身' : '放大屏幕'} title={focused ? '返回机身 · Esc' : '放大屏幕'}
+        aria-pressed={focused} onClick={() => changeFocus(!focused)}>
+        {focused ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg>}
+      </button>
+      <MacintoshHardware focused={focused}>
+        <FinderDesktop initialOpen={initialOpen}/>
+      </MacintoshHardware>
+    </div>
+  </main>;
 }

@@ -1,7 +1,8 @@
 import { useId } from 'react';
+import type { ReactNode } from 'react';
 import { CRTViewport } from './CRTViewport';
 import { hardware } from '../hardware/geometry';
-export function MacintoshHardware({ grid = false }: { grid?: boolean }) {
+export function MacintoshHardware({ grid = false, focused = false, children }: { grid?: boolean; focused?: boolean; children?: ReactNode }) {
   const clipId = `crt-${useId().replaceAll(':', '')}`;
   const { width, height } = hardware.viewBox;
   const cx = hardware.glass.x + hardware.glass.width / 2;
@@ -13,7 +14,7 @@ export function MacintoshHardware({ grid = false }: { grid?: boolean }) {
     <svg className="geometry-defs" width="0" height="0" aria-hidden="true"><defs>
       <clipPath id={clipId} clipPathUnits="objectBoundingBox"><path d={hardware.glassPath} transform={glassTransform}/></clipPath>
     </defs></svg>
-    <div className="crt-mask" style={{ clipPath: `url(#${clipId})` }}><CRTViewport grid={grid}/></div>
+    <div className="crt-mask" style={{ clipPath: `url(#${clipId})` }}><CRTViewport grid={grid} focused={focused}>{children}</CRTViewport></div>
     <img className="hardware-shell" src="/hardware/macintosh-128k.svg" width={width} height={height}
       alt="1984 Macintosh 128K 正面机身：米灰色外壳、深斜面 CRT、右侧软驱、左下彩虹徽标及后缩底座" draggable="false"/>
   </div>;

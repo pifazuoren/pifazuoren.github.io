@@ -1,0 +1,44 @@
+[
+  {
+    "file": "desktop-focus-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "bc0769628d0628a23389de703941df0b70ddcbd03047497968e6c682a6ecb4ea"
+  },
+  {
+    "file": "desktop-machine-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "40ea41c3f4852ec8fbdfb12edce74b48fd7303e852fe46428142a8e2744b1d8d"
+  },
+  {
+    "file": "desktop-machine-about-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "7e8144dfc8966dcf562e6b55944a72922aae60054be4774cda48a250b4ac730f"
+  },
+  {
+    "file": "laptop-focus-1280x800.png",
+    "width": 1280,
+    "height": 800,
+    "sha256": "6ad1538b41edd3ee496827c5d861be436eefae2390e773a6f563364701d3d077"
+  },
+  {
+    "file": "laptop-machine-1280x800.png",
+    "width": 1280,
+    "height": 800,
+    "sha256": "2e93698e91d922e6a6bf5735cf3144e61df347e21acbdfdb2740a2fc46ab21db"
+  },
+  {
+    "file": "mobile-focus-390x844.png",
+    "width": 390,
+    "height": 844,
+    "sha256": "62a00a0f7990040238ab78f16f4894740a68a5e88e2120f660734c2bf95bf219"
+  },
+  {
+    "file": "mobile-machine-390x844.png",
+    "width": 390,
+    "height": 844,
+    "sha256": "f0cffab8e2d06b13c4a264b29467bfb28ae368f59b7362dd7deb3b853916456f"
+  }
+]
