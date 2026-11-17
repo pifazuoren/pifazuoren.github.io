@@ -1,0 +1,9 @@
+{
+  "viewBox": { "width": 520, "height": 730 },
+  "body": { "x": 20, "y": 18, "width": 480, "height": 680 },
+  "bezel": { "x": 60, "y": 78, "width": 400, "height": 314 },
+  "glass": { "x": 80, "y": 96, "width": 360, "height": 276 },
+  "raster": { "x": 90, "y": 120, "width": 340, "height": 227.109375 },
+  "logical": { "width": 512, "height": 342 },
+  "glassPath": "M 103 100 Q 260 91 417 100 Q 437 101 439 123 Q 444 234 439 345 Q 438 365 418 368 Q 260 377 102 368 Q 82 366 81 345 Q 76 234 81 123 Q 82 102 103 100 Z"
+}

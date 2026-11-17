@@ -1,0 +1,77 @@
+[
+  {
+    "path": "README.md",
+    "local_sha256": "c3b31317fa4815e52e7f8189d1bfbea41311e3034d446916e93840944449c8ea",
+    "matches_remote": true
+  },
+  {
+    "path": "TouXiang.png",
+    "local_sha256": "0871363065780961d8f0a333d054c3cb9596f2f48c26c3fe5f360b4e6681cb53",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/2026-03-20-short-thought-template.html",
+    "local_sha256": "d67dab6cdee655999be3c93fba83e499b9a6a92f058ea8d9079e73abba5f564e",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/2026-03-21-desk-notes-opens.html",
+    "local_sha256": "79c187c4c5a36cf6469e8fac862bb1b46ea5e63512aed03d29f27ff9d87e2059",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/2026-03-21-photo-roll-template.html",
+    "local_sha256": "f0dd7ca6443d347a30fc779133998577fe6f09695d32a20064fb558b7384a30a",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/README.md",
+    "local_sha256": "12c5e50b9306cb581aa46ca82a10f84dd2a9bbfa9660f8868b5795c9f61b7fc3",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/desk-notes.css",
+    "local_sha256": "4918a8e0ef987e00f17d66200fb3c756f8bad100448392e69c2bd8d1617c7836",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/generate-blog.mjs",
+    "local_sha256": "db82c3194b9593b0901d1d9cf9d129f63746fb322569033eed0c6deebe496631",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/post-template.md",
+    "local_sha256": "833be11ab539092d7fb2956aea6a4d969808519b0430c10b9b406c88b76b45bb",
+    "matches_remote": true
+  },
+  {
+    "path": "blog/test.txt",
+    "local_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "matches_remote": true
+  },
+  {
+    "path": "blog.html",
+    "local_sha256": "18fdbf88133d252961e89d38f0ab20cc3fb37e6192c32f6b987ee15411c9198d",
+    "matches_remote": true
+  },
+  {
+    "path": "desk-notes.css",
+    "local_sha256": "4918a8e0ef987e00f17d66200fb3c756f8bad100448392e69c2bd8d1617c7836",
+    "matches_remote": true
+  },
+  {
+    "path": "index.html",
+    "local_sha256": "a96644178cdcd6ed627b0ab6b0da11d069eb2664ee768f5f9b6bdb8f3cfd8600",
+    "matches_remote": true
+  },
+  {
+    "path": "rednote.jpg",
+    "local_sha256": "7733bdecc01d8d058954bd78ddf92fa2ce6cd6d775c375b49ea4917b26e7aab2",
+    "matches_remote": true
+  },
+  {
+    "path": "wechat.jpg",
+    "local_sha256": "321bbaba7b2c43741954dde97434305b89ff69b45f076310bc6ba1a3104f6701",
+    "matches_remote": true
+  }
+]

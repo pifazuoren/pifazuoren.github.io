@@ -1,0 +1,44 @@
+[
+  {
+    "file": "desktop-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "6e5c3c919ab7330067d3f116914f7088d69b78065c7adb8d76fd74a26f3cfcbd"
+  },
+  {
+    "file": "desktop-grid-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "417a9428f712b72c024603eaedab69aabbe17b80af6481eecce70e61c4a4ccea"
+  },
+  {
+    "file": "laptop-1280x800.png",
+    "width": 1280,
+    "height": 800,
+    "sha256": "f04dc542d5a5a3af66399cfec97ab63bab6ebb513474eb6c98302a4ade3f5675"
+  },
+  {
+    "file": "mobile-390x844.png",
+    "width": 390,
+    "height": 844,
+    "sha256": "a4f041bd441f81b3f85fc62089abbc3bd372172fc9918b141ef41fc04e6ea2d6"
+  },
+  {
+    "file": "mobile-grid-dpr2.png",
+    "width": 780,
+    "height": 1688,
+    "sha256": "3f70085224b04a7645ed2920af13228868d02ee5f681ef097eccd3016b318249"
+  },
+  {
+    "file": "mobile-reference-full.png",
+    "width": 390,
+    "height": 2184,
+    "sha256": "20b208ac033705f2a92f9a9a919366bd3fead8a09dbe3967869cac168414e6fe"
+  },
+  {
+    "file": "reference-comparison-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "8b46d498f5e0abda6f5245d95fa3b06a6f2eb3082568ca8d84bb39f438531fab"
+  }
+]

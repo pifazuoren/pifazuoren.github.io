@@ -1,0 +1,205 @@
+{
+  "capturedAt": "2026-11-17T15:09:34.426Z",
+  "timezone": "Asia/Shanghai",
+  "baseURL": "http://127.0.0.1:4173",
+  "browser": "157.0.8103.79",
+  "screenshots": [
+    {
+      "name": "desktop",
+      "filename": "desktop-1440x900.png",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "machine": {
+          "x": 524.109375,
+          "y": 220.296875,
+          "width": 391.765625,
+          "height": 549.96875,
+          "bottom": 770.265625,
+          "right": 915.875
+        },
+        "raster": {
+          "x": 591.90625,
+          "y": 310.6875,
+          "width": 256.140625,
+          "height": 171.09375,
+          "bottom": 481.78125,
+          "right": 848.046875
+        },
+        "shell": {
+          "x": 524.109375,
+          "y": 220.296875,
+          "width": 391.765625,
+          "height": 549.96875,
+          "bottom": 770.265625,
+          "right": 915.875
+        },
+        "scale": {
+          "x": 0.7533954326923077,
+          "y": 0.7533818493150685
+        },
+        "body": {
+          "width": 361.6298076923077,
+          "height": 512.2996575342465,
+          "ratio": 0.7058950799086435
+        },
+        "clip": "url(\"#crt-_r_0_\")",
+        "overflow": false,
+        "runtimeCanvas": 0,
+        "iframeCount": 0,
+        "documentHeight": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "gridToggle": "pass"
+    },
+    {
+      "name": "laptop",
+      "filename": "laptop-1280x800.png",
+      "metrics": {
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "machine": {
+          "x": 479.71875,
+          "y": 220.296875,
+          "width": 320.546875,
+          "height": 449.984375,
+          "bottom": 670.28125,
+          "right": 800.265625
+        },
+        "raster": {
+          "x": 535.1875,
+          "y": 294.265625,
+          "width": 209.578125,
+          "height": 139.984375,
+          "bottom": 434.25,
+          "right": 744.765625
+        },
+        "shell": {
+          "x": 479.71875,
+          "y": 220.296875,
+          "width": 320.546875,
+          "height": 449.984375,
+          "bottom": 670.28125,
+          "right": 800.265625
+        },
+        "scale": {
+          "x": 0.6164362980769231,
+          "y": 0.6164169520547945
+        },
+        "body": {
+          "width": 295.8894230769231,
+          "height": 419.1635273972603,
+          "ratio": 0.7059045068024138
+        },
+        "clip": "url(\"#crt-_r_0_\")",
+        "overflow": false,
+        "runtimeCanvas": 0,
+        "iframeCount": 0,
+        "documentHeight": 800
+      },
+      "errors": [],
+      "failedRequests": [],
+      "gridToggle": "pass"
+    },
+    {
+      "name": "mobile",
+      "filename": "mobile-390x844.png",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "machine": {
+          "x": 21,
+          "y": 209.9375,
+          "width": 348,
+          "height": 488.53125,
+          "bottom": 698.46875,
+          "right": 369
+        },
+        "raster": {
+          "x": 81.21875,
+          "y": 290.234375,
+          "width": 227.53125,
+          "height": 151.984375,
+          "bottom": 442.21875,
+          "right": 308.75
+        },
+        "shell": {
+          "x": 21,
+          "y": 209.9375,
+          "width": 348,
+          "height": 488.53125,
+          "bottom": 698.46875,
+          "right": 369
+        },
+        "scale": {
+          "x": 0.6692307692307692,
+          "y": 0.6692208904109589
+        },
+        "body": {
+          "width": 321.2307692307692,
+          "height": 455.07020547945206,
+          "ratio": 0.7058927729455008
+        },
+        "clip": "url(\"#crt-_r_0_\")",
+        "overflow": false,
+        "runtimeCanvas": 0,
+        "iframeCount": 0,
+        "documentHeight": 844
+      },
+      "errors": [],
+      "failedRequests": [],
+      "gridToggle": "pass"
+    }
+  ],
+  "extraChecks": [
+    {
+      "check": "Mobile DPR 2 touch + reduced motion",
+      "status": "pass"
+    },
+    {
+      "check": "Mobile reference-page alignment",
+      "status": "pass",
+      "bounds": {
+        "box": {
+          "x": 63.21875,
+          "y": 719.3125,
+          "width": 263.546875,
+          "height": 369.96875,
+          "top": 719.3125,
+          "right": 326.765625,
+          "bottom": 1089.28125,
+          "left": 63.21875
+        },
+        "image": {
+          "x": 63.21875,
+          "y": 719.3125,
+          "width": 263.546875,
+          "height": 369.96875,
+          "top": 719.3125,
+          "right": 326.765625,
+          "bottom": 1089.28125,
+          "left": 63.21875
+        },
+        "overflow": false
+      }
+    },
+    {
+      "check": "Original open query redirects and expands legacy panels",
+      "status": "pass",
+      "note": "Legacy remote font CSS stubbed for isolated behavior check; original archive files unchanged."
+    }
+  ]
+}

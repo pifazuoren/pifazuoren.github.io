@@ -1,0 +1,1528 @@
+{
+  "audit_date": "2026-11-17",
+  "source_root": "/Users/pifazuoren/Desktop/life/pifazuoren.github.io-main",
+  "source_has_git": false,
+  "scope": "Read-only downloaded legacy snapshot; source files untouched.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 22,
+      "sha256": "c3b31317fa4815e52e7f8189d1bfbea41311e3034d446916e93840944449c8ea"
+    },
+    {
+      "path": "TouXiang.png",
+      "bytes": 175601,
+      "sha256": "0871363065780961d8f0a333d054c3cb9596f2f48c26c3fe5f360b4e6681cb53"
+    },
+    {
+      "path": "blog/2026-03-20-short-thought-template.html",
+      "bytes": 2557,
+      "sha256": "d67dab6cdee655999be3c93fba83e499b9a6a92f058ea8d9079e73abba5f564e"
+    },
+    {
+      "path": "blog/2026-03-21-desk-notes-opens.html",
+      "bytes": 2692,
+      "sha256": "79c187c4c5a36cf6469e8fac862bb1b46ea5e63512aed03d29f27ff9d87e2059"
+    },
+    {
+      "path": "blog/2026-03-21-photo-roll-template.html",
+      "bytes": 2886,
+      "sha256": "f0dd7ca6443d347a30fc779133998577fe6f09695d32a20064fb558b7384a30a"
+    },
+    {
+      "path": "blog/README.md",
+      "bytes": 1360,
+      "sha256": "12c5e50b9306cb581aa46ca82a10f84dd2a9bbfa9660f8868b5795c9f61b7fc3"
+    },
+    {
+      "path": "blog/desk-notes.css",
+      "bytes": 9387,
+      "sha256": "4918a8e0ef987e00f17d66200fb3c756f8bad100448392e69c2bd8d1617c7836"
+    },
+    {
+      "path": "blog/generate-blog.mjs",
+      "bytes": 16453,
+      "sha256": "db82c3194b9593b0901d1d9cf9d129f63746fb322569033eed0c6deebe496631"
+    },
+    {
+      "path": "blog/post-template.md",
+      "bytes": 586,
+      "sha256": "833be11ab539092d7fb2956aea6a4d969808519b0430c10b9b406c88b76b45bb"
+    },
+    {
+      "path": "blog/test.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "blog.html",
+      "bytes": 4508,
+      "sha256": "18fdbf88133d252961e89d38f0ab20cc3fb37e6192c32f6b987ee15411c9198d"
+    },
+    {
+      "path": "desk-notes.css",
+      "bytes": 9387,
+      "sha256": "4918a8e0ef987e00f17d66200fb3c756f8bad100448392e69c2bd8d1617c7836"
+    },
+    {
+      "path": "index.html",
+      "bytes": 78652,
+      "sha256": "a96644178cdcd6ed627b0ab6b0da11d069eb2664ee768f5f9b6bdb8f3cfd8600"
+    },
+    {
+      "path": "rednote.jpg",
+      "bytes": 218998,
+      "sha256": "7733bdecc01d8d058954bd78ddf92fa2ce6cd6d775c375b49ea4917b26e7aab2"
+    },
+    {
+      "path": "wechat.jpg",
+      "bytes": 210595,
+      "sha256": "321bbaba7b2c43741954dde97434305b89ff69b45f076310bc6ba1a3104f6701"
+    }
+  ],
+  "pages": {
+    "blog/2026-03-20-short-thought-template.html": {
+      "title": "Short Thought Template",
+      "language": "zh-CN",
+      "metadata": [
+        {
+          "line": 4,
+          "charset": "UTF-8"
+        },
+        {
+          "line": 5,
+          "name": "viewport",
+          "content": "width=device-width, initial-scale=1, viewport-fit=cover"
+        },
+        {
+          "line": 7,
+          "name": "description",
+          "content": "Short Thought Template — Desk Notes entry."
+        }
+      ],
+      "links": [
+        {
+          "line": 9,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 10,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.gstatic.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 11,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 15,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./desk-notes.css",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 18,
+          "tag": "a",
+          "attribute": "href",
+          "url": "#content",
+          "label": "Skip to content",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 23,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../index.html",
+          "label": "Home",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 24,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 25,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-21-desk-notes-opens.html",
+          "label": "Latest",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 32,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Back to archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 57,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Open archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 58,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-21-desk-notes-opens.html",
+          "label": "Read opening entry",
+          "rel": null,
+          "aria_label": null
+        }
+      ],
+      "images": [],
+      "visible_text": [
+        {
+          "line": 6,
+          "text": "Short Thought Template"
+        },
+        {
+          "line": 18,
+          "text": "Skip to content"
+        },
+        {
+          "line": 21,
+          "text": "Desk Notes"
+        },
+        {
+          "line": 23,
+          "text": "Home"
+        },
+        {
+          "line": 24,
+          "text": "Archive"
+        },
+        {
+          "line": 25,
+          "text": "Latest"
+        },
+        {
+          "line": 32,
+          "text": "Back to archive"
+        },
+        {
+          "line": 33,
+          "text": "Template"
+        },
+        {
+          "line": 34,
+          "text": "Short Thought Template"
+        },
+        {
+          "line": 36,
+          "text": "2026-03-20"
+        },
+        {
+          "line": 37,
+          "text": "text"
+        },
+        {
+          "line": 38,
+          "text": "template"
+        },
+        {
+          "line": 40,
+          "text": "This is the small-entry format: one idea, one day, a few lines. No need to force completeness."
+        },
+        {
+          "line": 43,
+          "text": "Some entries can stay unfinished on purpose. A notebook is allowed to contain fragments. In fact, the archive becomes more believable when not every piece arrives polished."
+        },
+        {
+          "line": 44,
+          "text": "If a thought later grows into something longer, it can become a separate entry. But the short version should still be allowed to remain here, in its original shape."
+        },
+        {
+          "line": 47,
+          "text": "Starter Prompt"
+        },
+        {
+          "line": 50,
+          "text": "Where was I today?"
+        },
+        {
+          "line": 51,
+          "text": "What small thing stayed in my mind?"
+        },
+        {
+          "line": 52,
+          "text": "Did I photograph it, or only notice it?"
+        },
+        {
+          "line": 57,
+          "text": "Open archive"
+        },
+        {
+          "line": 58,
+          "text": "Read opening entry"
+        }
+      ]
+    },
+    "blog/2026-03-21-desk-notes-opens.html": {
+      "title": "Desk Notes Opens",
+      "language": "zh-CN",
+      "metadata": [
+        {
+          "line": 4,
+          "charset": "UTF-8"
+        },
+        {
+          "line": 5,
+          "name": "viewport",
+          "content": "width=device-width, initial-scale=1, viewport-fit=cover"
+        },
+        {
+          "line": 7,
+          "name": "description",
+          "content": "Desk Notes Opens — Desk Notes entry."
+        }
+      ],
+      "links": [
+        {
+          "line": 9,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 10,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.gstatic.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 11,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 15,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./desk-notes.css",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 18,
+          "tag": "a",
+          "attribute": "href",
+          "url": "#content",
+          "label": "Skip to content",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 23,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../index.html",
+          "label": "Home",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 24,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 25,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-21-desk-notes-opens.html",
+          "label": "Latest",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 26,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-21-photo-roll-template.html",
+          "label": "Next",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 33,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Back to archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 55,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Open archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 56,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-21-photo-roll-template.html",
+          "label": "Open photo template",
+          "rel": null,
+          "aria_label": null
+        }
+      ],
+      "images": [],
+      "visible_text": [
+        {
+          "line": 6,
+          "text": "Desk Notes Opens"
+        },
+        {
+          "line": 18,
+          "text": "Skip to content"
+        },
+        {
+          "line": 21,
+          "text": "Desk Notes"
+        },
+        {
+          "line": 23,
+          "text": "Home"
+        },
+        {
+          "line": 24,
+          "text": "Archive"
+        },
+        {
+          "line": 25,
+          "text": "Latest"
+        },
+        {
+          "line": 26,
+          "text": "Next"
+        },
+        {
+          "line": 33,
+          "text": "Back to archive"
+        },
+        {
+          "line": 34,
+          "text": "Opening Entry"
+        },
+        {
+          "line": 35,
+          "text": "Desk Notes Opens"
+        },
+        {
+          "line": 37,
+          "text": "2026-03-21"
+        },
+        {
+          "line": 38,
+          "text": "note"
+        },
+        {
+          "line": 39,
+          "text": "archive"
+        },
+        {
+          "line": 41,
+          "text": "This is the first page in the archive. The homepage stays compact and stable; small daily material moves here instead."
+        },
+        {
+          "line": 44,
+          "text": "The idea is simple: anything that changes often should live outside the introduction page. Short thoughts, one-day moods, loose observations, and little photo trails fit better in a running archive than in a static profile."
+        },
+        {
+          "line": 45,
+          "text": "This page is intentionally plain. It should feel easy to update, easy to scan later, and calm enough that even tiny entries still look cared for."
+        },
+        {
+          "line": 49,
+          "text": "Filing Rule"
+        },
+        {
+          "line": 51,
+          "text": "One post can be just a paragraph and one image. It does not need to become a full essay to deserve a place here."
+        },
+        {
+          "line": 55,
+          "text": "Open archive"
+        },
+        {
+          "line": 56,
+          "text": "Open photo template"
+        }
+      ]
+    },
+    "blog/2026-03-21-photo-roll-template.html": {
+      "title": "Photo Roll Template",
+      "language": "zh-CN",
+      "metadata": [
+        {
+          "line": 4,
+          "charset": "UTF-8"
+        },
+        {
+          "line": 5,
+          "name": "viewport",
+          "content": "width=device-width, initial-scale=1, viewport-fit=cover"
+        },
+        {
+          "line": 7,
+          "name": "description",
+          "content": "Photo Roll Template — Desk Notes entry."
+        }
+      ],
+      "links": [
+        {
+          "line": 9,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 10,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.gstatic.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 11,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 15,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./desk-notes.css",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 18,
+          "tag": "a",
+          "attribute": "href",
+          "url": "#content",
+          "label": "Skip to content",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 23,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../index.html",
+          "label": "Home",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 24,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 25,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-21-desk-notes-opens.html",
+          "label": "Latest",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 26,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-20-short-thought-template.html",
+          "label": "Next",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 33,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Back to archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 63,
+          "tag": "a",
+          "attribute": "href",
+          "url": "../blog.html",
+          "label": "Open archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 64,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./2026-03-20-short-thought-template.html",
+          "label": "Open short-thought template",
+          "rel": null,
+          "aria_label": null
+        }
+      ],
+      "images": [],
+      "visible_text": [
+        {
+          "line": 6,
+          "text": "Photo Roll Template"
+        },
+        {
+          "line": 18,
+          "text": "Skip to content"
+        },
+        {
+          "line": 21,
+          "text": "Desk Notes"
+        },
+        {
+          "line": 23,
+          "text": "Home"
+        },
+        {
+          "line": 24,
+          "text": "Archive"
+        },
+        {
+          "line": 25,
+          "text": "Latest"
+        },
+        {
+          "line": 26,
+          "text": "Next"
+        },
+        {
+          "line": 33,
+          "text": "Back to archive"
+        },
+        {
+          "line": 34,
+          "text": "Template"
+        },
+        {
+          "line": 35,
+          "text": "Photo Roll Template"
+        },
+        {
+          "line": 37,
+          "text": "2026-03-21"
+        },
+        {
+          "line": 38,
+          "text": "photo"
+        },
+        {
+          "line": 39,
+          "text": "template"
+        },
+        {
+          "line": 41,
+          "text": "Use this format when one day produces a few images and only a little text. Replace the placeholder frames with real photos and keep the captions short."
+        },
+        {
+          "line": 45,
+          "text": "Drop photo 01 here"
+        },
+        {
+          "line": 46,
+          "text": "A short caption, place, or one-line note."
+        },
+        {
+          "line": 49,
+          "text": "Drop photo 02 here"
+        },
+        {
+          "line": 50,
+          "text": "Another image, another small memory."
+        },
+        {
+          "line": 54,
+          "text": "A good photo entry does not need much. Usually one paragraph below the image set is enough: what happened, what stuck, or why the light felt different that day."
+        },
+        {
+          "line": 57,
+          "text": "Good Constraint"
+        },
+        {
+          "line": 59,
+          "text": "Keep it to one day, one mood, one small sequence of frames. The archive stays more readable when entries remain compact."
+        },
+        {
+          "line": 63,
+          "text": "Open archive"
+        },
+        {
+          "line": 64,
+          "text": "Open short-thought template"
+        }
+      ]
+    },
+    "blog.html": {
+      "title": "Desk Notes Archive",
+      "language": "zh-CN",
+      "metadata": [
+        {
+          "line": 4,
+          "charset": "UTF-8"
+        },
+        {
+          "line": 5,
+          "name": "viewport",
+          "content": "width=device-width, initial-scale=1, viewport-fit=cover"
+        },
+        {
+          "line": 7,
+          "name": "description",
+          "content": "Desk Notes archive for short daily fragments, photos, and personal notes."
+        }
+      ],
+      "links": [
+        {
+          "line": 9,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 10,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.gstatic.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 11,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 15,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./blog/desk-notes.css",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 18,
+          "tag": "a",
+          "attribute": "href",
+          "url": "#content",
+          "label": "Skip to content",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 23,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./index.html",
+          "label": "Home",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 24,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./blog.html",
+          "label": "Archive",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 25,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./blog/2026-03-21-desk-notes-opens.html",
+          "label": "Latest",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 47,
+          "tag": "a",
+          "attribute": "href",
+          "url": "https://aritang.github.io/archives/",
+          "label": "this reference",
+          "rel": "noopener",
+          "aria_label": null
+        },
+        {
+          "line": 63,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./blog/2026-03-21-desk-notes-opens.html",
+          "label": "03-21 Desk Notes Opens A short opener explaining what belongs in this archive and why it lives separately from the homepage. note",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 73,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./blog/2026-03-21-photo-roll-template.html",
+          "label": "03-21 Photo Roll Template A starter format for image-led entries: a few photos, a short caption trail, and one compact reflection. photo",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 83,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./blog/2026-03-20-short-thought-template.html",
+          "label": "03-20 Short Thought Template A text-first entry pattern for quick fragments, unfinished ideas, or one-day mood logs. text",
+          "rel": null,
+          "aria_label": null
+        }
+      ],
+      "images": [],
+      "visible_text": [
+        {
+          "line": 6,
+          "text": "Desk Notes Archive"
+        },
+        {
+          "line": 18,
+          "text": "Skip to content"
+        },
+        {
+          "line": 21,
+          "text": "Desk Notes Archive"
+        },
+        {
+          "line": 23,
+          "text": "Home"
+        },
+        {
+          "line": 24,
+          "text": "Archive"
+        },
+        {
+          "line": 25,
+          "text": "Latest"
+        },
+        {
+          "line": 32,
+          "text": "Fragments / Photos / Notes"
+        },
+        {
+          "line": 33,
+          "text": "Desk Notes"
+        },
+        {
+          "line": 34,
+          "text": "A running archive for small daily entries, loose observations, and photo-led notes. The homepage stays compact; the changing material lives here."
+        },
+        {
+          "line": 40,
+          "text": "2026 archive"
+        },
+        {
+          "line": 41,
+          "text": "March"
+        },
+        {
+          "line": 42,
+          "text": "3 entries"
+        },
+        {
+          "line": 45,
+          "text": "Inspired by the calm archive rhythm of"
+        },
+        {
+          "line": 47,
+          "text": "this reference"
+        },
+        {
+          "line": 47,
+          "text": ", but translated into the warmer paper-and-hardware language of the current site."
+        },
+        {
+          "line": 53,
+          "text": "2026"
+        },
+        {
+          "line": 54,
+          "text": "3 entries"
+        },
+        {
+          "line": 58,
+          "text": "March"
+        },
+        {
+          "line": 59,
+          "text": "3 posts"
+        },
+        {
+          "line": 64,
+          "text": "03-21"
+        },
+        {
+          "line": 66,
+          "text": "Desk Notes Opens"
+        },
+        {
+          "line": 67,
+          "text": "A short opener explaining what belongs in this archive and why it lives separately from the homepage."
+        },
+        {
+          "line": 69,
+          "text": "note"
+        },
+        {
+          "line": 74,
+          "text": "03-21"
+        },
+        {
+          "line": 76,
+          "text": "Photo Roll Template"
+        },
+        {
+          "line": 77,
+          "text": "A starter format for image-led entries: a few photos, a short caption trail, and one compact reflection."
+        },
+        {
+          "line": 79,
+          "text": "photo"
+        },
+        {
+          "line": 84,
+          "text": "03-20"
+        },
+        {
+          "line": 86,
+          "text": "Short Thought Template"
+        },
+        {
+          "line": 87,
+          "text": "A text-first entry pattern for quick fragments, unfinished ideas, or one-day mood logs."
+        },
+        {
+          "line": 89,
+          "text": "text"
+        }
+      ]
+    },
+    "index.html": {
+      "title": "孙翌",
+      "language": "en",
+      "metadata": [
+        {
+          "line": 4,
+          "charset": "UTF-8"
+        },
+        {
+          "line": 5,
+          "name": "viewport",
+          "content": "width=device-width, initial-scale=1.0"
+        },
+        {
+          "line": 7,
+          "name": "description",
+          "content": "A personal page for 孙翌, featuring background, research, interests, and QR-code contact panels."
+        }
+      ],
+      "links": [
+        {
+          "line": 11,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 12,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.gstatic.com",
+          "label": "",
+          "rel": "preconnect",
+          "aria_label": null
+        },
+        {
+          "line": 13,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./wechat.jpg",
+          "label": "",
+          "rel": "preload",
+          "aria_label": null
+        },
+        {
+          "line": 14,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./rednote.jpg",
+          "label": "",
+          "rel": "preload",
+          "aria_label": null
+        },
+        {
+          "line": 15,
+          "tag": "link",
+          "attribute": "href",
+          "url": "./TouXiang.png",
+          "label": "",
+          "rel": "preload",
+          "aria_label": null
+        },
+        {
+          "line": 16,
+          "tag": "link",
+          "attribute": "href",
+          "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap",
+          "label": "",
+          "rel": "stylesheet",
+          "aria_label": null
+        },
+        {
+          "line": 1643,
+          "tag": "a",
+          "attribute": "href",
+          "url": "#content",
+          "label": "Skip to content",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 1866,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-finder",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 1893,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-mac",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 1922,
+          "tag": "img",
+          "attribute": "src",
+          "url": "./TouXiang.png",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 1949,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-doc",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 1979,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-toolbox",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2009,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-contact",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2020,
+          "tag": "a",
+          "attribute": "href",
+          "url": "https://github.com/pifazuoren",
+          "label": "GitHub github.com/pifazuoren Open",
+          "rel": "noopener",
+          "aria_label": "Open GitHub profile for pifazuoren"
+        },
+        {
+          "line": 2030,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-github",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2039,
+          "tag": "a",
+          "attribute": "href",
+          "url": "mailto:lalegebo@gmail.com",
+          "label": "Email lalegebo@gmail.com Mail",
+          "rel": null,
+          "aria_label": "Send email to lalegebo@gmail.com"
+        },
+        {
+          "line": 2047,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-mail",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2072,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-wechat",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2087,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./wechat.jpg",
+          "label": "",
+          "rel": "noopener",
+          "aria_label": "Open a larger WeChat QR code image"
+        },
+        {
+          "line": 2094,
+          "tag": "img",
+          "attribute": "src",
+          "url": "./wechat.jpg",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2120,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-note",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2135,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./rednote.jpg",
+          "label": "",
+          "rel": "noopener",
+          "aria_label": "Open a larger Rednote QR code image"
+        },
+        {
+          "line": 2142,
+          "tag": "img",
+          "attribute": "src",
+          "url": "./rednote.jpg",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2174,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-note",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2189,
+          "tag": "a",
+          "attribute": "href",
+          "url": "./blog.html",
+          "label": "Archive Open",
+          "rel": null,
+          "aria_label": "Open Desk Notes archive page"
+        },
+        {
+          "line": 2197,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#pixel-icon-doc",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        },
+        {
+          "line": 2217,
+          "tag": "use",
+          "attribute": "href",
+          "url": "#classic-apple",
+          "label": "",
+          "rel": null,
+          "aria_label": null
+        }
+      ],
+      "images": [
+        {
+          "line": 1922,
+          "src": "./TouXiang.png",
+          "alt": "Portrait illustration for 孙翌",
+          "width": "284",
+          "height": "320",
+          "decoding": "async",
+          "fetchpriority": "high"
+        },
+        {
+          "line": 2094,
+          "src": "./wechat.jpg",
+          "alt": "WeChat QR code image for the display name 披发左衽",
+          "width": "1083",
+          "height": "1461",
+          "decoding": "sync",
+          "fetchpriority": "high"
+        },
+        {
+          "line": 2142,
+          "src": "./rednote.jpg",
+          "alt": "Rednote profile and QR code image for the display name 披发左衽",
+          "width": "1011",
+          "height": "1629",
+          "decoding": "sync",
+          "fetchpriority": "high"
+        }
+      ],
+      "visible_text": [
+        {
+          "line": 6,
+          "text": "孙翌"
+        },
+        {
+          "line": 1643,
+          "text": "Skip to content"
+        },
+        {
+          "line": 1869,
+          "text": "Finder"
+        },
+        {
+          "line": 1870,
+          "text": "File"
+        },
+        {
+          "line": 1871,
+          "text": "Edit"
+        },
+        {
+          "line": 1872,
+          "text": "View"
+        },
+        {
+          "line": 1875,
+          "text": "Desktop"
+        },
+        {
+          "line": 1876,
+          "text": "Profile"
+        },
+        {
+          "line": 1896,
+          "text": "About Me"
+        },
+        {
+          "line": 1905,
+          "text": "孙翌"
+        },
+        {
+          "line": 1908,
+          "text": "I come from Pudong, Shanghai."
+        },
+        {
+          "line": 1909,
+          "text": "I am a third-year undergraduate student in the School of Computer Science and Artificial Intelligence at Shanghai University of Finance and Economics."
+        },
+        {
+          "line": 1914,
+          "text": "I am currently in a bit of a dilemma about the future, and I am still exploring what kind of path I want to take next."
+        },
+        {
+          "line": 1952,
+          "text": "Research"
+        },
+        {
+          "line": 1958,
+          "text": "I am currently researching social simulation with large language models (LLMs)."
+        },
+        {
+          "line": 1982,
+          "text": "Interests"
+        },
+        {
+          "line": 1988,
+          "text": "My hobbies include film photography and collecting medals from various countries."
+        },
+        {
+          "line": 2012,
+          "text": "Contact"
+        },
+        {
+          "line": 2033,
+          "text": "GitHub"
+        },
+        {
+          "line": 2035,
+          "text": "github.com/pifazuoren"
+        },
+        {
+          "line": 2036,
+          "text": "Open"
+        },
+        {
+          "line": 2050,
+          "text": "Email"
+        },
+        {
+          "line": 2052,
+          "text": "lalegebo@gmail.com"
+        },
+        {
+          "line": 2053,
+          "text": "Mail"
+        },
+        {
+          "line": 2057,
+          "text": "QR Contact"
+        },
+        {
+          "line": 2075,
+          "text": "WeChat"
+        },
+        {
+          "line": 2077,
+          "text": "QR Contact"
+        },
+        {
+          "line": 2123,
+          "text": "Rednote"
+        },
+        {
+          "line": 2125,
+          "text": "QR Contact"
+        },
+        {
+          "line": 2177,
+          "text": "Desk Notes"
+        },
+        {
+          "line": 2200,
+          "text": "Archive"
+        },
+        {
+          "line": 2202,
+          "text": "Open"
+        }
+      ]
+    }
+  },
+  "external_urls_in_source": {
+    "https://fonts.googleapis.com": [
+      {
+        "file": "blog/2026-03-20-short-thought-template.html",
+        "line": 9
+      },
+      {
+        "file": "blog/2026-03-21-desk-notes-opens.html",
+        "line": 9
+      },
+      {
+        "file": "blog/2026-03-21-photo-roll-template.html",
+        "line": 9
+      },
+      {
+        "file": "blog/generate-blog.mjs",
+        "line": 12
+      },
+      {
+        "file": "blog.html",
+        "line": 9
+      },
+      {
+        "file": "index.html",
+        "line": 11
+      }
+    ],
+    "https://fonts.gstatic.com": [
+      {
+        "file": "blog/2026-03-20-short-thought-template.html",
+        "line": 10
+      },
+      {
+        "file": "blog/2026-03-21-desk-notes-opens.html",
+        "line": 10
+      },
+      {
+        "file": "blog/2026-03-21-photo-roll-template.html",
+        "line": 10
+      },
+      {
+        "file": "blog/generate-blog.mjs",
+        "line": 13
+      },
+      {
+        "file": "blog.html",
+        "line": 10
+      },
+      {
+        "file": "index.html",
+        "line": 12
+      }
+    ],
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap": [
+      {
+        "file": "blog/2026-03-20-short-thought-template.html",
+        "line": 12
+      },
+      {
+        "file": "blog/2026-03-21-desk-notes-opens.html",
+        "line": 12
+      },
+      {
+        "file": "blog/2026-03-21-photo-roll-template.html",
+        "line": 12
+      },
+      {
+        "file": "blog/generate-blog.mjs",
+        "line": 15
+      },
+      {
+        "file": "blog.html",
+        "line": 12
+      },
+      {
+        "file": "index.html",
+        "line": 17
+      }
+    ],
+    "https://aritang.github.io/archives/": [
+      {
+        "file": "blog/generate-blog.mjs",
+        "line": 387
+      },
+      {
+        "file": "blog.html",
+        "line": 47
+      }
+    ],
+    "https://github.com/pifazuoren": [
+      {
+        "file": "index.html",
+        "line": 2022
+      }
+    ],
+    "mailto:lalegebo@gmail.com": [
+      {
+        "file": "index.html",
+        "line": 2041
+      }
+    ]
+  },
+  "plain_text_source_files": {
+    "README.md": "# pifazuoren.github.io",
+    "blog/2026-03-20-short-thought-template.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\n    <title>Short Thought Template</title>\n    <meta name=\"description\" content=\"Short Thought Template — Desk Notes entry.\" />\n\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <link rel=\"stylesheet\" href=\"./desk-notes.css\" />\n  </head>\n  <body>\n    <a class=\"skip-link\" href=\"#content\">Skip to content</a>\n    <header class=\"site-bar\">\n      <div class=\"site-bar__inner\">\n        <p class=\"site-bar__title\">Desk Notes</p>\n        <nav class=\"site-nav\" aria-label=\"Post navigation\">\n          <a href=\"../index.html\">Home</a>\n          <a href=\"../blog.html\">Archive</a>\n          <a href=\"./2026-03-21-desk-notes-opens.html\">Latest</a>\n        </nav>\n      </div>\n    </header>\n\n    <main class=\"post-shell\" id=\"content\">\n      <article class=\"post-card\" aria-labelledby=\"post-title\">\n        <a class=\"post-back\" href=\"../blog.html\">Back to archive</a>\n        <p class=\"hero-kicker\">Template</p>\n        <h1 class=\"post-title\" id=\"post-title\">Short Thought Template</h1>\n        <p class=\"post-meta\">\n          <span>2026-03-20</span>\n          <span>text</span>\n          <span>template</span>\n        </p>\n        <p class=\"post-intro\">This is the small-entry format: one idea, one day, a few lines. No need to force completeness.</p>\n\n<div class=\"post-prose\">\n<p>Some entries can stay unfinished on purpose. A notebook is allowed to contain fragments. In fact, the archive becomes more believable when not every piece arrives polished.</p>\n<p>If a thought later grows into something longer, it can become a separate entry. But the short version should still be allowed to remain here, in its original shape.</p>\n</div>\n<div class=\"note-block\">\n  <span class=\"note-label\">Starter Prompt</span>\n  <div class=\"post-prose\">\n<ul>\n  <li>Where was I today?</li>\n  <li>What small thing stayed in my mind?</li>\n  <li>Did I photograph it, or only notice it?</li>\n</ul>\n</div>\n</div>\n<div class=\"footer-links\">\n<a href=\"../blog.html\">Open archive</a>\n<a href=\"./2026-03-21-desk-notes-opens.html\">Read opening entry</a>\n</div>\n      </article>\n    </main>\n  </body>\n</html>\n",
+    "blog/2026-03-21-desk-notes-opens.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\n    <title>Desk Notes Opens</title>\n    <meta name=\"description\" content=\"Desk Notes Opens — Desk Notes entry.\" />\n\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <link rel=\"stylesheet\" href=\"./desk-notes.css\" />\n  </head>\n  <body>\n    <a class=\"skip-link\" href=\"#content\">Skip to content</a>\n    <header class=\"site-bar\">\n      <div class=\"site-bar__inner\">\n        <p class=\"site-bar__title\">Desk Notes</p>\n        <nav class=\"site-nav\" aria-label=\"Post navigation\">\n          <a href=\"../index.html\">Home</a>\n          <a href=\"../blog.html\">Archive</a>\n          <a href=\"./2026-03-21-desk-notes-opens.html\">Latest</a>\n          <a href=\"./2026-03-21-photo-roll-template.html\">Next</a>\n        </nav>\n      </div>\n    </header>\n\n    <main class=\"post-shell\" id=\"content\">\n      <article class=\"post-card\" aria-labelledby=\"post-title\">\n        <a class=\"post-back\" href=\"../blog.html\">Back to archive</a>\n        <p class=\"hero-kicker\">Opening Entry</p>\n        <h1 class=\"post-title\" id=\"post-title\">Desk Notes Opens</h1>\n        <p class=\"post-meta\">\n          <span>2026-03-21</span>\n          <span>note</span>\n          <span>archive</span>\n        </p>\n        <p class=\"post-intro\">This is the first page in the archive. The homepage stays compact and stable; small daily material moves here instead.</p>\n\n<div class=\"post-prose\">\n<p>The idea is simple: anything that changes often should live outside the introduction page. Short thoughts, one-day moods, loose observations, and little photo trails fit better in a running archive than in a static profile.</p>\n<p>This page is intentionally plain. It should feel easy to update, easy to scan later, and calm enough that even tiny entries still look cared for.</p>\n</div>\n<div class=\"rule\" aria-hidden=\"true\"></div>\n<div class=\"note-block\">\n  <span class=\"note-label\">Filing Rule</span>\n  <div class=\"post-prose\">\n<p>One post can be just a paragraph and one image. It does not need to become a full essay to deserve a place here.</p>\n</div>\n</div>\n<div class=\"footer-links\">\n<a href=\"../blog.html\">Open archive</a>\n<a href=\"./2026-03-21-photo-roll-template.html\">Open photo template</a>\n</div>\n      </article>\n    </main>\n  </body>\n</html>\n",
+    "blog/2026-03-21-photo-roll-template.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\n    <title>Photo Roll Template</title>\n    <meta name=\"description\" content=\"Photo Roll Template — Desk Notes entry.\" />\n\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <link rel=\"stylesheet\" href=\"./desk-notes.css\" />\n  </head>\n  <body>\n    <a class=\"skip-link\" href=\"#content\">Skip to content</a>\n    <header class=\"site-bar\">\n      <div class=\"site-bar__inner\">\n        <p class=\"site-bar__title\">Desk Notes</p>\n        <nav class=\"site-nav\" aria-label=\"Post navigation\">\n          <a href=\"../index.html\">Home</a>\n          <a href=\"../blog.html\">Archive</a>\n          <a href=\"./2026-03-21-desk-notes-opens.html\">Latest</a>\n          <a href=\"./2026-03-20-short-thought-template.html\">Next</a>\n        </nav>\n      </div>\n    </header>\n\n    <main class=\"post-shell\" id=\"content\">\n      <article class=\"post-card\" aria-labelledby=\"post-title\">\n        <a class=\"post-back\" href=\"../blog.html\">Back to archive</a>\n        <p class=\"hero-kicker\">Template</p>\n        <h1 class=\"post-title\" id=\"post-title\">Photo Roll Template</h1>\n        <p class=\"post-meta\">\n          <span>2026-03-21</span>\n          <span>photo</span>\n          <span>template</span>\n        </p>\n        <p class=\"post-intro\">Use this format when one day produces a few images and only a little text. Replace the placeholder frames with real photos and keep the captions short.</p>\n\n<div class=\"photo-roll\">\n<figure class=\"photo-card\">\n  <div class=\"photo-card__frame\">Drop photo 01 here</div>\n  <figcaption class=\"caption\">A short caption, place, or one-line note.</figcaption>\n</figure>\n<figure class=\"photo-card\">\n  <div class=\"photo-card__frame\">Drop photo 02 here</div>\n  <figcaption class=\"caption\">Another image, another small memory.</figcaption>\n</figure>\n</div>\n<div class=\"post-prose\">\n<p>A good photo entry does not need much. Usually one paragraph below the image set is enough: what happened, what stuck, or why the light felt different that day.</p>\n</div>\n<div class=\"note-block\">\n  <span class=\"note-label\">Good Constraint</span>\n  <div class=\"post-prose\">\n<p>Keep it to one day, one mood, one small sequence of frames. The archive stays more readable when entries remain compact.</p>\n</div>\n</div>\n<div class=\"footer-links\">\n<a href=\"../blog.html\">Open archive</a>\n<a href=\"./2026-03-20-short-thought-template.html\">Open short-thought template</a>\n</div>\n      </article>\n    </main>\n  </body>\n</html>\n",
+    "blog/README.md": "# Desk Notes Workflow\n\nWrite new entries in `blog/posts/*.md`, then regenerate the archive and post pages:\n\n```bash\nnode blog/generate-blog.mjs\n```\n\n## Fast daily workflow\n\nCopy the reusable template into `blog/posts/`, rename it with the date and slug, then edit it:\n\n```bash\ncp blog/post-template.md blog/posts/2026-03-22-my-note.md\n```\n\nThen open the new file, replace the frontmatter and text, delete any blocks you do not need,\nand run:\n\n```bash\nnode blog/generate-blog.mjs\n```\n\n## Required frontmatter\n\n```md\n---\ntitle: My Entry\ndate: 2026-03-21\nkicker: Template\ntags: note, photo\nexcerpt: One-line archive summary.\nintro: Short intro shown at the top of the post page.\n---\n```\n\n## Supported body syntax\n\n- Paragraphs\n- Bullet lists using `- item`\n- Horizontal divider using `---`\n- Note blocks:\n\n```md\n:::note Filing Rule\nSome text here.\n:::\n```\n\n- Photo grids:\n\n```md\n:::photos\n./media/example.jpg | Caption text\nplaceholder:Drop photo 02 here | Placeholder caption\n:::\n```\n\n- Footer links:\n\n```md\n:::links\nOpen archive | ../blog.html\nOpen next post | ./2026-03-21-something.html\n:::\n```\n\nImages referenced in posts should use paths that make sense from the generated HTML inside `blog/`.\n\nPosts are ordered by date from newest to oldest. If multiple posts share the same date,\nthe filename decides their order, so naming them consistently is helpful.\n",
+    "blog/desk-notes.css": ":root {\n  color-scheme: light;\n  --bg-top: #f3eee4;\n  --bg-bottom: #ddd4c7;\n  --paper: rgba(249, 246, 238, 0.94);\n  --paper-strong: rgba(252, 250, 244, 0.98);\n  --paper-deep: rgba(236, 231, 220, 0.96);\n  --line: #2b251f;\n  --line-soft: rgba(43, 37, 31, 0.22);\n  --ink: #171411;\n  --muted: #6b6459;\n  --shadow: 8px 8px 0 rgba(23, 20, 17, 0.12);\n  --font-display: \"Silkscreen\", monospace;\n  --font-body: \"VT323\", \"IBM Plex Mono\", \"PingFang SC\", \"Noto Sans SC\", monospace;\n  --font-human: \"Instrument Sans\", \"PingFang SC\", \"Noto Sans SC\", sans-serif;\n  --font-mono: \"IBM Plex Mono\", \"SFMono-Regular\", \"Consolas\", monospace;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  margin: 0;\n  min-width: 320px;\n  background:\n    radial-gradient(circle at top, rgba(255, 255, 255, 0.42), transparent 32%),\n    linear-gradient(180deg, var(--bg-top) 0%, #ece4d7 48%, var(--bg-bottom) 100%);\n  color: var(--ink);\n  font-family: var(--font-human);\n}\n\nbody::before {\n  content: \"\";\n  position: fixed;\n  inset: 0;\n  pointer-events: none;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 24%),\n    radial-gradient(circle at 84% 12%, rgba(214, 184, 124, 0.12), transparent 18%);\n}\n\na {\n  color: inherit;\n  text-decoration: none;\n}\n\na:focus-visible,\nbutton:focus-visible {\n  outline: 3px solid var(--line);\n  outline-offset: 4px;\n}\n\n.skip-link {\n  position: absolute;\n  left: 1rem;\n  top: 1rem;\n  z-index: 20;\n  transform: translateY(-180%);\n  padding: 0.7rem 1rem;\n  border: 2px solid var(--line);\n  background: var(--paper-strong);\n  font-family: var(--font-display);\n  font-size: 0.72rem;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  transition: transform 180ms ease;\n}\n\n.skip-link:focus {\n  transform: translateY(0);\n}\n\n.site-bar {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  border-bottom: 1.5px solid var(--line);\n  background: rgba(250, 248, 242, 0.88);\n  backdrop-filter: blur(8px);\n}\n\n.site-bar__inner {\n  width: min(calc(100% - 28px), 980px);\n  margin: 0 auto;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 0.78rem 0;\n}\n\n.site-bar__title {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: 0.8rem;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n}\n\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.48rem;\n}\n\n.site-nav a {\n  min-height: 40px;\n  display: inline-flex;\n  align-items: center;\n  padding: 0.34rem 0.68rem;\n  border: 1.5px solid var(--line);\n  background: linear-gradient(180deg, var(--paper-strong) 0%, var(--paper-deep) 100%);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  line-height: 1;\n  box-shadow: 2px 2px 0 rgba(23, 20, 17, 0.1);\n  transition: transform 180ms ease, box-shadow 180ms ease;\n}\n\n.site-nav a:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 4px 4px 0 rgba(23, 20, 17, 0.14);\n}\n\n.archive-shell,\n.post-shell {\n  width: min(calc(100% - 28px), 980px);\n  margin: 0 auto;\n  padding: 1.4rem 0 3.4rem;\n}\n\n.post-shell {\n  display: grid;\n  justify-items: center;\n}\n\n.archive-card,\n.post-card {\n  border: 2px solid var(--line);\n  background: linear-gradient(180deg, var(--paper-strong) 0%, var(--paper) 100%);\n  box-shadow: var(--shadow);\n}\n\n.archive-card {\n  padding: clamp(1.1rem, 2vw, 1.65rem);\n}\n\n.post-card {\n  padding: clamp(1rem, 2vw, 1.8rem);\n  width: min(100%, 900px);\n  margin: 0 auto;\n}\n\n.hero-kicker,\n.archive-year__count,\n.archive-month__count,\n.entry-tag,\n.post-meta,\n.caption,\n.note-label {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}\n\n.hero-kicker {\n  margin: 0 0 0.7rem;\n  color: var(--muted);\n}\n\n.hero-title,\n.post-title {\n  margin: 0;\n  line-height: 0.94;\n  letter-spacing: -0.04em;\n}\n\n.hero-title {\n  font-size: clamp(2.4rem, 7vw, 4.9rem);\n}\n\n.post-title {\n  font-size: clamp(2rem, 6vw, 3.8rem);\n}\n\n.hero-desc,\n.post-intro {\n  margin: 0.85rem 0 0;\n  max-width: 68ch;\n  color: var(--muted);\n  font-size: 1rem;\n  line-height: 1.65;\n}\n\n.archive-summary {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.55rem;\n  margin: 1.25rem 0 0;\n  padding: 0;\n  list-style: none;\n}\n\n.archive-summary li {\n  min-height: 40px;\n  display: inline-flex;\n  align-items: center;\n  padding: 0.4rem 0.65rem;\n  border: 1.5px solid var(--line);\n  background: rgba(249, 246, 238, 0.92);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  line-height: 1;\n}\n\n.archive-note {\n  margin: 1.15rem 0 0;\n  padding-top: 1rem;\n  border-top: 1px dashed var(--line-soft);\n  max-width: 62ch;\n  color: var(--muted);\n  font-size: 0.98rem;\n  line-height: 1.65;\n}\n\n.archive-year {\n  margin-top: 2rem;\n  padding-top: 1.2rem;\n  border-top: 1.5px solid var(--line);\n}\n\n.archive-year__head,\n.archive-month__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 1rem;\n}\n\n.archive-year__title {\n  margin: 0;\n  font-family: var(--font-human);\n  font-size: clamp(1.4rem, 3vw, 1.9rem);\n}\n\n.archive-year__count,\n.archive-month__count {\n  color: var(--muted);\n}\n\n.archive-month {\n  margin-top: 1.35rem;\n}\n\n.archive-month__title {\n  margin: 0;\n  font-family: var(--font-body);\n  font-size: 1.3rem;\n  line-height: 1;\n}\n\n.entry-list {\n  margin: 0.9rem 0 0;\n  padding: 0;\n  list-style: none;\n  border-top: 1px solid var(--line-soft);\n}\n\n.entry-list li + li {\n  border-top: 1px solid var(--line-soft);\n}\n\n.entry-link {\n  display: grid;\n  grid-template-columns: 90px minmax(0, 1fr) auto;\n  gap: 1rem;\n  align-items: start;\n  padding: 0.9rem 0;\n  transition: transform 180ms ease;\n}\n\n.entry-link:hover {\n  transform: translateX(3px);\n}\n\n.entry-date {\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: 0.76rem;\n  line-height: 1.6;\n}\n\n.entry-main {\n  min-width: 0;\n}\n\n.entry-title {\n  margin: 0;\n  font-size: 1.04rem;\n  line-height: 1.3;\n}\n\n.entry-excerpt {\n  margin: 0.3rem 0 0;\n  color: var(--muted);\n  font-size: 0.96rem;\n  line-height: 1.6;\n}\n\n.entry-tag {\n  align-self: center;\n  color: var(--muted);\n  white-space: nowrap;\n}\n\n.post-back {\n  display: inline-flex;\n  align-items: center;\n  min-height: 40px;\n  margin-bottom: 1rem;\n  padding: 0.35rem 0.7rem;\n  border: 1.5px solid var(--line);\n  background: linear-gradient(180deg, var(--paper-strong) 0%, var(--paper-deep) 100%);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  box-shadow: 2px 2px 0 rgba(23, 20, 17, 0.1);\n  transition: transform 180ms ease, box-shadow 180ms ease;\n}\n\n.post-back:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 4px 4px 0 rgba(23, 20, 17, 0.14);\n}\n\n.post-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.8rem;\n  margin: 0.9rem 0 0;\n  color: var(--muted);\n}\n\n.post-intro {\n  margin-top: 1rem;\n}\n\n.post-prose {\n  display: grid;\n  gap: 0.9rem;\n  margin-top: 1.35rem;\n  max-width: 74ch;\n}\n\n.post-prose p,\n.post-prose li {\n  margin: 0;\n  font-size: 1rem;\n  line-height: 1.72;\n}\n\n.post-prose ul {\n  margin: 0;\n  padding-left: 1.2rem;\n}\n\n.rule {\n  height: 1px;\n  margin: 1.35rem 0;\n  background: repeating-linear-gradient(90deg, rgba(43, 37, 31, 0.72) 0 8px, transparent 8px 12px);\n  opacity: 0.28;\n}\n\n.photo-roll {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0.9rem;\n  margin-top: 1.1rem;\n}\n\n.photo-card {\n  margin: 0;\n  border: 1.5px solid var(--line);\n  background: rgba(248, 245, 237, 0.94);\n  box-shadow: 3px 3px 0 rgba(23, 20, 17, 0.1);\n}\n\n.photo-card__frame {\n  display: grid;\n  place-items: center;\n  min-height: 220px;\n  padding: 1rem;\n  border-bottom: 1px solid var(--line-soft);\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent),\n    repeating-linear-gradient(0deg, rgba(23, 20, 17, 0.04) 0 2px, transparent 2px 10px);\n  color: var(--muted);\n  font-family: var(--font-body);\n  font-size: 1.08rem;\n}\n\n.caption {\n  padding: 0.7rem 0.85rem 0.8rem;\n  color: var(--muted);\n}\n\n.note-block {\n  margin-top: 1.1rem;\n  padding: 0.95rem 1rem;\n  border: 1.5px solid var(--line);\n  background: linear-gradient(180deg, rgba(252, 250, 244, 0.98) 0%, rgba(241, 236, 226, 0.98) 100%);\n}\n\n.note-label {\n  display: block;\n  margin-bottom: 0.45rem;\n  color: var(--muted);\n}\n\n.footer-links {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.55rem;\n  margin-top: 1.5rem;\n  padding-top: 1rem;\n  border-top: 1px dashed var(--line-soft);\n}\n\n.footer-links a {\n  min-height: 38px;\n  display: inline-flex;\n  align-items: center;\n  padding: 0.34rem 0.7rem;\n  border: 1.5px solid var(--line);\n  background: rgba(249, 246, 238, 0.92);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  box-shadow: 2px 2px 0 rgba(23, 20, 17, 0.1);\n  transition: transform 180ms ease, box-shadow 180ms ease;\n}\n\n.footer-links a:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 4px 4px 0 rgba(23, 20, 17, 0.14);\n}\n\n@media (max-width: 780px) {\n  .entry-link {\n    grid-template-columns: 1fr;\n    gap: 0.35rem;\n  }\n\n  .entry-tag {\n    justify-self: start;\n  }\n\n  .photo-roll {\n    grid-template-columns: 1fr;\n  }\n}\n\n@media (max-width: 560px) {\n  .site-bar__inner {\n    align-items: flex-start;\n    flex-direction: column;\n  }\n\n  .archive-shell,\n  .post-shell {\n    width: min(calc(100% - 20px), 980px);\n  }\n\n  .archive-card,\n  .post-card {\n    padding: 1rem;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n\n  *,\n  *::before,\n  *::after {\n    animation: none !important;\n    transition-duration: 0.01ms !important;\n    transition-delay: 0ms !important;\n  }\n}\n",
+    "blog/generate-blog.mjs": "import { promises as fs } from \"node:fs\";\nimport path from \"node:path\";\nimport { fileURLToPath } from \"node:url\";\n\nconst BLOG_DIR = fileURLToPath(new URL(\".\", import.meta.url));\nconst PROJECT_ROOT = path.dirname(BLOG_DIR);\nconst POSTS_DIR = path.join(BLOG_DIR, \"posts\");\nconst ARCHIVE_PATH = path.join(PROJECT_ROOT, \"blog.html\");\nconst CSS_PATH = \"./desk-notes.css\";\n\nconst FONTS_HTML = `\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap\"\n      rel=\"stylesheet\"\n    />`;\n\nfunction escapeHtml(value) {\n  return value\n    .replaceAll(\"&\", \"&amp;\")\n    .replaceAll(\"<\", \"&lt;\")\n    .replaceAll(\">\", \"&gt;\")\n    .replaceAll('\"', \"&quot;\");\n}\n\nfunction parseInline(text) {\n  const escaped = escapeHtml(text);\n  const linked = escaped.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, (_match, label, href) => {\n    const safeHref = escapeHtml(href);\n    const external = /^https?:\\/\\//.test(href);\n    const rel = external ? ' rel=\"noopener\"' : \"\";\n    const target = external ? ' target=\"_blank\"' : \"\";\n    return `<a href=\"${safeHref}\"${target}${rel}>${label}</a>`;\n  });\n\n  return linked\n    .replace(/\\*\\*([^*]+)\\*\\*/g, \"<strong>$1</strong>\")\n    .replace(/\\*([^*]+)\\*/g, \"<em>$1</em>\");\n}\n\nfunction parseFrontmatter(source) {\n  if (!source.startsWith(\"---\\n\")) {\n    throw new Error(\"Markdown post is missing frontmatter.\");\n  }\n\n  const endIndex = source.indexOf(\"\\n---\\n\", 4);\n  if (endIndex === -1) {\n    throw new Error(\"Markdown post has unterminated frontmatter.\");\n  }\n\n  const frontmatter = source.slice(4, endIndex).trim();\n  const body = source.slice(endIndex + 5).trim();\n  const data = {};\n\n  for (const rawLine of frontmatter.split(\"\\n\")) {\n    const line = rawLine.trim();\n    if (!line) {\n      continue;\n    }\n\n    const separatorIndex = line.indexOf(\":\");\n    if (separatorIndex === -1) {\n      continue;\n    }\n\n    const key = line.slice(0, separatorIndex).trim();\n    const value = line.slice(separatorIndex + 1).trim();\n    data[key] = key === \"tags\" ? value.split(\",\").map((item) => item.trim()).filter(Boolean) : value;\n  }\n\n  return { data, body };\n}\n\nfunction parseSimpleBlocks(text) {\n  const blocks = [];\n  const lines = text.split(\"\\n\");\n  let index = 0;\n\n  while (index < lines.length) {\n    const rawLine = lines[index];\n    const line = rawLine.trim();\n\n    if (!line) {\n      index += 1;\n      continue;\n    }\n\n    if (line === \"---\") {\n      blocks.push({ type: \"rule\" });\n      index += 1;\n      continue;\n    }\n\n    if (line.startsWith(\":::note \")) {\n      const label = line.slice(\":::note \".length).trim();\n      index += 1;\n      const inner = [];\n      while (index < lines.length && lines[index].trim() !== \":::\") {\n        inner.push(lines[index]);\n        index += 1;\n      }\n      index += 1;\n      blocks.push({ type: \"note\", label, blocks: parseSimpleBlocks(inner.join(\"\\n\")) });\n      continue;\n    }\n\n    if (line === \":::photos\") {\n      index += 1;\n      const items = [];\n      while (index < lines.length && lines[index].trim() !== \":::\") {\n        const itemLine = lines[index].trim();\n        if (itemLine) {\n          const [srcPart, captionPart = \"\"] = itemLine.split(\"|\").map((item) => item.trim());\n          items.push({ src: srcPart, caption: captionPart });\n        }\n        index += 1;\n      }\n      index += 1;\n      blocks.push({ type: \"photos\", items });\n      continue;\n    }\n\n    if (line === \":::links\") {\n      index += 1;\n      const items = [];\n      while (index < lines.length && lines[index].trim() !== \":::\") {\n        const itemLine = lines[index].trim();\n        if (itemLine) {\n          const [label, href] = itemLine.split(\"|\").map((item) => item.trim());\n          if (label && href) {\n            items.push({ label, href });\n          }\n        }\n        index += 1;\n      }\n      index += 1;\n      blocks.push({ type: \"links\", items });\n      continue;\n    }\n\n    if (line.startsWith(\"- \")) {\n      const items = [];\n      while (index < lines.length && lines[index].trim().startsWith(\"- \")) {\n        items.push(lines[index].trim().slice(2).trim());\n        index += 1;\n      }\n      blocks.push({ type: \"list\", items });\n      continue;\n    }\n\n    const paragraph = [];\n    while (\n      index < lines.length &&\n      lines[index].trim() &&\n      lines[index].trim() !== \"---\" &&\n      !lines[index].trim().startsWith(\":::\") &&\n      !lines[index].trim().startsWith(\"- \")\n    ) {\n      paragraph.push(lines[index].trim());\n      index += 1;\n    }\n    blocks.push({ type: \"paragraph\", text: paragraph.join(\" \") });\n  }\n\n  return blocks;\n}\n\nfunction renderTextBlocks(blocks) {\n  const parts = [];\n  const proseBuffer = [];\n\n  const flushProse = () => {\n    if (!proseBuffer.length) {\n      return;\n    }\n    parts.push(`<div class=\"post-prose\">\\n${proseBuffer.join(\"\\n\")}\\n</div>`);\n    proseBuffer.length = 0;\n  };\n\n  for (const block of blocks) {\n    if (block.type === \"paragraph\") {\n      proseBuffer.push(`<p>${parseInline(block.text)}</p>`);\n      continue;\n    }\n\n    if (block.type === \"list\") {\n      proseBuffer.push(\n        `<ul>\\n${block.items.map((item) => `  <li>${parseInline(item)}</li>`).join(\"\\n\")}\\n</ul>`\n      );\n      continue;\n    }\n\n    flushProse();\n\n    if (block.type === \"rule\") {\n      parts.push('<div class=\"rule\" aria-hidden=\"true\"></div>');\n      continue;\n    }\n\n    if (block.type === \"note\") {\n      parts.push(\n        `<div class=\"note-block\">\\n` +\n          `  <span class=\"note-label\">${escapeHtml(block.label)}</span>\\n` +\n          `  ${renderTextBlocks(block.blocks)}\\n` +\n          `</div>`\n      );\n      continue;\n    }\n\n    if (block.type === \"photos\") {\n      const photoItems = block.items\n        .map((item) => {\n          if (item.src.startsWith(\"placeholder:\")) {\n            const placeholderLabel = escapeHtml(item.src.slice(\"placeholder:\".length).trim());\n            return (\n              `<figure class=\"photo-card\">\\n` +\n              `  <div class=\"photo-card__frame\">${placeholderLabel}</div>\\n` +\n              `  <figcaption class=\"caption\">${parseInline(item.caption)}</figcaption>\\n` +\n              `</figure>`\n            );\n          }\n\n          const safeSrc = escapeHtml(item.src);\n          const safeCaption = parseInline(item.caption);\n          return (\n            `<figure class=\"photo-card\">\\n` +\n            `  <img class=\"photo-card__image\" src=\"${safeSrc}\" alt=\"${escapeHtml(item.caption || \"Desk Notes photo\")}\" loading=\"lazy\" />\\n` +\n            `  <figcaption class=\"caption\">${safeCaption}</figcaption>\\n` +\n            `</figure>`\n          );\n        })\n        .join(\"\\n\");\n\n      parts.push(`<div class=\"photo-roll\">\\n${photoItems}\\n</div>`);\n      continue;\n    }\n\n    if (block.type === \"links\") {\n      const linkItems = block.items\n        .map((item) => `<a href=\"${escapeHtml(item.href)}\">${escapeHtml(item.label)}</a>`)\n        .join(\"\\n\");\n      parts.push(`<div class=\"footer-links\">\\n${linkItems}\\n</div>`);\n    }\n  }\n\n  flushProse();\n\n  return parts.join(\"\\n\");\n}\n\nfunction monthLabel(dateString) {\n  const [year, month] = dateString.split(\"-\");\n  const monthIndex = Number(month) - 1;\n  const labels = [\n    \"January\",\n    \"February\",\n    \"March\",\n    \"April\",\n    \"May\",\n    \"June\",\n    \"July\",\n    \"August\",\n    \"September\",\n    \"October\",\n    \"November\",\n    \"December\"\n  ];\n  return { year, month: labels[monthIndex] ?? month, monthNumber: month };\n}\n\nfunction renderPage({ title, description, body, stylesheetHref }) {\n  return (\n    \"<!DOCTYPE html>\\n\" +\n    `<html lang=\"zh-CN\">\\n` +\n    \"  <head>\\n\" +\n    '    <meta charset=\"UTF-8\" />\\n' +\n    '    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\\n' +\n    `    <title>${escapeHtml(title)}</title>\\n` +\n    `    <meta name=\"description\" content=\"${escapeHtml(description)}\" />\\n` +\n    `${FONTS_HTML}\\n` +\n    `    <link rel=\"stylesheet\" href=\"${stylesheetHref}\" />\\n` +\n    \"  </head>\\n\" +\n    \"  <body>\\n\" +\n    '    <a class=\"skip-link\" href=\"#content\">Skip to content</a>\\n' +\n    `${body}\\n` +\n    \"  </body>\\n\" +\n    \"</html>\\n\"\n  );\n}\n\nfunction renderArchive(posts) {\n  const latest = posts[0];\n  const groups = new Map();\n\n  for (const post of posts) {\n    const { year, month, monthNumber } = monthLabel(post.date);\n    if (!groups.has(year)) {\n      groups.set(year, new Map());\n    }\n    const months = groups.get(year);\n    if (!months.has(monthNumber)) {\n      months.set(monthNumber, { label: month, posts: [] });\n    }\n    months.get(monthNumber).posts.push(post);\n  }\n\n  const yearsHtml = [...groups.entries()]\n    .sort((a, b) => b[0].localeCompare(a[0]))\n    .map(([year, months]) => {\n      const monthHtml = [...months.entries()]\n        .sort((a, b) => b[0].localeCompare(a[0]))\n        .map(([_monthNumber, monthGroup]) => {\n          const entriesHtml = monthGroup.posts\n            .map((post) => {\n              const monthDay = post.date.slice(5);\n              return (\n                \"              <li>\\n\" +\n                `                <a class=\"entry-link\" href=\"./blog/${post.outputFile}\">\\n` +\n                `                  <span class=\"entry-date\">${monthDay}</span>\\n` +\n                \"                  <span class=\\\"entry-main\\\">\\n\" +\n                `                    <strong class=\"entry-title\">${escapeHtml(post.title)}</strong>\\n` +\n                `                    <span class=\"entry-excerpt\">${escapeHtml(post.excerpt)}</span>\\n` +\n                \"                  </span>\\n\" +\n                `                  <span class=\"entry-tag\">${escapeHtml(post.tags[0] ?? \"note\")}</span>\\n` +\n                \"                </a>\\n\" +\n                \"              </li>\"\n              );\n            })\n            .join(\"\\n\");\n\n          return (\n            \"          <section class=\\\"archive-month\\\" aria-labelledby=\\\"month-\" + year + \"-\" + monthGroup.label.toLowerCase() + \"\\\">\\n\" +\n            \"            <div class=\\\"archive-month__head\\\">\\n\" +\n            `              <h3 class=\"archive-month__title\" id=\"month-${year}-${monthGroup.label.toLowerCase()}\">${monthGroup.label}</h3>\\n` +\n            `              <span class=\"archive-month__count\">${monthGroup.posts.length} posts</span>\\n` +\n            \"            </div>\\n\" +\n            \"            <ol class=\\\"entry-list\\\">\\n\" +\n            `${entriesHtml}\\n` +\n            \"            </ol>\\n\" +\n            \"          </section>\"\n          );\n        })\n        .join(\"\\n\");\n\n      const yearCount = [...months.values()].reduce((total, group) => total + group.posts.length, 0);\n      return (\n        `        <section class=\"archive-year\" aria-labelledby=\"year-${year}\">\\n` +\n        \"          <div class=\\\"archive-year__head\\\">\\n\" +\n        `            <h2 class=\"archive-year__title\" id=\"year-${year}\">${year}</h2>\\n` +\n        `            <span class=\"archive-year__count\">${yearCount} entries</span>\\n` +\n        \"          </div>\\n\" +\n        `${monthHtml}\\n` +\n        \"        </section>\"\n      );\n    })\n    .join(\"\\n\");\n\n  const latestMonth = monthLabel(latest.date).month;\n\n  const body =\n    '    <header class=\"site-bar\">\\n' +\n    '      <div class=\"site-bar__inner\">\\n' +\n    '        <p class=\"site-bar__title\">Desk Notes Archive</p>\\n' +\n    '        <nav class=\"site-nav\" aria-label=\"Blog navigation\">\\n' +\n    '          <a href=\"./index.html\">Home</a>\\n' +\n    '          <a href=\"./blog.html\" aria-current=\"page\">Archive</a>\\n' +\n    `          <a href=\"./blog/${latest.outputFile}\">Latest</a>\\n` +\n    '        </nav>\\n' +\n    '      </div>\\n' +\n    '    </header>\\n\\n' +\n    '    <main class=\"archive-shell\" id=\"content\">\\n' +\n    '      <section class=\"archive-card\" aria-labelledby=\"archive-title\">\\n' +\n    '        <p class=\"hero-kicker\">Fragments / Photos / Notes</p>\\n' +\n    '        <h1 class=\"hero-title\" id=\"archive-title\">Desk Notes</h1>\\n' +\n    '        <p class=\"hero-desc\">\\n' +\n    '          A running archive for small daily entries, loose observations, and photo-led notes.\\n' +\n    '          The homepage stays compact; the changing material lives here.\\n' +\n    '        </p>\\n\\n' +\n    '        <ul class=\"archive-summary\" aria-label=\"Archive summary\">\\n' +\n    `          <li>${latest.date.slice(0, 4)} archive</li>\\n` +\n    `          <li>${latestMonth}</li>\\n` +\n    `          <li>${posts.length} ${posts.length === 1 ? \"entry\" : \"entries\"}</li>\\n` +\n    '        </ul>\\n\\n' +\n    '        <p class=\"archive-note\">\\n' +\n    '          Inspired by the calm archive rhythm of\\n' +\n    '          <a href=\"https://aritang.github.io/archives/\" target=\"_blank\" rel=\"noopener\">this reference</a>,\\n' +\n    '          but translated into the warmer paper-and-hardware language of the current site.\\n' +\n    '        </p>\\n\\n' +\n    `${yearsHtml}\\n` +\n    '      </section>\\n' +\n    '    </main>';\n\n  return renderPage({\n    title: \"Desk Notes Archive\",\n    description: \"Desk Notes archive for short daily fragments, photos, and personal notes.\",\n    body,\n    stylesheetHref: \"./blog/desk-notes.css\"\n  });\n}\n\nfunction renderPost(post, latest) {\n  const tagsHtml = post.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join(\"\\n          \");\n  const nextPost = post.next ? `          <a href=\"./${post.next.outputFile}\">Next</a>\\n` : \"\";\n  const body =\n    '    <header class=\"site-bar\">\\n' +\n    '      <div class=\"site-bar__inner\">\\n' +\n    '        <p class=\"site-bar__title\">Desk Notes</p>\\n' +\n    '        <nav class=\"site-nav\" aria-label=\"Post navigation\">\\n' +\n    '          <a href=\"../index.html\">Home</a>\\n' +\n    '          <a href=\"../blog.html\">Archive</a>\\n' +\n    `          <a href=\"./${latest.outputFile}\">Latest</a>\\n` +\n    `${nextPost}` +\n    '        </nav>\\n' +\n    '      </div>\\n' +\n    '    </header>\\n\\n' +\n    '    <main class=\"post-shell\" id=\"content\">\\n' +\n    `      <article class=\"post-card\" aria-labelledby=\"post-title\">\\n` +\n    '        <a class=\"post-back\" href=\"../blog.html\">Back to archive</a>\\n' +\n    `        <p class=\"hero-kicker\">${escapeHtml(post.kicker || post.tags[0] || \"Note\")}</p>\\n` +\n    `        <h1 class=\"post-title\" id=\"post-title\">${escapeHtml(post.title)}</h1>\\n` +\n    '        <p class=\"post-meta\">\\n' +\n    `          <span>${escapeHtml(post.date)}</span>\\n` +\n    `          ${tagsHtml}\\n` +\n    '        </p>\\n' +\n    `        <p class=\"post-intro\">${escapeHtml(post.intro)}</p>\\n\\n` +\n    `${renderTextBlocks(post.blocks)}\\n` +\n    '      </article>\\n' +\n    '    </main>';\n\n  return renderPage({\n    title: post.title,\n    description: `${post.title} — Desk Notes entry.`,\n    body,\n    stylesheetHref: CSS_PATH\n  });\n}\n\nasync function loadPosts() {\n  const entries = await fs.readdir(POSTS_DIR, { withFileTypes: true });\n  const posts = [];\n\n  for (const entry of entries) {\n    if (!entry.isFile() || !entry.name.endsWith(\".md\")) {\n      continue;\n    }\n\n    const sourcePath = path.join(POSTS_DIR, entry.name);\n    const source = await fs.readFile(sourcePath, \"utf8\");\n    const { data, body } = parseFrontmatter(source);\n    const outputBase = path.basename(entry.name, \".md\");\n\n    if (!data.title || !data.date || !data.intro || !data.excerpt) {\n      throw new Error(`Post ${entry.name} is missing required frontmatter fields.`);\n    }\n\n    posts.push({\n      ...data,\n      tags: Array.isArray(data.tags) ? data.tags : [],\n      blocks: parseSimpleBlocks(body),\n      sourceFile: entry.name,\n      outputFile: `${outputBase}.html`\n    });\n  }\n\n  posts.sort((a, b) => {\n    if (a.date !== b.date) {\n      return b.date.localeCompare(a.date);\n    }\n    return a.outputFile.localeCompare(b.outputFile);\n  });\n\n  posts.forEach((post, index) => {\n    post.next = posts[index + 1] ?? null;\n  });\n\n  return posts;\n}\n\nasync function main() {\n  const posts = await loadPosts();\n\n  if (!posts.length) {\n    throw new Error(\"No markdown posts found in blog/posts.\");\n  }\n\n  await fs.writeFile(ARCHIVE_PATH, renderArchive(posts), \"utf8\");\n\n  for (const post of posts) {\n    await fs.writeFile(path.join(BLOG_DIR, post.outputFile), renderPost(post, posts[0]), \"utf8\");\n  }\n\n  console.log(`Generated ${posts.length} Desk Notes posts and blog.html from markdown sources.`);\n}\n\nmain().catch((error) => {\n  console.error(error);\n  process.exitCode = 1;\n});\n",
+    "blog/post-template.md": "---\ntitle: New Desk Note\ndate: 2026-03-21\nkicker: Note\ntags: note\nexcerpt: One-line summary for the archive page.\nintro: A short intro that appears below the title on the post page.\n---\nStart with one paragraph here. It can be small. A Desk Notes entry does not need to become a full essay.\n\nIf you want a second paragraph, add it here. If not, delete this one.\n\n---\n\n:::note Small Note\nWrite one extra aside here, or delete this whole block.\n:::\n\n:::photos\nplaceholder:Drop photo 01 here | Replace with an image path or delete this block.\n:::\n\n:::links\nOpen archive | ../blog.html\n:::\n",
+    "blog/test.txt": "\n",
+    "blog.html": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\" />\n    <title>Desk Notes Archive</title>\n    <meta name=\"description\" content=\"Desk Notes archive for short daily fragments, photos, and personal notes.\" />\n\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap\"\n      rel=\"stylesheet\"\n    />\n    <link rel=\"stylesheet\" href=\"./blog/desk-notes.css\" />\n  </head>\n  <body>\n    <a class=\"skip-link\" href=\"#content\">Skip to content</a>\n    <header class=\"site-bar\">\n      <div class=\"site-bar__inner\">\n        <p class=\"site-bar__title\">Desk Notes Archive</p>\n        <nav class=\"site-nav\" aria-label=\"Blog navigation\">\n          <a href=\"./index.html\">Home</a>\n          <a href=\"./blog.html\" aria-current=\"page\">Archive</a>\n          <a href=\"./blog/2026-03-21-desk-notes-opens.html\">Latest</a>\n        </nav>\n      </div>\n    </header>\n\n    <main class=\"archive-shell\" id=\"content\">\n      <section class=\"archive-card\" aria-labelledby=\"archive-title\">\n        <p class=\"hero-kicker\">Fragments / Photos / Notes</p>\n        <h1 class=\"hero-title\" id=\"archive-title\">Desk Notes</h1>\n        <p class=\"hero-desc\">\n          A running archive for small daily entries, loose observations, and photo-led notes.\n          The homepage stays compact; the changing material lives here.\n        </p>\n\n        <ul class=\"archive-summary\" aria-label=\"Archive summary\">\n          <li>2026 archive</li>\n          <li>March</li>\n          <li>3 entries</li>\n        </ul>\n\n        <p class=\"archive-note\">\n          Inspired by the calm archive rhythm of\n          <a href=\"https://aritang.github.io/archives/\" target=\"_blank\" rel=\"noopener\">this reference</a>,\n          but translated into the warmer paper-and-hardware language of the current site.\n        </p>\n\n        <section class=\"archive-year\" aria-labelledby=\"year-2026\">\n          <div class=\"archive-year__head\">\n            <h2 class=\"archive-year__title\" id=\"year-2026\">2026</h2>\n            <span class=\"archive-year__count\">3 entries</span>\n          </div>\n          <section class=\"archive-month\" aria-labelledby=\"month-2026-march\">\n            <div class=\"archive-month__head\">\n              <h3 class=\"archive-month__title\" id=\"month-2026-march\">March</h3>\n              <span class=\"archive-month__count\">3 posts</span>\n            </div>\n            <ol class=\"entry-list\">\n              <li>\n                <a class=\"entry-link\" href=\"./blog/2026-03-21-desk-notes-opens.html\">\n                  <span class=\"entry-date\">03-21</span>\n                  <span class=\"entry-main\">\n                    <strong class=\"entry-title\">Desk Notes Opens</strong>\n                    <span class=\"entry-excerpt\">A short opener explaining what belongs in this archive and why it lives separately from the homepage.</span>\n                  </span>\n                  <span class=\"entry-tag\">note</span>\n                </a>\n              </li>\n              <li>\n                <a class=\"entry-link\" href=\"./blog/2026-03-21-photo-roll-template.html\">\n                  <span class=\"entry-date\">03-21</span>\n                  <span class=\"entry-main\">\n                    <strong class=\"entry-title\">Photo Roll Template</strong>\n                    <span class=\"entry-excerpt\">A starter format for image-led entries: a few photos, a short caption trail, and one compact reflection.</span>\n                  </span>\n                  <span class=\"entry-tag\">photo</span>\n                </a>\n              </li>\n              <li>\n                <a class=\"entry-link\" href=\"./blog/2026-03-20-short-thought-template.html\">\n                  <span class=\"entry-date\">03-20</span>\n                  <span class=\"entry-main\">\n                    <strong class=\"entry-title\">Short Thought Template</strong>\n                    <span class=\"entry-excerpt\">A text-first entry pattern for quick fragments, unfinished ideas, or one-day mood logs.</span>\n                  </span>\n                  <span class=\"entry-tag\">text</span>\n                </a>\n              </li>\n            </ol>\n          </section>\n        </section>\n      </section>\n    </main>\n  </body>\n</html>\n",
+    "desk-notes.css": ":root {\n  color-scheme: light;\n  --bg-top: #f3eee4;\n  --bg-bottom: #ddd4c7;\n  --paper: rgba(249, 246, 238, 0.94);\n  --paper-strong: rgba(252, 250, 244, 0.98);\n  --paper-deep: rgba(236, 231, 220, 0.96);\n  --line: #2b251f;\n  --line-soft: rgba(43, 37, 31, 0.22);\n  --ink: #171411;\n  --muted: #6b6459;\n  --shadow: 8px 8px 0 rgba(23, 20, 17, 0.12);\n  --font-display: \"Silkscreen\", monospace;\n  --font-body: \"VT323\", \"IBM Plex Mono\", \"PingFang SC\", \"Noto Sans SC\", monospace;\n  --font-human: \"Instrument Sans\", \"PingFang SC\", \"Noto Sans SC\", sans-serif;\n  --font-mono: \"IBM Plex Mono\", \"SFMono-Regular\", \"Consolas\", monospace;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  margin: 0;\n  min-width: 320px;\n  background:\n    radial-gradient(circle at top, rgba(255, 255, 255, 0.42), transparent 32%),\n    linear-gradient(180deg, var(--bg-top) 0%, #ece4d7 48%, var(--bg-bottom) 100%);\n  color: var(--ink);\n  font-family: var(--font-human);\n}\n\nbody::before {\n  content: \"\";\n  position: fixed;\n  inset: 0;\n  pointer-events: none;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 24%),\n    radial-gradient(circle at 84% 12%, rgba(214, 184, 124, 0.12), transparent 18%);\n}\n\na {\n  color: inherit;\n  text-decoration: none;\n}\n\na:focus-visible,\nbutton:focus-visible {\n  outline: 3px solid var(--line);\n  outline-offset: 4px;\n}\n\n.skip-link {\n  position: absolute;\n  left: 1rem;\n  top: 1rem;\n  z-index: 20;\n  transform: translateY(-180%);\n  padding: 0.7rem 1rem;\n  border: 2px solid var(--line);\n  background: var(--paper-strong);\n  font-family: var(--font-display);\n  font-size: 0.72rem;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  transition: transform 180ms ease;\n}\n\n.skip-link:focus {\n  transform: translateY(0);\n}\n\n.site-bar {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  border-bottom: 1.5px solid var(--line);\n  background: rgba(250, 248, 242, 0.88);\n  backdrop-filter: blur(8px);\n}\n\n.site-bar__inner {\n  width: min(calc(100% - 28px), 980px);\n  margin: 0 auto;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  padding: 0.78rem 0;\n}\n\n.site-bar__title {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: 0.8rem;\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n}\n\n.site-nav {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.48rem;\n}\n\n.site-nav a {\n  min-height: 40px;\n  display: inline-flex;\n  align-items: center;\n  padding: 0.34rem 0.68rem;\n  border: 1.5px solid var(--line);\n  background: linear-gradient(180deg, var(--paper-strong) 0%, var(--paper-deep) 100%);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  line-height: 1;\n  box-shadow: 2px 2px 0 rgba(23, 20, 17, 0.1);\n  transition: transform 180ms ease, box-shadow 180ms ease;\n}\n\n.site-nav a:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 4px 4px 0 rgba(23, 20, 17, 0.14);\n}\n\n.archive-shell,\n.post-shell {\n  width: min(calc(100% - 28px), 980px);\n  margin: 0 auto;\n  padding: 1.4rem 0 3.4rem;\n}\n\n.post-shell {\n  display: grid;\n  justify-items: center;\n}\n\n.archive-card,\n.post-card {\n  border: 2px solid var(--line);\n  background: linear-gradient(180deg, var(--paper-strong) 0%, var(--paper) 100%);\n  box-shadow: var(--shadow);\n}\n\n.archive-card {\n  padding: clamp(1.1rem, 2vw, 1.65rem);\n}\n\n.post-card {\n  padding: clamp(1rem, 2vw, 1.8rem);\n  width: min(100%, 900px);\n  margin: 0 auto;\n}\n\n.hero-kicker,\n.archive-year__count,\n.archive-month__count,\n.entry-tag,\n.post-meta,\n.caption,\n.note-label {\n  font-family: var(--font-mono);\n  font-size: 0.72rem;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n}\n\n.hero-kicker {\n  margin: 0 0 0.7rem;\n  color: var(--muted);\n}\n\n.hero-title,\n.post-title {\n  margin: 0;\n  line-height: 0.94;\n  letter-spacing: -0.04em;\n}\n\n.hero-title {\n  font-size: clamp(2.4rem, 7vw, 4.9rem);\n}\n\n.post-title {\n  font-size: clamp(2rem, 6vw, 3.8rem);\n}\n\n.hero-desc,\n.post-intro {\n  margin: 0.85rem 0 0;\n  max-width: 68ch;\n  color: var(--muted);\n  font-size: 1rem;\n  line-height: 1.65;\n}\n\n.archive-summary {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.55rem;\n  margin: 1.25rem 0 0;\n  padding: 0;\n  list-style: none;\n}\n\n.archive-summary li {\n  min-height: 40px;\n  display: inline-flex;\n  align-items: center;\n  padding: 0.4rem 0.65rem;\n  border: 1.5px solid var(--line);\n  background: rgba(249, 246, 238, 0.92);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  line-height: 1;\n}\n\n.archive-note {\n  margin: 1.15rem 0 0;\n  padding-top: 1rem;\n  border-top: 1px dashed var(--line-soft);\n  max-width: 62ch;\n  color: var(--muted);\n  font-size: 0.98rem;\n  line-height: 1.65;\n}\n\n.archive-year {\n  margin-top: 2rem;\n  padding-top: 1.2rem;\n  border-top: 1.5px solid var(--line);\n}\n\n.archive-year__head,\n.archive-month__head {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 1rem;\n}\n\n.archive-year__title {\n  margin: 0;\n  font-family: var(--font-human);\n  font-size: clamp(1.4rem, 3vw, 1.9rem);\n}\n\n.archive-year__count,\n.archive-month__count {\n  color: var(--muted);\n}\n\n.archive-month {\n  margin-top: 1.35rem;\n}\n\n.archive-month__title {\n  margin: 0;\n  font-family: var(--font-body);\n  font-size: 1.3rem;\n  line-height: 1;\n}\n\n.entry-list {\n  margin: 0.9rem 0 0;\n  padding: 0;\n  list-style: none;\n  border-top: 1px solid var(--line-soft);\n}\n\n.entry-list li + li {\n  border-top: 1px solid var(--line-soft);\n}\n\n.entry-link {\n  display: grid;\n  grid-template-columns: 90px minmax(0, 1fr) auto;\n  gap: 1rem;\n  align-items: start;\n  padding: 0.9rem 0;\n  transition: transform 180ms ease;\n}\n\n.entry-link:hover {\n  transform: translateX(3px);\n}\n\n.entry-date {\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: 0.76rem;\n  line-height: 1.6;\n}\n\n.entry-main {\n  min-width: 0;\n}\n\n.entry-title {\n  margin: 0;\n  font-size: 1.04rem;\n  line-height: 1.3;\n}\n\n.entry-excerpt {\n  margin: 0.3rem 0 0;\n  color: var(--muted);\n  font-size: 0.96rem;\n  line-height: 1.6;\n}\n\n.entry-tag {\n  align-self: center;\n  color: var(--muted);\n  white-space: nowrap;\n}\n\n.post-back {\n  display: inline-flex;\n  align-items: center;\n  min-height: 40px;\n  margin-bottom: 1rem;\n  padding: 0.35rem 0.7rem;\n  border: 1.5px solid var(--line);\n  background: linear-gradient(180deg, var(--paper-strong) 0%, var(--paper-deep) 100%);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  box-shadow: 2px 2px 0 rgba(23, 20, 17, 0.1);\n  transition: transform 180ms ease, box-shadow 180ms ease;\n}\n\n.post-back:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 4px 4px 0 rgba(23, 20, 17, 0.14);\n}\n\n.post-meta {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.8rem;\n  margin: 0.9rem 0 0;\n  color: var(--muted);\n}\n\n.post-intro {\n  margin-top: 1rem;\n}\n\n.post-prose {\n  display: grid;\n  gap: 0.9rem;\n  margin-top: 1.35rem;\n  max-width: 74ch;\n}\n\n.post-prose p,\n.post-prose li {\n  margin: 0;\n  font-size: 1rem;\n  line-height: 1.72;\n}\n\n.post-prose ul {\n  margin: 0;\n  padding-left: 1.2rem;\n}\n\n.rule {\n  height: 1px;\n  margin: 1.35rem 0;\n  background: repeating-linear-gradient(90deg, rgba(43, 37, 31, 0.72) 0 8px, transparent 8px 12px);\n  opacity: 0.28;\n}\n\n.photo-roll {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 0.9rem;\n  margin-top: 1.1rem;\n}\n\n.photo-card {\n  margin: 0;\n  border: 1.5px solid var(--line);\n  background: rgba(248, 245, 237, 0.94);\n  box-shadow: 3px 3px 0 rgba(23, 20, 17, 0.1);\n}\n\n.photo-card__frame {\n  display: grid;\n  place-items: center;\n  min-height: 220px;\n  padding: 1rem;\n  border-bottom: 1px solid var(--line-soft);\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent),\n    repeating-linear-gradient(0deg, rgba(23, 20, 17, 0.04) 0 2px, transparent 2px 10px);\n  color: var(--muted);\n  font-family: var(--font-body);\n  font-size: 1.08rem;\n}\n\n.caption {\n  padding: 0.7rem 0.85rem 0.8rem;\n  color: var(--muted);\n}\n\n.note-block {\n  margin-top: 1.1rem;\n  padding: 0.95rem 1rem;\n  border: 1.5px solid var(--line);\n  background: linear-gradient(180deg, rgba(252, 250, 244, 0.98) 0%, rgba(241, 236, 226, 0.98) 100%);\n}\n\n.note-label {\n  display: block;\n  margin-bottom: 0.45rem;\n  color: var(--muted);\n}\n\n.footer-links {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.55rem;\n  margin-top: 1.5rem;\n  padding-top: 1rem;\n  border-top: 1px dashed var(--line-soft);\n}\n\n.footer-links a {\n  min-height: 38px;\n  display: inline-flex;\n  align-items: center;\n  padding: 0.34rem 0.7rem;\n  border: 1.5px solid var(--line);\n  background: rgba(249, 246, 238, 0.92);\n  font-family: var(--font-body);\n  font-size: 1rem;\n  box-shadow: 2px 2px 0 rgba(23, 20, 17, 0.1);\n  transition: transform 180ms ease, box-shadow 180ms ease;\n}\n\n.footer-links a:hover {\n  transform: translate(-2px, -2px);\n  box-shadow: 4px 4px 0 rgba(23, 20, 17, 0.14);\n}\n\n@media (max-width: 780px) {\n  .entry-link {\n    grid-template-columns: 1fr;\n    gap: 0.35rem;\n  }\n\n  .entry-tag {\n    justify-self: start;\n  }\n\n  .photo-roll {\n    grid-template-columns: 1fr;\n  }\n}\n\n@media (max-width: 560px) {\n  .site-bar__inner {\n    align-items: flex-start;\n    flex-direction: column;\n  }\n\n  .archive-shell,\n  .post-shell {\n    width: min(calc(100% - 20px), 980px);\n  }\n\n  .archive-card,\n  .post-card {\n    padding: 1rem;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  html {\n    scroll-behavior: auto;\n  }\n\n  *,\n  *::before,\n  *::after {\n    animation: none !important;\n    transition-duration: 0.01ms !important;\n    transition-delay: 0ms !important;\n  }\n}\n",
+    "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>孙翌</title>\n    <meta\n      name=\"description\"\n      content=\"A personal page for 孙翌, featuring background, research, interests, and QR-code contact panels.\"\n    />\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n    <link rel=\"preload\" href=\"./wechat.jpg\" as=\"image\" />\n    <link rel=\"preload\" href=\"./rednote.jpg\" as=\"image\" />\n    <link rel=\"preload\" href=\"./TouXiang.png\" as=\"image\" />\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Silkscreen:wght@400;700&amp;family=VT323&amp;display=swap\"\n      rel=\"stylesheet\"\n    />\n    <style>\n      :root {\n        color-scheme: light;\n        --shell-top: #d8d2c7;\n        --shell-mid: #c9c2b6;\n        --shell-bottom: #b7b0a2;\n        --shell-line: #8f887d;\n        --shell-shadow: rgba(24, 24, 20, 0.22);\n        --screen: #171717;\n        --screen-raised: #2d2d29;\n        --screen-grid: rgba(255, 255, 255, 0.06);\n        --paper: #f1efe7;\n        --paper-deep: #e3dfd2;\n        --paper-dither: rgba(17, 17, 17, 0.05);\n        --ink: #111111;\n        --muted: #5f5c54;\n        --line: #7d7b73;\n        --inverse: #f5f3ec;\n        --crt-bg-top: #cfd0c7;\n        --crt-bg-mid: #e3e2d8;\n        --crt-bg-bottom: #f1efe6;\n        --crt-ink: #171512;\n        --crt-line: #1e1b17;\n        --crt-line-soft: rgba(30, 27, 23, 0.42);\n        --crt-line-faint: rgba(30, 27, 23, 0.14);\n        --crt-shadow: rgba(17, 17, 17, 0.56);\n        --crt-paper: rgba(248, 246, 239, 0.9);\n        --crt-paper-strong: rgba(250, 249, 243, 0.97);\n        --crt-paper-deep: rgba(235, 232, 222, 0.97);\n        --shadow-hard: 4px 4px 0 #111111;\n        --focus-ring: 3px solid #111111;\n        --radius-shell: 26px;\n        --space-1: 0.375rem;\n        --space-2: 0.625rem;\n        --space-3: 0.875rem;\n        --space-4: 1.125rem;\n        --space-5: 1.5rem;\n        --space-6: 2rem;\n        --font-display: \"Silkscreen\", monospace;\n        --font-body: \"VT323\", \"IBM Plex Mono\", \"PingFang SC\", \"Hiragino Sans GB\",\n          \"Noto Sans SC\", monospace;\n        --font-human: \"Instrument Sans\", \"PingFang SC\", \"Hiragino Sans GB\",\n          \"Noto Sans SC\", sans-serif;\n        --font-mono: \"IBM Plex Mono\", \"SFMono-Regular\", \"Consolas\", monospace;\n      }\n\n      * {\n        box-sizing: border-box;\n      }\n\n      html {\n        scroll-behavior: smooth;\n      }\n\n      body {\n        margin: 0;\n        min-height: 100vh;\n        font-family: var(--font-human);\n        color: var(--ink);\n        background:\n          radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 32%),\n          linear-gradient(180deg, #f2eee6 0%, #e7e0d3 52%, #ddd4c7 100%);\n      }\n\n      body::before {\n        content: \"\";\n        position: fixed;\n        inset: 0;\n        pointer-events: none;\n        opacity: 0;\n        background: none;\n      }\n\n      body::after {\n        content: \"\";\n        position: fixed;\n        inset: 0;\n        pointer-events: none;\n        background:\n          linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 26%),\n          linear-gradient(180deg, transparent 0%, rgba(102, 84, 56, 0.06) 100%);\n      }\n\n      img {\n        display: block;\n        max-width: 100%;\n      }\n\n      a {\n        color: inherit;\n      }\n\n      a:focus-visible {\n        outline: var(--focus-ring);\n        outline-offset: 4px;\n      }\n\n      .skip-link {\n        position: absolute;\n        left: 1rem;\n        top: 1rem;\n        z-index: 20;\n        padding: 0.7rem 1rem;\n        border: 2px solid var(--ink);\n        background: var(--paper);\n        font-family: var(--font-display);\n        font-size: 0.72rem;\n        text-transform: uppercase;\n        letter-spacing: 0.1em;\n        transform: translateY(-180%);\n        transition: transform 180ms ease;\n      }\n\n      .skip-link:focus {\n        transform: translateY(0);\n      }\n\n      .stage {\n        position: relative;\n        padding: clamp(1.5rem, 4vw, 3.4rem) clamp(1rem, 3vw, 2rem)\n          clamp(2.8rem, 7vw, 4.8rem);\n      }\n\n      .computer-scene {\n        position: relative;\n        width: min(100%, 110rem);\n        margin: 0 auto;\n        display: grid;\n        justify-items: center;\n        gap: clamp(0.25rem, 1.2vw, 0.9rem);\n      }\n\n      .computer-scene__shadow {\n        position: absolute;\n        left: 50%;\n        bottom: clamp(8.5rem, 15vw, 10rem);\n        width: min(56%, 26rem);\n        height: clamp(2rem, 5vw, 3rem);\n        transform: translateX(-50%);\n        border-radius: 999px;\n        background: radial-gradient(\n          closest-side,\n          rgba(90, 69, 33, 0.32) 0%,\n          rgba(90, 69, 33, 0.16) 58%,\n          transparent 100%\n        );\n        filter: blur(12px);\n        pointer-events: none;\n      }\n\n      .machine {\n        position: relative;\n        width: min(100%, 54rem);\n        margin: 0 auto;\n        display: grid;\n        justify-items: center;\n        z-index: 2;\n      }\n\n      .machine__handle {\n        position: relative;\n        width: 74%;\n        height: 1.34rem;\n        margin: 0 auto -0.28rem;\n        border: 1px solid rgba(191, 177, 151, 0.95);\n        border-bottom-color: rgba(160, 137, 98, 0.72);\n        border-radius: 0.5rem 0.5rem 0 0;\n        background:\n          linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 22%),\n          linear-gradient(\n            90deg,\n            rgba(255, 255, 255, 0.2) 0%,\n            transparent 14%,\n            transparent 86%,\n            rgba(139, 113, 76, 0.12) 100%\n          ),\n          linear-gradient(180deg, rgba(244, 235, 220, 0.99) 0%, rgba(223, 212, 191, 0.98) 56%, rgba(210, 197, 171, 0.98) 100%);\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.8),\n          inset 0 -8px 10px rgba(146, 121, 82, 0.18),\n          inset 18px 0 18px rgba(255, 255, 255, 0.05),\n          inset -18px 0 18px rgba(132, 107, 69, 0.08),\n          0 1px 0 rgba(255, 255, 255, 0.34),\n          0 7px 12px rgba(0, 0, 0, 0.04);\n        overflow: hidden;\n        z-index: 3;\n      }\n\n      .machine__handle::before,\n      .machine__handle::after {\n        content: \"\";\n        position: absolute;\n        top: 0.1rem;\n        bottom: 0.14rem;\n        width: 1px;\n        background: rgba(165, 151, 127, 0.92);\n        box-shadow:\n          1px 0 0 rgba(255, 255, 255, 0.45),\n          0 0 0 1px rgba(255, 255, 255, 0.06);\n      }\n\n      .machine__handle::before {\n        left: 24.5%;\n      }\n\n      .machine__handle::after {\n        right: 24.5%;\n      }\n\n      .machine__shell {\n        --shell-side-pad: clamp(0.52rem, 1.6vw, 0.68rem);\n        --shell-bottom-pad: clamp(0.8rem, 1.7vw, 0.92rem);\n        position: relative;\n        width: 100%;\n        padding: clamp(1.02rem, 1.95vw, 1.28rem) var(--shell-side-pad) var(--shell-bottom-pad);\n        border: 1px solid rgba(184, 170, 148, 0.96);\n        border-radius: 1.45rem;\n        background:\n          radial-gradient(90% 130% at -8% 52%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 56%),\n          radial-gradient(90% 130% at 108% 52%, rgba(153, 128, 88, 0.18) 0%, rgba(153, 128, 88, 0) 56%),\n          radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.56), transparent 18%),\n          linear-gradient(\n            90deg,\n            rgba(255, 255, 255, 0.18) 0%,\n            transparent 12%,\n            transparent 88%,\n            rgba(122, 101, 68, 0.1) 100%\n          ),\n          linear-gradient(180deg, #f6eedf 0%, #eee3cf 34%, #dbcaaa 76%, #cfbd9d 100%);\n        box-shadow:\n          inset 1px 1px 0 rgba(255, 255, 255, 0.8),\n          inset 34px 0 38px rgba(255, 255, 255, 0.05),\n          inset -34px 0 40px rgba(132, 107, 69, 0.08),\n          inset 0 -34px 38px rgba(169, 144, 103, 0.14),\n          inset -2px -2px 0 rgba(147, 130, 101, 0.18),\n          0 18px 30px rgba(100, 83, 54, 0.24);\n        display: grid;\n        justify-items: center;\n        gap: 0;\n        z-index: 2;\n      }\n\n      .machine__shell::before {\n        content: \"\";\n        position: absolute;\n        inset: 0.26rem;\n        border-radius: 1.24rem;\n        border: 1px solid rgba(255, 255, 255, 0.44);\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.36),\n          inset 0 -1px 0 rgba(143, 119, 83, 0.12);\n        pointer-events: none;\n      }\n\n      .machine__shell::after {\n        content: \"\";\n        position: absolute;\n        left: 0.74rem;\n        right: 0.74rem;\n        bottom: -0.92rem;\n        height: 1.46rem;\n        border-radius: 0 0 1rem 1rem;\n        background: linear-gradient(180deg, rgba(181, 163, 134, 0.45), rgba(181, 163, 134, 0));\n        filter: blur(1.6px);\n        z-index: -1;\n      }\n\n      .screen-well {\n        position: relative;\n        width: min(100%, 50.5rem);\n        margin-top: 0.12rem;\n        padding: 0.66rem 0.72rem 0.84rem;\n        border-radius: 1.12rem;\n        background:\n          radial-gradient(120% 155% at -10% 50%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 48%),\n          radial-gradient(120% 155% at 110% 50%, rgba(155, 125, 81, 0.18) 0%, rgba(155, 125, 81, 0) 52%),\n          linear-gradient(145deg, #f9f2e4 0%, #eadcc1 35%, #cfbd9f 100%);\n        box-shadow:\n          inset 18px 18px 24px rgba(122, 101, 68, 0.22),\n          inset -10px -10px 16px rgba(255, 255, 255, 0.5),\n          inset 24px 0 24px rgba(255, 255, 255, 0.05),\n          inset -24px 0 24px rgba(129, 102, 64, 0.06),\n          0 2px 0 rgba(255, 255, 255, 0.22);\n        overflow: hidden;\n        isolation: isolate;\n        z-index: 2;\n      }\n\n      .screen-well::before {\n        content: \"\";\n        position: absolute;\n        inset: 0.24rem 0.28rem 0.38rem;\n        border-radius: 0.9rem;\n        box-shadow:\n          inset 16px 16px 18px rgba(115, 90, 57, 0.12),\n          inset -8px -8px 12px rgba(255, 255, 255, 0.34),\n          inset 0 1px 0 rgba(255, 255, 255, 0.54),\n          inset 0 -1px 0 rgba(130, 104, 68, 0.16);\n        pointer-events: none;\n        z-index: 0;\n      }\n\n      .screen-well::after {\n        content: \"\";\n        position: absolute;\n        left: 0.74rem;\n        right: 0.74rem;\n        bottom: 0.26rem;\n        height: 0.58rem;\n        border-radius: 0 0 0.66rem 0.66rem;\n        background: linear-gradient(180deg, rgba(128, 102, 64, 0.2), rgba(128, 102, 64, 0));\n        filter: blur(0.4px);\n        opacity: 0.95;\n        pointer-events: none;\n        z-index: 0;\n      }\n\n      .screen-frame {\n        position: relative;\n        width: 100%;\n        aspect-ratio: 1.42 / 1;\n        padding: 0.5rem;\n        margin: 0 auto;\n        border: 1px solid #090806;\n        border-radius: 0.96rem;\n        background:\n          linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 12%),\n          linear-gradient(180deg, #47453f 0%, #262421 16%, #121211 52%, #090909 100%);\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.08),\n          inset 0 0 0 1px rgba(255, 255, 255, 0.03),\n          inset 0 0 0 6px rgba(0, 0, 0, 0.28),\n          inset 0 -14px 18px rgba(0, 0, 0, 0.18),\n          0 5px 0 rgba(0, 0, 0, 0.18),\n          0 12px 20px rgba(0, 0, 0, 0.14);\n        display: flex;\n        z-index: 1;\n      }\n\n      .screen-frame::before {\n        content: \"\";\n        position: absolute;\n        inset: 0.16rem;\n        border-radius: 0.8rem;\n        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.05),\n          inset 0 -7px 14px rgba(0, 0, 0, 0.46),\n          inset 7px 0 12px rgba(255, 255, 255, 0.02),\n          inset -8px 0 14px rgba(0, 0, 0, 0.2);\n        pointer-events: none;\n      }\n\n      .screen-frame::after {\n        content: \"\";\n        position: absolute;\n        left: 0.62rem;\n        right: 0.62rem;\n        bottom: -0.38rem;\n        height: 0.52rem;\n        border-radius: 0 0 0.56rem 0.56rem;\n        background: linear-gradient(180deg, rgba(16, 16, 16, 0.28), rgba(16, 16, 16, 0));\n        filter: blur(1.8px);\n        pointer-events: none;\n        z-index: -1;\n      }\n\n      .screen {\n        position: relative;\n        width: 100%;\n        min-height: 0;\n        display: flex;\n        flex-direction: column;\n        overflow: hidden;\n        border: 1px solid #070707;\n        border-radius: 0.84rem;\n        background:\n          radial-gradient(120% 74% at 50% 2%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 18%, rgba(255, 255, 255, 0) 42%),\n          radial-gradient(120% 100% at 50% 118%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0) 44%),\n          linear-gradient(180deg, var(--crt-bg-top) 0%, var(--crt-bg-mid) 20%, var(--crt-bg-bottom) 100%);\n        box-shadow:\n          inset 0 0 0 1px rgba(255, 255, 255, 0.12),\n          inset 0 -10px 20px rgba(0, 0, 0, 0.1),\n          inset 0 0 32px rgba(0, 0, 0, 0.22),\n          inset 14px 0 22px rgba(255, 255, 255, 0.025),\n          inset -14px 0 24px rgba(0, 0, 0, 0.09);\n        z-index: 1;\n      }\n\n      .screen::before {\n        content: \"\";\n        position: absolute;\n        inset: 0;\n        pointer-events: none;\n        opacity: 0.54;\n        background:\n          linear-gradient(126deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.14) 8%, transparent 22%, transparent 100%),\n          radial-gradient(110% 84% at 50% -10%, rgba(255, 255, 255, 0.14) 0%, transparent 42%),\n          repeating-linear-gradient(180deg, rgba(18, 18, 18, 0.032) 0 1px, transparent 1px 3px);\n      }\n\n      .screen::after {\n        content: \"\";\n        position: absolute;\n        inset: 0;\n        pointer-events: none;\n        background:\n          radial-gradient(118% 112% at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.19) 100%);\n        box-shadow:\n          inset 0 0 0 1px rgba(255, 255, 255, 0.09),\n          inset 0 0 56px rgba(0, 0, 0, 0.26),\n          inset 14px 0 18px rgba(0, 0, 0, 0.05),\n          inset -16px 0 20px rgba(0, 0, 0, 0.1),\n          inset 0 -8px 12px rgba(0, 0, 0, 0.08),\n          inset 0 1px 0 rgba(255, 255, 255, 0.08);\n      }\n\n      .machine__utility {\n        position: relative;\n        width: min(100%, 50.5rem);\n        min-height: 4.92rem;\n        margin-top: 0.18rem;\n        z-index: 2;\n      }\n\n      .machine__utility::before {\n        content: \"\";\n        position: absolute;\n        left: 1.16rem;\n        right: 1.16rem;\n        top: -0.22rem;\n        height: 1.14rem;\n        background: linear-gradient(180deg, rgba(88, 67, 36, 0.24), rgba(88, 67, 36, 0));\n        filter: blur(2px);\n        pointer-events: none;\n      }\n\n      .machine__utility::after {\n        content: \"\";\n        position: absolute;\n        left: 1.58rem;\n        right: 1.58rem;\n        bottom: 0.08rem;\n        height: 0.2rem;\n        border-radius: 0 0 0.48rem 0.48rem;\n        background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(156, 127, 82, 0.06) 55%, rgba(156, 127, 82, 0) 100%);\n        opacity: 0.26;\n        pointer-events: none;\n      }\n\n      .machine__lower {\n        position: relative;\n        width: calc(100% + var(--shell-side-pad) + var(--shell-side-pad));\n        max-width: calc(100% + var(--shell-side-pad) + var(--shell-side-pad));\n        min-height: 3.92rem;\n        margin-top: -0.24rem;\n        margin-inline: calc(0px - var(--shell-side-pad));\n        margin-bottom: calc(0px - var(--shell-bottom-pad));\n        border: 1px solid rgba(177, 159, 126, 0.92);\n        border-top: 1px solid rgba(118, 93, 56, 0.76);\n        border-radius: 0 0 1.38rem 1.38rem;\n        background:\n          linear-gradient(180deg, rgba(120, 94, 57, 0.12) 0%, rgba(255, 255, 255, 0) 0.72rem),\n          radial-gradient(115% 150% at -12% 50%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 48%),\n          radial-gradient(115% 150% at 112% 50%, rgba(139, 114, 76, 0.14) 0%, rgba(139, 114, 76, 0) 48%),\n          linear-gradient(\n            90deg,\n            rgba(255, 255, 255, 0.15) 0%,\n            transparent 11%,\n            transparent 89%,\n            rgba(132, 109, 73, 0.08) 100%\n          ),\n          linear-gradient(180deg, rgba(238, 229, 211, 0.99) 0%, rgba(216, 201, 171, 0.99) 100%);\n        box-shadow:\n          0 -1px 0 rgba(255, 255, 255, 0.18),\n          inset 0 1px 0 rgba(255, 255, 255, 0.52),\n          inset 0 18px 20px rgba(137, 113, 75, 0.14),\n          inset 22px 0 22px rgba(151, 127, 87, 0.05),\n          inset -22px 0 22px rgba(151, 127, 87, 0.05),\n          0 10px 18px rgba(96, 77, 45, 0.13);\n        isolation: isolate;\n        z-index: 1;\n      }\n\n      .machine__lower::before {\n        content: \"\";\n        position: absolute;\n        left: 0;\n        right: 0;\n        top: 0;\n        height: 0.34rem;\n        background: linear-gradient(180deg, rgba(86, 64, 31, 0.34), rgba(255, 255, 255, 0.16));\n        z-index: 0;\n      }\n\n      .machine__lower::after {\n        content: \"\";\n        position: absolute;\n        inset: 0.5rem 0 0;\n        border-radius: 0 0 1.1rem 1.1rem;\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.2),\n          inset 0 18px 18px rgba(137, 113, 75, 0.1),\n          inset 0 -1px 0 rgba(162, 135, 94, 0.12);\n        opacity: 0.88;\n        pointer-events: none;\n        z-index: 0;\n      }\n\n      .machine__signature {\n        position: absolute;\n        left: 0.96rem;\n        bottom: 0.72rem;\n        width: 0.96rem;\n        height: 1.16rem;\n        display: inline-block;\n        z-index: 1;\n      }\n\n      .machine__apple {\n        display: block;\n        width: 100%;\n        height: 100%;\n        filter:\n          drop-shadow(0 1px 0 rgba(255, 255, 255, 0.42))\n          drop-shadow(0 1px 1px rgba(98, 80, 48, 0.16));\n      }\n\n      .machine__apple svg {\n        display: block;\n        width: 100%;\n        height: 100%;\n      }\n\n      .machine__drive {\n        position: absolute;\n        right: 0.78rem;\n        top: 0.58rem;\n        width: 10.9rem;\n        height: 2.42rem;\n        background: none;\n        border: 0;\n        box-shadow: none;\n        z-index: 1;\n      }\n\n      .machine__drive::before,\n      .machine__drive::after {\n        content: \"\";\n        position: absolute;\n        background: linear-gradient(\n          180deg,\n          rgba(191, 173, 138, 0.92) 0%,\n          rgba(244, 237, 220, 0.98) 30%,\n          rgba(206, 188, 153, 0.98) 100%\n        );\n        box-shadow:\n          inset 0 2px 5px rgba(121, 98, 59, 0.16),\n          inset 0 -1px 0 rgba(255, 255, 255, 0.48);\n      }\n\n      .machine__drive::before {\n        left: 0;\n        top: 0.62rem;\n        width: 8.58rem;\n        height: 0.84rem;\n        border: 1px solid rgba(143, 124, 91, 0.46);\n        border-right: 0;\n        border-radius: 0.12rem 0 0 0.12rem;\n      }\n\n      .machine__drive::after {\n        right: 0.56rem;\n        top: 0.14rem;\n        width: 1.92rem;\n        height: 1.32rem;\n        border: 1px solid rgba(143, 124, 91, 0.46);\n        border-radius: 0.12rem;\n      }\n\n      .machine__drive-slot {\n        position: absolute;\n        left: 0.44rem;\n        top: 0.95rem;\n        width: 8.04rem;\n        height: 0.12rem;\n        border-radius: 0.04rem;\n        background: #121212;\n        box-shadow:\n          0 1px 0 rgba(255, 255, 255, 0.08),\n          0 -1px 0 rgba(108, 87, 54, 0.14);\n      }\n\n      .machine__drive-lip {\n        position: absolute;\n        left: 0.22rem;\n        top: 0.76rem;\n        width: 8.36rem;\n        height: 0.08rem;\n        border-radius: 999px;\n        background: rgba(255, 255, 255, 0.48);\n        box-shadow:\n          0 0.5rem 0 rgba(176, 156, 121, 0.28),\n          0 0.58rem 0 rgba(110, 87, 50, 0.12);\n      }\n\n      .machine__drive-eject {\n        position: absolute;\n        right: 0.84rem;\n        top: 0.5rem;\n        width: 0.74rem;\n        height: 0.74rem;\n        border: 1px solid rgba(140, 119, 84, 0.54);\n        border-radius: 0.08rem;\n        background: linear-gradient(\n          180deg,\n          rgba(249, 241, 224, 0.98) 0%,\n          rgba(212, 195, 163, 0.98) 100%\n        );\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.4),\n          inset 0 -1px 0 rgba(124, 100, 62, 0.14);\n      }\n\n      .machine__drive-eject::before {\n        content: \"\";\n        position: absolute;\n        inset: 0.14rem;\n        border-top: 1px solid rgba(120, 98, 64, 0.34);\n        border-left: 1px solid rgba(120, 98, 64, 0.24);\n        opacity: 0.75;\n      }\n\n      .machine__drive-dot {\n        position: absolute;\n        right: 0.1rem;\n        top: 0.9rem;\n        width: 0.08rem;\n        height: 0.08rem;\n        border-radius: 50%;\n        background: rgba(82, 61, 32, 0.86);\n      }\n\n      .machine__switch {\n        position: absolute;\n        right: 0.28rem;\n        top: 0.78rem;\n        width: 1.56rem;\n        height: 1.06rem;\n        border: 1px solid rgba(146, 129, 100, 0.7);\n        border-radius: 0.16rem;\n        background: linear-gradient(\n          180deg,\n          rgba(245, 237, 223, 0.96) 0%,\n          rgba(217, 204, 181, 0.96) 100%\n        );\n        box-shadow:\n          inset 0 1px 0 rgba(255, 255, 255, 0.56),\n          inset 0 -1px 0 rgba(102, 82, 49, 0.1),\n          inset 0 0 0 1px rgba(255, 255, 255, 0.12);\n        z-index: 1;\n      }\n\n      .machine__switch::before {\n        content: \"\";\n        position: absolute;\n        right: 0.18rem;\n        top: 0.16rem;\n        width: 0.34rem;\n        height: 0.72rem;\n        border-radius: 0.06rem;\n        background: linear-gradient(180deg, rgba(189, 178, 159, 0.98), rgba(156, 141, 115, 0.98));\n      }\n\n      .machine__switch::after {\n        content: \"\";\n        position: absolute;\n        left: 0.18rem;\n        top: 0.28rem;\n        right: 0.68rem;\n        height: 0.14rem;\n        border-radius: 999px;\n        background: rgba(131, 108, 72, 0.2);\n        box-shadow: 0 0.22rem 0 rgba(255, 255, 255, 0.14);\n      }\n\n      .machine__foot {\n        position: absolute;\n        bottom: -0.08rem;\n        width: 0.88rem;\n        height: 0.2rem;\n        border-radius: 0.08rem;\n        background: rgba(213, 202, 182, 0.98);\n        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);\n        z-index: 1;\n      }\n\n      .machine__foot--left {\n        left: 0.9rem;\n      }\n\n      .machine__foot--right {\n        right: 0.9rem;\n      }\n\n      .menu-bar {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        gap: var(--space-3);\n        padding: 0.28rem 0.5rem 0.24rem;\n        border-bottom: 1px solid var(--crt-line-soft);\n        background: linear-gradient(180deg, rgba(252, 251, 246, 0.86) 0%, rgba(232, 229, 220, 0.68) 100%);\n        font-family: var(--font-body);\n        font-size: 0.84rem;\n        letter-spacing: 0.02em;\n        line-height: 1;\n        color: var(--crt-ink);\n      }\n\n      .menu-bar__left,\n      .menu-bar__right {\n        display: flex;\n        align-items: center;\n        gap: 0.65rem;\n      }\n\n      .menu-bar__mark {\n        width: 0.76rem;\n        height: 0.76rem;\n        display: inline-block;\n        flex: none;\n      }\n\n      .menu-bar__mark svg {\n        display: block;\n        width: 100%;\n        height: 100%;\n        fill: currentColor;\n        shape-rendering: crispEdges;\n      }\n\n      .desktop {\n        display: grid;\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n        gap: 0.46rem;\n        padding: 0.42rem;\n        flex: 1;\n        min-height: 0;\n        overflow: auto;\n        scrollbar-width: thin;\n        scrollbar-color: rgba(24, 22, 19, 0.45) transparent;\n      }\n\n      .desktop::-webkit-scrollbar {\n        width: 0.48rem;\n      }\n\n      .desktop::-webkit-scrollbar-thumb {\n        background: rgba(24, 22, 19, 0.42);\n      }\n\n      .window {\n        display: flex;\n        flex-direction: column;\n        min-width: 0;\n        border: 1.5px solid var(--crt-line);\n        background: var(--crt-paper);\n        box-shadow: 2px 2px 0 var(--crt-shadow);\n      }\n\n      .window__toggle {\n        position: relative;\n        display: flex;\n        width: 100%;\n        align-items: center;\n        gap: var(--space-2);\n        padding: 0.28rem 0.42rem 0.26rem;\n        border: 0;\n        border-bottom: 1.5px solid var(--crt-line);\n        background: linear-gradient(180deg, var(--crt-paper-strong) 0%, var(--crt-paper-deep) 100%);\n        color: inherit;\n        font: inherit;\n        text-align: left;\n        cursor: pointer;\n        transition:\n          background-color 180ms ease,\n          transform 220ms cubic-bezier(0.19, 1, 0.22, 1);\n      }\n\n      .window__toggle:hover {\n        background: linear-gradient(180deg, rgba(252, 251, 246, 0.98) 0%, rgba(242, 239, 232, 0.98) 100%);\n      }\n\n      .window__toggle:active {\n        transform: translateY(1px);\n      }\n\n      .window__toggle:focus-visible {\n        outline: var(--focus-ring);\n        outline-offset: -5px;\n      }\n\n      .window__toggle::after {\n        content: \"\";\n        position: absolute;\n        inset: 50% 0.45rem auto calc(0.45rem + 1.05rem + 0.45rem);\n        height: 1px;\n        transform: translateY(-50%);\n        opacity: 0.22;\n        background: repeating-linear-gradient(\n          90deg,\n          rgba(30, 27, 23, 0.75) 0 6px,\n          transparent 6px 9px\n        );\n      }\n\n      .window__control {\n        position: relative;\n        z-index: 1;\n        flex: none;\n        width: 0.82rem;\n        height: 0.82rem;\n        border: 1.5px solid var(--crt-line);\n        background: rgba(248, 246, 239, 0.96);\n      }\n\n      .window__control::before,\n      .window__control::after {\n        content: \"\";\n        position: absolute;\n        left: 50%;\n        top: 50%;\n        width: 0.45rem;\n        height: 2px;\n        background: var(--ink);\n        transform: translate(-50%, -50%);\n        transition: transform 260ms cubic-bezier(0.19, 1, 0.22, 1), opacity 180ms ease;\n      }\n\n      .window__control::after {\n        transform: translate(-50%, -50%) rotate(90deg);\n      }\n\n      .window.is-open .window__control::after {\n        opacity: 0;\n        transform: translate(-50%, -50%) rotate(90deg) scaleX(0.3);\n      }\n\n      .window__title {\n        position: relative;\n        z-index: 1;\n        flex: 1;\n        display: flex;\n        align-items: center;\n        gap: 0.48rem;\n        padding-inline: 0.25rem;\n        font-family: var(--font-body);\n        font-size: 0.98rem;\n        letter-spacing: 0.02em;\n        text-transform: none;\n        text-align: left;\n        background: rgba(248, 246, 239, 0.72);\n        color: var(--crt-ink);\n        min-width: 0;\n        white-space: nowrap;\n      }\n\n      .window__title::before {\n        content: none;\n      }\n\n      .pixel-icon {\n        width: 0.82rem;\n        height: 0.82rem;\n        flex: none;\n        display: inline-block;\n        color: currentColor;\n      }\n\n      .pixel-icon svg {\n        display: block;\n        width: 100%;\n        height: 100%;\n        fill: currentColor;\n        shape-rendering: crispEdges;\n      }\n\n      .pixel-icon--doc {\n        width: 0.78rem;\n      }\n\n      .pixel-icon--toolbox {\n        width: 0.9rem;\n      }\n\n      .pixel-icon--contact {\n        width: 0.84rem;\n      }\n\n      .pixel-icon--qr {\n        width: 0.74rem;\n        height: 0.74rem;\n      }\n\n      .pixel-icon--wechat {\n        width: 0.82rem;\n        height: 0.82rem;\n      }\n\n      .pixel-icon--note {\n        width: 0.76rem;\n        height: 0.76rem;\n      }\n\n      .pixel-icon--link,\n      .pixel-icon--mail {\n        width: 0.8rem;\n        height: 0.8rem;\n      }\n\n      .pixel-icon--github {\n        width: 0.9rem;\n        height: 0.9rem;\n      }\n\n      .window__panel {\n        display: grid;\n        grid-template-rows: 0fr;\n        transition: grid-template-rows 360ms cubic-bezier(0.19, 1, 0.22, 1);\n      }\n\n      .window__panel-inner {\n        min-height: 0;\n        overflow: hidden;\n        visibility: hidden;\n        opacity: 0;\n        transform: translateY(-0.5rem);\n        transition:\n          opacity 180ms ease,\n          transform 320ms cubic-bezier(0.19, 1, 0.22, 1),\n          visibility 0s linear 360ms;\n      }\n\n      .window.is-open .window__panel {\n        grid-template-rows: 1fr;\n      }\n\n      .window.is-open .window__panel-inner {\n        visibility: visible;\n        opacity: 1;\n        transform: translateY(0);\n        transition:\n          opacity 220ms ease 80ms,\n          transform 360ms cubic-bezier(0.19, 1, 0.22, 1),\n          visibility 0s linear 0s;\n      }\n\n      .window__body {\n        padding: 0.7rem 0.75rem 0.75rem;\n        background: rgba(248, 246, 239, 0.64);\n      }\n\n      .about-layout {\n        display: grid;\n        grid-template-columns: minmax(0, 1.38fr) clamp(5.2rem, 11vw, 6.4rem);\n        gap: 0.7rem;\n        align-items: start;\n      }\n\n      .about-main {\n        min-width: 0;\n      }\n\n      .portrait-card {\n        position: relative;\n        justify-self: end;\n        width: clamp(5.2rem, 11vw, 6.4rem);\n        padding: 0.22rem;\n        border: 1.5px solid var(--crt-line);\n        background: rgba(245, 243, 235, 0.94);\n        box-shadow: 2px 2px 0 var(--crt-shadow);\n      }\n\n      .portrait-card img {\n        width: 100%;\n        height: auto;\n        border: 1px solid rgba(17, 17, 17, 0.42);\n        filter: grayscale(1) contrast(1.22) brightness(1.03);\n        image-rendering: crisp-edges;\n        mix-blend-mode: multiply;\n        background: #f4f0e5;\n      }\n\n      .window--about {\n        grid-column: 1 / -1;\n      }\n\n      .window--contact {\n        grid-column: 1 / -1;\n      }\n\n      .window--desknotes {\n        grid-column: 1 / -1;\n      }\n\n      .identity {\n        display: grid;\n        gap: 0.25rem;\n        margin-bottom: 1rem;\n      }\n\n      .identity__eyebrow {\n        margin: 0;\n        font-family: var(--font-body);\n        font-size: 1rem;\n        letter-spacing: 0.04em;\n        text-transform: none;\n      }\n\n      h1,\n      h2,\n      h3,\n      p {\n        margin: 0;\n      }\n\n      h1 {\n        font-size: clamp(1.6rem, 4.5vw, 2.8rem);\n        line-height: 0.92;\n        font-weight: 700;\n        font-family: var(--font-human);\n        color: var(--crt-ink);\n      }\n\n      h2 {\n        font-family: var(--font-body);\n        font-size: clamp(1.45rem, 2vw, 1.7rem);\n        line-height: 0.95;\n        font-weight: 400;\n        letter-spacing: 0.03em;\n        margin-bottom: 0.55rem;\n      }\n\n      h3 {\n        font-family: var(--font-body);\n        font-size: 1.18rem;\n        line-height: 1;\n        font-weight: 400;\n        letter-spacing: 0.03em;\n      }\n\n      .prose {\n        display: grid;\n        gap: 0.44rem;\n        max-width: min(100%, 84ch);\n        font-family: var(--font-body);\n        font-size: clamp(1.02rem, 1.45vw, 1.26rem);\n        line-height: 1.03;\n        letter-spacing: 0.015em;\n        color: var(--crt-ink);\n      }\n\n      .info-copy {\n        max-width: min(100%, 68ch);\n        font-family: var(--font-body);\n        font-size: clamp(1rem, 1.4vw, 1.18rem);\n        line-height: 1.03;\n        letter-spacing: 0.015em;\n        color: var(--crt-ink);\n      }\n\n      .contact-grid {\n        display: grid;\n        grid-template-columns: repeat(2, minmax(0, 1fr));\n        gap: var(--space-4);\n        align-items: start;\n      }\n\n      .contact-stack {\n        display: grid;\n        gap: 0.72rem;\n      }\n\n      .contact-direct {\n        display: grid;\n        gap: 0.4rem;\n      }\n\n      .contact-direct__item {\n        display: grid;\n        grid-template-columns: auto minmax(0, 1fr) auto;\n        align-items: center;\n        gap: 0.68rem;\n        min-height: 44px;\n        padding: 0.44rem 0.56rem;\n        border: 1.5px solid var(--crt-line);\n        background: linear-gradient(180deg, var(--crt-paper-strong) 0%, var(--crt-paper-deep) 100%);\n        color: inherit;\n        text-decoration: none;\n        box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.18);\n        transition:\n          transform 180ms ease,\n          box-shadow 180ms ease,\n          background-color 180ms ease;\n      }\n\n      .contact-direct__item--compact {\n        grid-template-columns: minmax(0, 1fr) auto;\n      }\n\n      .contact-direct__item:hover {\n        transform: translate(-2px, -2px);\n        box-shadow: 4px 4px 0 rgba(17, 17, 17, 0.2);\n        background: rgba(252, 251, 246, 0.98);\n      }\n\n      .contact-direct__item:active {\n        transform: translateY(1px);\n      }\n\n      .contact-direct__item:focus-visible {\n        outline: var(--focus-ring);\n        outline-offset: 4px;\n      }\n\n      .contact-direct__label {\n        display: inline-flex;\n        align-items: center;\n        gap: 0.42rem;\n        min-width: 0;\n        font-family: var(--font-body);\n        font-size: 0.98rem;\n        line-height: 1;\n        color: var(--crt-ink);\n        white-space: nowrap;\n      }\n\n      .contact-direct__value {\n        min-width: 0;\n        overflow-wrap: anywhere;\n        font-family: var(--font-mono);\n        font-size: 0.73rem;\n        line-height: 1.35;\n        letter-spacing: 0.02em;\n        color: var(--muted);\n      }\n\n      .contact-direct__action {\n        justify-self: end;\n        padding: 0.18rem 0.42rem;\n        border: 1.5px solid var(--crt-line);\n        background: rgba(248, 246, 239, 0.98);\n        font-family: var(--font-body);\n        font-size: 0.88rem;\n        line-height: 1;\n        white-space: nowrap;\n      }\n\n      .contact-divider {\n        display: flex;\n        align-items: center;\n        gap: 0.5rem;\n        min-height: 1rem;\n        color: var(--muted);\n        font-family: var(--font-mono);\n        font-size: 0.68rem;\n        letter-spacing: 0.14em;\n        text-transform: uppercase;\n      }\n\n      .contact-divider::after {\n        content: \"\";\n        flex: 1;\n        height: 1px;\n        opacity: 0.24;\n        background: repeating-linear-gradient(\n          90deg,\n          rgba(30, 27, 23, 0.85) 0 6px,\n          transparent 6px 10px\n        );\n      }\n\n      .contact-fold {\n        border: 1.5px solid var(--crt-line);\n        background: var(--crt-paper);\n        box-shadow: 2px 2px 0 var(--crt-shadow);\n      }\n\n      .contact-fold__toggle {\n        position: relative;\n        display: flex;\n        width: 100%;\n        align-items: center;\n        gap: var(--space-2);\n        padding: 0.3rem 0.44rem 0.28rem;\n        border: 0;\n        border-bottom: 1.5px solid var(--crt-line);\n        background: linear-gradient(180deg, var(--crt-paper-strong) 0%, var(--crt-paper-deep) 100%);\n        color: inherit;\n        font: inherit;\n        text-align: left;\n        cursor: pointer;\n        transition:\n          background-color 180ms ease,\n          transform 220ms cubic-bezier(0.19, 1, 0.22, 1);\n      }\n\n      .contact-fold__toggle:hover {\n        background: linear-gradient(180deg, rgba(252, 251, 246, 0.98) 0%, rgba(242, 239, 232, 0.98) 100%);\n      }\n\n      .contact-fold__toggle:active {\n        transform: translateY(1px);\n      }\n\n      .contact-fold__toggle:focus-visible {\n        outline: var(--focus-ring);\n        outline-offset: -5px;\n      }\n\n      .contact-fold__toggle::after {\n        content: \"\";\n        position: absolute;\n        inset: 50% 0.45rem auto calc(0.45rem + 1.05rem + 0.45rem);\n        height: 1px;\n        transform: translateY(-50%);\n        opacity: 0.22;\n        background: repeating-linear-gradient(\n          90deg,\n          rgba(30, 27, 23, 0.75) 0 6px,\n          transparent 6px 9px\n        );\n      }\n\n      .contact-fold__control {\n        position: relative;\n        z-index: 1;\n        flex: none;\n        width: 0.8rem;\n        height: 0.8rem;\n        border: 1.5px solid var(--crt-line);\n        background: rgba(248, 246, 239, 0.96);\n      }\n\n      .contact-fold__control::before,\n      .contact-fold__control::after {\n        content: \"\";\n        position: absolute;\n        left: 50%;\n        top: 50%;\n        width: 0.42rem;\n        height: 2px;\n        background: var(--ink);\n        transform: translate(-50%, -50%);\n        transition: transform 260ms cubic-bezier(0.19, 1, 0.22, 1), opacity 180ms ease;\n      }\n\n      .contact-fold__control::after {\n        transform: translate(-50%, -50%) rotate(90deg);\n      }\n\n      .contact-fold.is-open .contact-fold__control::after {\n        opacity: 0;\n        transform: translate(-50%, -50%) rotate(90deg) scaleX(0.3);\n      }\n\n      .contact-fold__label {\n        position: relative;\n        z-index: 1;\n        flex: 1;\n        display: flex;\n        align-items: center;\n        gap: 0.48rem;\n        padding-inline: 0.25rem;\n        background: rgba(248, 246, 239, 0.72);\n        font-family: var(--font-body);\n        font-size: 0.96rem;\n        font-weight: 400;\n        letter-spacing: 0.02em;\n        line-height: 1;\n        color: var(--crt-ink);\n        min-width: 0;\n        white-space: nowrap;\n      }\n\n      .contact-fold__label::before {\n        content: none;\n      }\n\n      .contact-fold__kind {\n        display: none;\n      }\n\n      .contact-fold__panel {\n        display: grid;\n        grid-template-rows: 0fr;\n        transition: grid-template-rows 320ms cubic-bezier(0.19, 1, 0.22, 1);\n      }\n\n      .contact-fold__panel-inner {\n        min-height: 0;\n        overflow: hidden;\n        visibility: hidden;\n        opacity: 0;\n        transform: translateY(-0.45rem);\n        transition:\n          opacity 180ms ease,\n          transform 280ms cubic-bezier(0.19, 1, 0.22, 1),\n          visibility 0s linear 320ms;\n      }\n\n      .contact-fold.is-open .contact-fold__panel {\n        grid-template-rows: 1fr;\n      }\n\n      .contact-fold.is-open .contact-fold__panel-inner {\n        visibility: visible;\n        opacity: 1;\n        transform: translateY(0);\n        transition:\n          opacity 200ms ease 60ms,\n          transform 320ms cubic-bezier(0.19, 1, 0.22, 1),\n          visibility 0s linear 0s;\n      }\n\n      .contact-fold__body {\n        display: grid;\n        gap: var(--space-3);\n        padding: 0.62rem;\n      }\n\n      .qr-link {\n        display: block;\n        min-height: 44px;\n        padding: 0.38rem;\n        border: 1.5px solid var(--crt-line);\n        background: rgba(249, 247, 240, 0.94);\n        cursor: pointer;\n        text-decoration: none;\n        transition:\n          transform 180ms ease,\n          box-shadow 180ms ease,\n          background-color 180ms ease;\n      }\n\n      .qr-link:hover {\n        transform: translate(-2px, -2px);\n        box-shadow: 2px 2px 0 var(--crt-shadow);\n        background: rgba(255, 255, 251, 0.98);\n      }\n\n      .qr-link:focus-visible {\n        outline: var(--focus-ring);\n        outline-offset: 5px;\n      }\n\n      .qr-link img {\n        width: 100%;\n        height: auto;\n        aspect-ratio: auto;\n        border: 1px solid rgba(17, 17, 17, 0.36);\n      }\n      @media (max-width: 860px) {\n        .desktop {\n          grid-template-columns: repeat(2, minmax(0, 1fr));\n          gap: 0.32rem;\n        }\n\n        .contact-grid {\n          grid-template-columns: 1fr;\n        }\n      }\n\n      @media (max-width: 700px) {\n        .contact-direct__item {\n          grid-template-columns: auto minmax(0, 1fr);\n        }\n\n        .contact-direct__action {\n          grid-column: 1 / -1;\n          justify-self: start;\n        }\n      }\n\n      @media (max-width: 620px) {\n        body::before {\n          background-size: 17rem 17rem;\n          background-position: center top;\n        }\n\n        .menu-bar {\n          flex-direction: column;\n          align-items: flex-start;\n        }\n\n        .menu-bar__left,\n        .menu-bar__right {\n          flex-wrap: wrap;\n        }\n\n        .window__toggle {\n          flex-wrap: nowrap;\n          gap: 0.32rem;\n          padding: 0.24rem 0.3rem 0.22rem;\n        }\n\n        .window__title {\n          width: auto;\n          order: initial;\n          text-align: left;\n          font-size: 0.84rem;\n          gap: 0.28rem;\n        }\n\n        .pixel-icon {\n          width: 0.72rem;\n          height: 0.72rem;\n        }\n\n        .window__toggle::after {\n          inset: 50% 0.28rem auto calc(0.28rem + 0.88rem + 0.34rem);\n        }\n\n        .contact-fold__toggle {\n          flex-wrap: nowrap;\n          gap: 0.32rem;\n          padding: 0.24rem 0.3rem 0.22rem;\n        }\n\n        .contact-fold__label {\n          width: auto;\n          order: initial;\n          font-size: 0.84rem;\n          gap: 0.28rem;\n        }\n\n        .about-layout {\n          grid-template-columns: 1fr;\n        }\n\n        .portrait-card {\n          justify-self: start;\n          width: min(8.8rem, 52vw);\n          order: -1;\n        }\n\n        .machine {\n          width: min(100%, 23.5rem);\n        }\n\n        .machine__handle {\n          width: 73%;\n          height: 1.18rem;\n          margin-bottom: -0.24rem;\n        }\n\n        .machine__shell::before {\n          inset: 0.22rem;\n          border-radius: 1.2rem;\n        }\n\n        .machine__shell::after {\n          left: 0.56rem;\n          right: 0.56rem;\n        }\n\n        .screen-well {\n          width: min(100%, 20.6rem);\n          padding: 0.56rem 0.62rem 0.72rem;\n        }\n\n        .screen-well::before {\n          inset: 0.2rem 0.24rem 0.32rem;\n        }\n\n        .screen-well::after {\n          left: 0.62rem;\n          right: 0.62rem;\n          bottom: 0.2rem;\n          height: 0.42rem;\n        }\n\n        .screen-frame {\n          padding: 0.44rem;\n          border-radius: 0.84rem;\n        }\n\n        .screen-frame::before {\n          inset: 0.12rem;\n        }\n\n        .screen-frame::after {\n          left: 0.46rem;\n          right: 0.46rem;\n          bottom: -0.3rem;\n          height: 0.38rem;\n        }\n\n        .screen {\n          border-radius: 0.76rem;\n        }\n\n        .machine__utility {\n          min-height: 4rem;\n        }\n\n        .machine__utility::before {\n          left: 0.96rem;\n          right: 0.96rem;\n          top: -0.18rem;\n          height: 0.9rem;\n        }\n\n        .machine__utility::after {\n          left: 1.18rem;\n          right: 1.18rem;\n          bottom: 0.06rem;\n          height: 0.16rem;\n        }\n\n        .machine__signature {\n          left: 0.72rem;\n          bottom: 0.62rem;\n          width: 0.78rem;\n          height: 0.96rem;\n        }\n\n        .machine__drive {\n          width: 8.16rem;\n          height: 1.9rem;\n          top: 0.48rem;\n          right: 0.48rem;\n        }\n\n        .machine__drive::before {\n          top: 0.5rem;\n          width: 6.34rem;\n          height: 0.68rem;\n        }\n\n        .machine__drive::after {\n          right: 0.42rem;\n          top: 0.08rem;\n          width: 1.5rem;\n          height: 1.1rem;\n        }\n\n        .machine__drive-slot {\n          left: 0.32rem;\n          top: 0.76rem;\n          width: 5.98rem;\n        }\n\n        .machine__drive-lip {\n          left: 0.16rem;\n          top: 0.64rem;\n          width: 6.18rem;\n        }\n\n        .machine__drive-eject {\n          right: 0.68rem;\n          top: 0.4rem;\n          width: 0.58rem;\n          height: 0.58rem;\n        }\n\n        .machine__drive-dot {\n          right: 0.08rem;\n          top: 0.72rem;\n        }\n\n        .machine__switch {\n          width: 1.18rem;\n          height: 0.82rem;\n          right: 0.3rem;\n          top: 0.68rem;\n        }\n\n        .machine__switch::before {\n          right: 0.14rem;\n          top: 0.12rem;\n          width: 0.24rem;\n          height: 0.52rem;\n        }\n\n        .machine__switch::after {\n          left: 0.14rem;\n          top: 0.22rem;\n          right: 0.48rem;\n          height: 0.1rem;\n        }\n\n        .machine__lower {\n          width: calc(100% + var(--shell-side-pad) + var(--shell-side-pad));\n          max-width: calc(100% + var(--shell-side-pad) + var(--shell-side-pad));\n          min-height: 3.08rem;\n          margin-inline: calc(0px - var(--shell-side-pad));\n          margin-bottom: calc(0px - var(--shell-bottom-pad));\n        }\n\n        .machine__foot {\n          width: 0.64rem;\n        }\n\n      }\n\n      @media (prefers-reduced-motion: reduce) {\n        html {\n          scroll-behavior: auto;\n        }\n\n        *,\n        *::before,\n        *::after {\n          animation-duration: 0.01ms !important;\n          animation-iteration-count: 1 !important;\n          transition-duration: 0.01ms !important;\n        }\n      }\n    </style>\n  </head>\n  <body>\n    <a class=\"skip-link\" href=\"#content\">Skip to content</a>\n    <svg\n      aria-hidden=\"true\"\n      focusable=\"false\"\n      width=\"0\"\n      height=\"0\"\n      style=\"position: absolute; width: 0; height: 0; overflow: hidden\"\n    >\n      <symbol id=\"pixel-icon-mac\" viewBox=\"0 0 16 16\">\n        <rect x=\"4\" y=\"1\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"2\" width=\"1\" height=\"10\"></rect>\n        <rect x=\"12\" y=\"2\" width=\"1\" height=\"10\"></rect>\n        <rect x=\"4\" y=\"12\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"6\" y=\"13\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"4\" width=\"6\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"5\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"10\" y=\"5\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"6\" y=\"5\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"5\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"6\" y=\"8\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"7\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"10\" width=\"2\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-doc\" viewBox=\"0 0 16 16\">\n        <rect x=\"4\" y=\"1\" width=\"7\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"2\" width=\"1\" height=\"12\"></rect>\n        <rect x=\"11\" y=\"2\" width=\"1\" height=\"2\"></rect>\n        <rect x=\"10\" y=\"3\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"4\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"12\" y=\"5\" width=\"1\" height=\"9\"></rect>\n        <rect x=\"4\" y=\"14\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"6\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"8\" width=\"6\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"10\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"12\" width=\"4\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-toolbox\" viewBox=\"0 0 16 16\">\n        <rect x=\"6\" y=\"3\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"4\" width=\"1\" height=\"2\"></rect>\n        <rect x=\"10\" y=\"4\" width=\"1\" height=\"2\"></rect>\n        <rect x=\"4\" y=\"5\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"6\" width=\"1\" height=\"6\"></rect>\n        <rect x=\"12\" y=\"6\" width=\"1\" height=\"6\"></rect>\n        <rect x=\"4\" y=\"8\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"9\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"12\" width=\"8\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-contact\" viewBox=\"0 0 16 16\">\n        <rect x=\"2\" y=\"4\" width=\"12\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"5\" width=\"1\" height=\"7\"></rect>\n        <rect x=\"14\" y=\"5\" width=\"1\" height=\"7\"></rect>\n        <rect x=\"2\" y=\"12\" width=\"12\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"6\" width=\"2\" height=\"2\"></rect>\n        <rect x=\"3\" y=\"8\" width=\"4\" height=\"2\"></rect>\n        <rect x=\"8\" y=\"6\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"8\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"10\" width=\"3\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-qr\" viewBox=\"0 0 16 16\">\n        <rect x=\"1\" y=\"1\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"2\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"5\" y=\"2\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"1\" y=\"5\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"1\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"2\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"14\" y=\"2\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"10\" y=\"5\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"12\" y=\"3\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"10\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"11\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"5\" y=\"11\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"1\" y=\"14\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"12\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"8\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"8\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"10\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"11\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"12\" width=\"2\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-wechat\" viewBox=\"0 0 16 16\">\n        <rect x=\"9\" y=\"1\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"2\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"13\" y=\"2\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"9\" y=\"5\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"6\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"3\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"12\" y=\"3\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"4\" width=\"7\" height=\"1\"></rect>\n        <rect x=\"2\" y=\"5\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"10\" y=\"5\" width=\"1\" height=\"4\"></rect>\n        <rect x=\"3\" y=\"9\" width=\"7\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"10\" width=\"3\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"11\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"6\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"6\" width=\"1\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-note\" viewBox=\"0 0 16 16\">\n        <rect x=\"4\" y=\"2\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"3\" width=\"1\" height=\"10\"></rect>\n        <rect x=\"12\" y=\"3\" width=\"1\" height=\"10\"></rect>\n        <rect x=\"4\" y=\"13\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"4\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"10\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"5\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"7\" width=\"3\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"9\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"11\" width=\"2\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-link\" viewBox=\"0 0 16 16\">\n        <rect x=\"4\" y=\"4\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"5\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"8\" y=\"5\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"6\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"6\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"8\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"9\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"5\" y=\"12\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"11\" y=\"5\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"8\" y=\"11\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"8\" y=\"4\" width=\"4\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-github\" viewBox=\"0 0 16 16\">\n        <rect x=\"4\" y=\"1\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"1\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"2\" width=\"3\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"2\" width=\"3\" height=\"1\"></rect>\n        <rect x=\"2\" y=\"3\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"3\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"2\" y=\"4\" width=\"12\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"5\" width=\"14\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"6\" width=\"14\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"7\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"6\" y=\"7\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"11\" y=\"7\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"8\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"6\" y=\"8\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"11\" y=\"8\" width=\"4\" height=\"1\"></rect>\n        <rect x=\"2\" y=\"9\" width=\"12\" height=\"1\"></rect>\n        <rect x=\"2\" y=\"10\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"10\" width=\"5\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"11\" width=\"10\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"12\" width=\"8\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"13\" width=\"6\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-mail\" viewBox=\"0 0 16 16\">\n        <rect x=\"2\" y=\"4\" width=\"12\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"5\" width=\"1\" height=\"7\"></rect>\n        <rect x=\"14\" y=\"5\" width=\"1\" height=\"7\"></rect>\n        <rect x=\"2\" y=\"12\" width=\"12\" height=\"1\"></rect>\n        <rect x=\"3\" y=\"6\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"5\" y=\"8\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"6\" y=\"9\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"10\" width=\"2\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"9\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"12\" y=\"6\" width=\"1\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"pixel-icon-finder\" viewBox=\"0 0 16 16\">\n        <rect x=\"2\" y=\"1\" width=\"11\" height=\"1\"></rect>\n        <rect x=\"1\" y=\"2\" width=\"1\" height=\"11\"></rect>\n        <rect x=\"13\" y=\"2\" width=\"1\" height=\"11\"></rect>\n        <rect x=\"2\" y=\"13\" width=\"11\" height=\"1\"></rect>\n        <rect x=\"7\" y=\"2\" width=\"1\" height=\"11\"></rect>\n        <rect x=\"4\" y=\"4\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"6\" width=\"1\" height=\"3\"></rect>\n        <rect x=\"8\" y=\"9\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"9\" y=\"10\" width=\"1\" height=\"1\"></rect>\n        <rect x=\"4\" y=\"10\" width=\"4\" height=\"1\"></rect>\n      </symbol>\n      <symbol id=\"classic-apple\" viewBox=\"0 0 24 24\">\n        <defs>\n          <clipPath id=\"classic-apple-clip\">\n            <path d=\"M12.152 6.896c-.948 0-2.415-.99-3.96-.99-2.043 0-3.93 1.188-4.973 3.03-2.13 3.675-.543 9.117 1.512 12.054 1.005 1.43 2.205 3.03 3.78 2.97 1.515-.06 2.085-.885 3.915-.885 1.815 0 2.325.885 3.945.855 1.635-.03 2.67-1.455 3.675-2.895 1.155-1.695 1.635-3.345 1.665-3.435-.045-.015-3.195-1.23-3.225-4.875-.03-3.045 2.49-4.5 2.61-4.575-1.425-2.07-3.615-2.31-4.38-2.37-1.875-.15-3.45 1.02-4.59 1.02z\"></path>\n            <path d=\"M15.362 3.071c.84-1.02 1.41-2.46 1.26-3.071-1.215.045-2.685.81-3.555 1.83-.78.9-1.455 2.355-1.275 3.735 1.35.105 2.73-.69 3.57-1.695z\"></path>\n          </clipPath>\n        </defs>\n        <g clip-path=\"url(#classic-apple-clip)\">\n          <rect x=\"0\" y=\"0\" width=\"24\" height=\"4\" fill=\"#62b548\"></rect>\n          <rect x=\"0\" y=\"4\" width=\"24\" height=\"4\" fill=\"#d9d54a\"></rect>\n          <rect x=\"0\" y=\"8\" width=\"24\" height=\"4\" fill=\"#f0ae3b\"></rect>\n          <rect x=\"0\" y=\"12\" width=\"24\" height=\"4\" fill=\"#df5c43\"></rect>\n          <rect x=\"0\" y=\"16\" width=\"24\" height=\"4\" fill=\"#8d53a6\"></rect>\n          <rect x=\"0\" y=\"20\" width=\"24\" height=\"4\" fill=\"#2b73b8\"></rect>\n        </g>\n        <path\n          d=\"M12.152 6.896c-.948 0-2.415-.99-3.96-.99-2.043 0-3.93 1.188-4.973 3.03-2.13 3.675-.543 9.117 1.512 12.054 1.005 1.43 2.205 3.03 3.78 2.97 1.515-.06 2.085-.885 3.915-.885 1.815 0 2.325.885 3.945.855 1.635-.03 2.67-1.455 3.675-2.895 1.155-1.695 1.635-3.345 1.665-3.435-.045-.015-3.195-1.23-3.225-4.875-.03-3.045 2.49-4.5 2.61-4.575-1.425-2.07-3.615-2.31-4.38-2.37-1.875-.15-3.45 1.02-4.59 1.02z\"\n          fill=\"none\"\n          stroke=\"rgba(70, 57, 34, 0.28)\"\n          stroke-width=\"0.5\"\n        ></path>\n        <path\n          d=\"M15.362 3.071c.84-1.02 1.41-2.46 1.26-3.071-1.215.045-2.685.81-3.555 1.83-.78.9-1.455 2.355-1.275 3.735 1.35.105 2.73-.69 3.57-1.695z\"\n          fill=\"none\"\n          stroke=\"rgba(70, 57, 34, 0.28)\"\n          stroke-width=\"0.5\"\n        ></path>\n      </symbol>\n    </svg>\n    <main class=\"stage\" id=\"content\">\n      <section class=\"computer-scene\" aria-label=\"Personal page displayed inside a 1984 Macintosh-inspired computer\">\n        <div class=\"computer-scene__shadow\" aria-hidden=\"true\"></div>\n        <div class=\"machine\">\n          <div class=\"machine__handle\" aria-hidden=\"true\"></div>\n          <div class=\"machine__shell\">\n            <div class=\"screen-well\">\n              <div class=\"screen-frame\">\n                <div class=\"screen\">\n                  <div class=\"menu-bar\" aria-hidden=\"true\">\n                      <div class=\"menu-bar__left\">\n                        <span class=\"menu-bar__mark\" aria-hidden=\"true\">\n                          <svg viewBox=\"0 0 16 16\">\n                            <use href=\"#pixel-icon-finder\"></use>\n                          </svg>\n                        </span>\n                        <span>Finder</span>\n                        <span>File</span>\n                        <span>Edit</span>\n                        <span>View</span>\n                      </div>\n                      <div class=\"menu-bar__right\">\n                        <span>Desktop</span>\n                        <span>Profile</span>\n                      </div>\n                    </div>\n\n                    <div class=\"desktop\">\n                      <article class=\"window window--about is-open\" aria-labelledby=\"about-toggle\">\n                      <button\n                        class=\"window__toggle\"\n                        id=\"about-toggle\"\n                        type=\"button\"\n                        aria-expanded=\"true\"\n                        aria-controls=\"about-panel\"\n                      >\n                        <span class=\"window__control\" aria-hidden=\"true\"></span>\n                        <span class=\"window__title\">\n                          <span class=\"pixel-icon\" aria-hidden=\"true\">\n                            <svg viewBox=\"0 0 16 16\">\n                              <use href=\"#pixel-icon-mac\"></use>\n                            </svg>\n                          </span>\n                          <span>About Me</span>\n                        </span>\n                      </button>\n                      <div class=\"window__panel\" id=\"about-panel\" role=\"region\" aria-labelledby=\"about-toggle\">\n                        <div class=\"window__panel-inner\">\n                          <div class=\"window__body\">\n                            <div class=\"about-layout\">\n                              <div class=\"about-main\">\n                                <div class=\"identity\">\n                                  <h1 lang=\"zh-Hans\">孙翌</h1>\n                                </div>\n                                <div class=\"prose\">\n                                  <p>I come from Pudong, Shanghai.</p>\n                                  <p>\n                                    I am a third-year undergraduate student in the School of\n                                    Computer Science and Artificial Intelligence at Shanghai\n                                    University of Finance and Economics.\n                                  </p>\n                                  <p>\n                                    I am currently in a bit of a dilemma about the future,\n                                    and I am still exploring what kind of path I want to take\n                                    next.\n                                  </p>\n                                </div>\n                              </div>\n                              <aside class=\"portrait-card\" aria-label=\"Portrait\">\n                                <img\n                                  src=\"./TouXiang.png\"\n                                  alt=\"Portrait illustration for 孙翌\"\n                                  width=\"284\"\n                                  height=\"320\"\n                                  decoding=\"async\"\n                                  fetchpriority=\"high\"\n                                />\n                              </aside>\n                            </div>\n                          </div>\n                        </div>\n                      </div>\n                      </article>\n\n                      <section class=\"window\" aria-labelledby=\"research-toggle\">\n                      <button\n                        class=\"window__toggle\"\n                        id=\"research-toggle\"\n                        type=\"button\"\n                        aria-expanded=\"false\"\n                        aria-controls=\"research-panel\"\n                      >\n                        <span class=\"window__control\" aria-hidden=\"true\"></span>\n                        <span class=\"window__title\">\n                          <span class=\"pixel-icon pixel-icon--doc\" aria-hidden=\"true\">\n                            <svg viewBox=\"0 0 16 16\">\n                              <use href=\"#pixel-icon-doc\"></use>\n                            </svg>\n                          </span>\n                          <span>Research</span>\n                        </span>\n                      </button>\n                      <div class=\"window__panel\" id=\"research-panel\" role=\"region\" aria-labelledby=\"research-toggle\">\n                        <div class=\"window__panel-inner\">\n                          <div class=\"window__body\">\n                            <p class=\"info-copy\">\n                              I am currently researching social simulation with large\n                              language models (LLMs).\n                            </p>\n                          </div>\n                        </div>\n                      </div>\n                      </section>\n\n                      <section class=\"window\" aria-labelledby=\"interests-toggle\">\n                      <button\n                        class=\"window__toggle\"\n                        id=\"interests-toggle\"\n                        type=\"button\"\n                        aria-expanded=\"false\"\n                        aria-controls=\"interests-panel\"\n                      >\n                        <span class=\"window__control\" aria-hidden=\"true\"></span>\n                        <span class=\"window__title\">\n                          <span class=\"pixel-icon pixel-icon--toolbox\" aria-hidden=\"true\">\n                            <svg viewBox=\"0 0 16 16\">\n                              <use href=\"#pixel-icon-toolbox\"></use>\n                            </svg>\n                          </span>\n                          <span>Interests</span>\n                        </span>\n                      </button>\n                      <div class=\"window__panel\" id=\"interests-panel\" role=\"region\" aria-labelledby=\"interests-toggle\">\n                        <div class=\"window__panel-inner\">\n                          <div class=\"window__body\">\n                            <p class=\"info-copy\">\n                              My hobbies include film photography and collecting medals\n                              from various countries.\n                            </p>\n                          </div>\n                        </div>\n                      </div>\n                      </section>\n\n                      <section class=\"window window--contact\" aria-labelledby=\"contact-toggle\">\n                      <button\n                        class=\"window__toggle\"\n                        id=\"contact-toggle\"\n                        type=\"button\"\n                        aria-expanded=\"false\"\n                        aria-controls=\"contact-panel\"\n                      >\n                        <span class=\"window__control\" aria-hidden=\"true\"></span>\n                        <span class=\"window__title\">\n                          <span class=\"pixel-icon pixel-icon--contact\" aria-hidden=\"true\">\n                            <svg viewBox=\"0 0 16 16\">\n                              <use href=\"#pixel-icon-contact\"></use>\n                            </svg>\n                          </span>\n                          <span>Contact</span>\n                        </span>\n                      </button>\n                      <div class=\"window__panel\" id=\"contact-panel\" role=\"region\" aria-labelledby=\"contact-toggle\">\n                        <div class=\"window__panel-inner\">\n                          <div class=\"window__body\">\n                            <div class=\"contact-stack\">\n                              <div class=\"contact-direct\">\n                                <a\n                                  class=\"contact-direct__item\"\n                                  href=\"https://github.com/pifazuoren\"\n                                  target=\"_blank\"\n                                  rel=\"noopener\"\n                                  aria-label=\"Open GitHub profile for pifazuoren\"\n                                >\n                                  <span class=\"contact-direct__label\">\n                                    <span class=\"pixel-icon pixel-icon--github\" aria-hidden=\"true\">\n                                      <svg viewBox=\"0 0 16 16\">\n                                        <use href=\"#pixel-icon-github\"></use>\n                                      </svg>\n                                    </span>\n                                    <span>GitHub</span>\n                                  </span>\n                                  <span class=\"contact-direct__value\">github.com/pifazuoren</span>\n                                  <span class=\"contact-direct__action\" aria-hidden=\"true\">Open</span>\n                                </a>\n\n                                <a\n                                  class=\"contact-direct__item\"\n                                  href=\"mailto:lalegebo@gmail.com\"\n                                  aria-label=\"Send email to lalegebo@gmail.com\"\n                                >\n                                  <span class=\"contact-direct__label\">\n                                    <span class=\"pixel-icon pixel-icon--mail\" aria-hidden=\"true\">\n                                      <svg viewBox=\"0 0 16 16\">\n                                        <use href=\"#pixel-icon-mail\"></use>\n                                      </svg>\n                                    </span>\n                                    <span>Email</span>\n                                  </span>\n                                  <span class=\"contact-direct__value\">lalegebo@gmail.com</span>\n                                  <span class=\"contact-direct__action\" aria-hidden=\"true\">Mail</span>\n                                </a>\n                              </div>\n\n                              <div class=\"contact-divider\" aria-hidden=\"true\">QR Contact</div>\n\n                              <div class=\"contact-grid\">\n                                <section class=\"contact-fold\" aria-labelledby=\"wechat-contact-toggle\">\n                                  <button\n                                    class=\"contact-fold__toggle\"\n                                    id=\"wechat-contact-toggle\"\n                                    type=\"button\"\n                                    aria-expanded=\"false\"\n                                    aria-controls=\"wechat-contact-panel\"\n                                  >\n                                    <span class=\"contact-fold__control\" aria-hidden=\"true\"></span>\n                                    <span class=\"contact-fold__label\">\n                                      <span class=\"pixel-icon pixel-icon--wechat\" aria-hidden=\"true\">\n                                        <svg viewBox=\"0 0 16 16\">\n                                          <use href=\"#pixel-icon-wechat\"></use>\n                                        </svg>\n                                      </span>\n                                      <span>WeChat</span>\n                                    </span>\n                                    <span class=\"contact-fold__kind\" aria-hidden=\"true\">QR Contact</span>\n                                  </button>\n                                  <div\n                                    class=\"contact-fold__panel\"\n                                    id=\"wechat-contact-panel\"\n                                    role=\"region\"\n                                    aria-labelledby=\"wechat-contact-toggle\"\n                                  >\n                                    <div class=\"contact-fold__panel-inner\">\n                                      <div class=\"contact-fold__body\">\n                                        <a\n                                          class=\"qr-link\"\n                                          href=\"./wechat.jpg\"\n                                          target=\"_blank\"\n                                          rel=\"noopener\"\n                                          aria-label=\"Open a larger WeChat QR code image\"\n                                        >\n                                          <img\n                                            src=\"./wechat.jpg\"\n                                            alt=\"WeChat QR code image for the display name 披发左衽\"\n                                            width=\"1083\"\n                                            height=\"1461\"\n                                            decoding=\"sync\"\n                                            fetchpriority=\"high\"\n                                          />\n                                        </a>\n                                      </div>\n                                    </div>\n                                  </div>\n                                </section>\n\n                                <section class=\"contact-fold\" aria-labelledby=\"rednote-contact-toggle\">\n                                  <button\n                                    class=\"contact-fold__toggle\"\n                                    id=\"rednote-contact-toggle\"\n                                    type=\"button\"\n                                    aria-expanded=\"false\"\n                                    aria-controls=\"rednote-contact-panel\"\n                                  >\n                                    <span class=\"contact-fold__control\" aria-hidden=\"true\"></span>\n                                    <span class=\"contact-fold__label\">\n                                      <span class=\"pixel-icon pixel-icon--note\" aria-hidden=\"true\">\n                                        <svg viewBox=\"0 0 16 16\">\n                                          <use href=\"#pixel-icon-note\"></use>\n                                        </svg>\n                                      </span>\n                                      <span>Rednote</span>\n                                    </span>\n                                    <span class=\"contact-fold__kind\" aria-hidden=\"true\">QR Contact</span>\n                                  </button>\n                                  <div\n                                    class=\"contact-fold__panel\"\n                                    id=\"rednote-contact-panel\"\n                                    role=\"region\"\n                                    aria-labelledby=\"rednote-contact-toggle\"\n                                  >\n                                    <div class=\"contact-fold__panel-inner\">\n                                      <div class=\"contact-fold__body\">\n                                        <a\n                                          class=\"qr-link\"\n                                          href=\"./rednote.jpg\"\n                                          target=\"_blank\"\n                                          rel=\"noopener\"\n                                          aria-label=\"Open a larger Rednote QR code image\"\n                                        >\n                                          <img\n                                            src=\"./rednote.jpg\"\n                                            alt=\"Rednote profile and QR code image for the display name 披发左衽\"\n                                            width=\"1011\"\n                                            height=\"1629\"\n                                            decoding=\"sync\"\n                                            fetchpriority=\"high\"\n                                          />\n                                        </a>\n                                      </div>\n                                    </div>\n                                  </div>\n                                </section>\n                              </div>\n                            </div>\n                          </div>\n                        </div>\n                      </div>\n                      </section>\n\n                      <section class=\"window window--desknotes\" aria-labelledby=\"desk-notes-toggle\">\n                      <button\n                        class=\"window__toggle\"\n                        id=\"desk-notes-toggle\"\n                        type=\"button\"\n                        aria-expanded=\"false\"\n                        aria-controls=\"desk-notes-panel\"\n                      >\n                        <span class=\"window__control\" aria-hidden=\"true\"></span>\n                        <span class=\"window__title\">\n                          <span class=\"pixel-icon pixel-icon--note\" aria-hidden=\"true\">\n                            <svg viewBox=\"0 0 16 16\">\n                              <use href=\"#pixel-icon-note\"></use>\n                            </svg>\n                          </span>\n                          <span>Desk Notes</span>\n                        </span>\n                      </button>\n                      <div\n                        class=\"window__panel\"\n                        id=\"desk-notes-panel\"\n                        role=\"region\"\n                        aria-labelledby=\"desk-notes-toggle\"\n                      >\n                        <div class=\"window__panel-inner\">\n                          <div class=\"window__body\">\n                            <div class=\"contact-direct\">\n                              <a\n                                class=\"contact-direct__item contact-direct__item--compact\"\n                                href=\"./blog.html\"\n                                aria-label=\"Open Desk Notes archive page\"\n                              >\n                                <span class=\"contact-direct__label\">\n                                  <span class=\"pixel-icon pixel-icon--doc\" aria-hidden=\"true\">\n                                    <svg viewBox=\"0 0 16 16\">\n                                      <use href=\"#pixel-icon-doc\"></use>\n                                    </svg>\n                                  </span>\n                                  <span>Archive</span>\n                                </span>\n                                <span class=\"contact-direct__action\" aria-hidden=\"true\">Open</span>\n                              </a>\n                            </div>\n                          </div>\n                        </div>\n                      </div>\n                      </section>\n                    </div>\n                </div>\n              </div>\n            </div>\n            <div class=\"machine__utility\" aria-hidden=\"true\">\n              <div class=\"machine__signature\">\n                <span class=\"machine__apple\">\n                  <svg viewBox=\"0 0 24 24\">\n                    <use href=\"#classic-apple\"></use>\n                  </svg>\n                </span>\n              </div>\n              <div class=\"machine__drive\">\n                <span class=\"machine__drive-lip\"></span>\n                <span class=\"machine__drive-slot\"></span>\n                <span class=\"machine__drive-eject\"></span>\n                <span class=\"machine__drive-dot\"></span>\n              </div>\n            </div>\n            <div class=\"machine__lower\" aria-hidden=\"true\">\n              <span class=\"machine__switch\"></span>\n              <span class=\"machine__foot machine__foot--left\"></span>\n              <span class=\"machine__foot machine__foot--right\"></span>\n            </div>\n          </div>\n        </div>\n      </section>\n    </main>\n    <script>\n      const setupCollapsible = ({\n        rootSelector,\n        toggleSelector,\n        panelSelector,\n        panelInnerSelector,\n        openClass,\n      }) => {\n        const roots = Array.from(document.querySelectorAll(rootSelector));\n\n        roots.forEach((rootEl) => {\n          const toggle = rootEl.querySelector(toggleSelector);\n          const panel = rootEl.querySelector(panelSelector);\n          const panelInner = rootEl.querySelector(panelInnerSelector);\n\n          if (!toggle || !panel || !panelInner) {\n            return;\n          }\n\n          const initialExpanded =\n            toggle.getAttribute(\"aria-expanded\") === \"true\" ||\n            rootEl.classList.contains(openClass);\n\n          toggle.setAttribute(\"aria-expanded\", String(initialExpanded));\n          rootEl.classList.toggle(openClass, initialExpanded);\n          panel.setAttribute(\"aria-hidden\", String(!initialExpanded));\n          panelInner.inert = !initialExpanded;\n\n          toggle.addEventListener(\"click\", () => {\n            const nextExpanded = toggle.getAttribute(\"aria-expanded\") !== \"true\";\n\n            toggle.setAttribute(\"aria-expanded\", String(nextExpanded));\n            rootEl.classList.toggle(openClass, nextExpanded);\n            panel.setAttribute(\"aria-hidden\", String(!nextExpanded));\n            panelInner.inert = !nextExpanded;\n          });\n        });\n      };\n\n      setupCollapsible({\n        rootSelector: \".window\",\n        toggleSelector: \".window__toggle\",\n        panelSelector: \".window__panel\",\n        panelInnerSelector: \".window__panel-inner\",\n        openClass: \"is-open\",\n      });\n\n      setupCollapsible({\n        rootSelector: \".contact-fold\",\n        toggleSelector: \".contact-fold__toggle\",\n        panelSelector: \".contact-fold__panel\",\n        panelInnerSelector: \".contact-fold__panel-inner\",\n        openClass: \"is-open\",\n      });\n\n      const autoOpenMap = {\n        about: \"about-toggle\",\n        research: \"research-toggle\",\n        interests: \"interests-toggle\",\n        contact: \"contact-toggle\",\n        blog: \"desk-notes-toggle\",\n        notes: \"desk-notes-toggle\",\n        wechat: \"wechat-contact-toggle\",\n        rednote: \"rednote-contact-toggle\",\n      };\n\n      const requestedOpen = new URLSearchParams(window.location.search).get(\"open\");\n\n      if (requestedOpen) {\n        requestedOpen\n          .split(\",\")\n          .map((item) => item.trim().toLowerCase())\n          .forEach((key) => {\n            const toggleId = autoOpenMap[key];\n            const toggle = toggleId ? document.getElementById(toggleId) : null;\n\n            if (toggle && toggle.getAttribute(\"aria-expanded\") !== \"true\") {\n              toggle.click();\n            }\n          });\n      }\n    </script>\n  </body>\n</html>\n"
+  }
+}

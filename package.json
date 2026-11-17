@@ -1,0 +1,28 @@
+{
+  "name": "pifazuoren-macintosh-128k",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "generate:hardware": "node scripts/draw-hardware.mjs",
+    "build": "npm run generate:hardware && tsc -b && vite build && node scripts/preserve-legacy.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "verify:preservation": "node scripts/verify-preservation.mjs"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.9.2",
+    "playwright": "^1.56.1",
+    "vite": "^7.1.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}
