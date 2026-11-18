@@ -36,7 +36,7 @@ export const siteContent = {
   name: '孙翌',
   about: [
     'I come from Pudong, Shanghai.',
-    'I am a third-year undergraduate student in the School of Computer Science and Artificial Intelligence at Shanghai University of Finance and Economics.',
+    'I am a fourth-year undergraduate in the School of Computer Science and Artificial Intelligence at Shanghai University of Finance and Economics. After graduation, I will begin a master’s program in the same school.',
     'I am currently in a bit of a dilemma about the future, and I am still exploring what kind of path I want to take next.',
   ],
   research: 'I am currently researching social simulation with large language models (LLMs).',
