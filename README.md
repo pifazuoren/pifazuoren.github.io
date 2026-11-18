@@ -58,7 +58,9 @@ node scripts/finder-qa.mjs
 - 完整原文件：`public/legacy/`，全部 SHA256 保留。
 - 构建继续保留 `/blog.html`、`/blog/*`、原图及 CSS URL。旧主页可通过 `/legacy/index.html` 访问。
 
-GitHub Pages 用户主页的 `base: '/'` 已配置，构建输出为 `dist/`。本次没有推送、合并或部署；上线需使用构建后的 `dist/`，不能直接把源码当作静态站发布。完整运行时许可与照片 notices 随构建产物保留。
+在这台 Mac 上，双击项目根目录的 **发布主页.command** 即可发布当前已提交的版本。首次运行会通过 Homebrew 安装 GitHub CLI（如尚未安装），并提示在浏览器中授权仓库账号。脚本将当前提交快进推送到 GitHub 的 `main`，配置 Pages 来源，等待部署成功后打开 <https://pifazuoren.github.io/>。
+
+之后每次推送到 `main`，GitHub Actions 都会按锁文件安装依赖、构建并校验旧站文件，然后发布 `dist/`。在 GitHub 的 Actions → Deploy GitHub Pages 也可以重新发布。构建采用根路径 `base: '/'`，并包含原图、博客与许可文件。
 
 工作区保存后可用 `git switch main` 查看原站；回到当前实现用 `git switch redesign/macintosh-128k-2d`。机身历史版可在 `f7df579` 查看，不需要重写历史或 force-push。
 
