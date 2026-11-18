@@ -1,12 +1,12 @@
 import { useLayoutEffect, useState } from 'react';
 import type { RefObject } from 'react';
 
-export function useScreenScale(ref: RefObject<HTMLElement | null>, logicalWidth: number, layoutKey = false) {
+export function useScreenScale(ref: RefObject<HTMLElement | null>, logicalWidth: number, layoutKey: string) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const measure = () => setScale(element.getBoundingClientRect().width / logicalWidth);
+    const measure = () => setScale(Number.parseFloat(getComputedStyle(element).width) / logicalWidth);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);

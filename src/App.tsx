@@ -1,41 +1,86 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { MacintoshHardware } from './components/MacintoshHardware';
 import { FinderDesktop } from './finder/FinderDesktop';
+import { hardware } from './hardware/geometry';
+import type { MacintoshView } from './hardware/geometry';
 import { useReadingProgress } from './hooks/useReadingProgress';
 
 const initialOpen = new URLSearchParams(window.location.search).get('open')
   ?.split(',').map(key => key.trim().toLowerCase()).map(key => key === 'blog' ? 'notes' : key) ?? [];
+const screenCenter = (hardware.raster.y + hardware.raster.height / 2) / hardware.viewBox.width;
+
+function ReturnIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>;
+}
 
 export default function App() {
-  const [focused, setFocused] = useState(false);
+  const [view, setView] = useState<MacintoshView>('overview');
   const control = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const captureReadingProgress = useReadingProgress(stage, focused);
-  const changeFocus = useCallback((next: boolean) => {
+  const machine = useRef<HTMLDivElement>(null);
+  const previousFrame = useRef<DOMRect | null>(null);
+  const captureReadingProgress = useReadingProgress(stage, view);
+
+  function changeView(next: MacintoshView) {
+    if (next === view) return;
     captureReadingProgress();
-    setFocused(next);
-  }, [captureReadingProgress]);
+    previousFrame.current = next !== 'focus' && view !== 'focus'
+      ? machine.current?.getBoundingClientRect() ?? null : null;
+    setView(next);
+  }
+
+  useLayoutEffect(() => {
+    const shell = machine.current;
+    const from = previousFrame.current;
+    previousFrame.current = null;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!shell || !from || motion.matches) return;
+    // Lay out the crisp final CRT first, then move the entire assembly from its last visible frame.
+    const to = shell.getBoundingClientRect();
+    const animation = shell.animate([
+      { transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.width / to.width})` },
+      { transform: 'none' },
+    ], { duration: 540, delay: view === 'close-up' ? 100 : 0, easing: 'cubic-bezier(.35, 0, .18, 1)', fill: 'backwards' });
+    const stop = () => animation.cancel();
+    motion.addEventListener('change', stop);
+    window.addEventListener('resize', stop);
+    return () => {
+      stop();
+      motion.removeEventListener('change', stop);
+      window.removeEventListener('resize', stop);
+    };
+  }, [view]);
+
+  function returnToMachine() {
+    changeView('overview');
+    control.current?.focus({ preventScroll: true });
+  }
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !event.defaultPrevented && focused) {
-        changeFocus(false);
-        control.current?.focus();
+      if (event.key === 'Escape' && !event.defaultPrevented && view !== 'overview') {
+        event.preventDefault();
+        returnToMachine();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [focused, changeFocus]);
+  });
 
-  return <main className={`homepage${focused ? ' focus-mode' : ''}`} aria-label="孙翌的 Macintosh 个人主页">
+  const focused = view === 'focus';
+  const closeUp = view === 'close-up';
+  return <main className={`homepage${focused ? ' focus-mode' : closeUp ? ' close-up' : ''}`} aria-label="孙翌的 Macintosh 个人主页"
+    style={{ '--screen-center': screenCenter } as CSSProperties}>
     <div className="machine-stage" ref={stage}>
       <button className="screen-control" ref={control} type="button"
         aria-label={focused ? '返回机身' : '放大屏幕'} title={focused ? '返回机身 · Esc' : '放大屏幕'}
-        aria-pressed={focused} onClick={() => changeFocus(!focused)}>
-        {focused ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-          : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg>}
+        aria-pressed={focused} onClick={() => focused ? returnToMachine() : changeView('focus')}>
+        {focused ? <ReturnIcon/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg>}
       </button>
-      <MacintoshHardware focused={focused}>
-        <FinderDesktop initialOpen={initialOpen}/>
+      {closeUp && <button className="screen-control camera-return" type="button" aria-label="返回机身" title="返回机身 · Esc" onClick={returnToMachine}><ReturnIcon/></button>}
+      <MacintoshHardware ref={machine} view={view}>
+        <FinderDesktop initialOpen={initialOpen} onOpenDisk={() => { if (view === 'overview') changeView('close-up'); }}/>
       </MacintoshHardware>
     </div>
   </main>;

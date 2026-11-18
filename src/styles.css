@@ -35,3 +35,33 @@ figcaption{display:flex;justify-content:space-between;padding:0 5%;margin-top:0;
 }
 
 .finder-playground { width:512px; height:342px; margin:32px auto; }
+
+/* Frame the same physical CRT in a closer view while keeping the complete raster usable. */
+.homepage { position: relative; height: 100svh; overflow: clip; }
+.homepage .macintosh { transform-origin: top left; }
+.close-up {
+  --camera-width: min(1120px, max(79vw, min(138vw, 840px)), 122svh);
+}
+.close-up .machine-stage { position: static; }
+.close-up .macintosh {
+  position: absolute;
+  width: var(--camera-width);
+  left: calc((100% - var(--camera-width)) / 2);
+  top: calc(52% - var(--camera-width) * var(--screen-center));
+}
+.close-up .screen-control {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(60px, calc(52px + env(safe-area-inset-right)));
+  bottom: auto;
+}
+.close-up .camera-return { right: max(12px, env(safe-area-inset-right)); }
+@media (max-width: 700px) and (orientation: portrait) {
+  .close-up { --camera-width: min(138vw, 155svh); }
+  .close-up .finder-folder-items--icons { grid-template-columns: repeat(3, 1fr); }
+  .close-up .finder-folder-items--icons .finder-icon {
+    width: 100%;
+    font-size: var(--finder-content-size, 12px) !important;
+    line-height: 1.15 !important;
+  }
+}

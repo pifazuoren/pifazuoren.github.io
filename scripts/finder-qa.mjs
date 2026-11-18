@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 const out = fileURLToPath(new URL('../docs/qa/finder/', import.meta.url));
 const baseURL = process.env.QA_URL || 'http://127.0.0.1:4173';
 const executablePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const report = { capturedAt: new Date().toISOString(), timezone: 'Asia/Shanghai', baseURL, status: 'running', browser: '', viewports: [], checks: [] };
+const report = { capturedAt: new Date().toISOString(), timezone: 'Asia/Shanghai', baseURL, status: 'running', browser: '', viewports: [], zoomScenarios: [], checks: [] };
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ executablePath, headless: true });
 report.browser = browser.version();
@@ -37,7 +37,15 @@ async function settle(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map(image => image.decode()));
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const frames = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await frames();
+    // Wait for the real camera animation rather than hard-coding its duration.
+    const cameraAnimations = document.getAnimations().filter(animation => {
+      const target = animation.effect?.target;
+      return target instanceof Element && target.closest('.homepage') && Number.isFinite(animation.effect.getComputedTiming().endTime);
+    });
+    await Promise.all(cameraAnimations.map(animation => animation.finished.catch(() => {})));
+    await frames();
   });
 }
 
@@ -65,6 +73,7 @@ async function metrics(page) {
       raster,
       scale: { x: r.width / 512, y: r.height / 342 },
       focused: !!document.querySelector('.focus-mode'),
+      closeUp: !!document.querySelector('.close-up'),
       overflow: document.documentElement.scrollWidth > innerWidth,
       canvasCount: document.querySelectorAll('canvas').length,
       iframeCount: document.querySelectorAll('iframe').length,
@@ -112,6 +121,56 @@ async function assertMachineOnlyExterior(page) {
   const machine = await page.getByTestId('macintosh').boundingBox();
   const viewport = page.viewportSize();
   assert.ok(machine.x >= 0 && machine.y >= 0 && machine.x + machine.width <= viewport.width + .5 && machine.y + machine.height <= viewport.height + .5, 'Complete machine fits the viewport');
+}
+
+const expectedDiskItems = ['about', 'research', 'projects', 'photography', 'contact', 'notes'];
+
+async function assertPlainRootStartup(page) {
+  assert.equal(new URL(page.url()).pathname, '/', 'Startup is the plain root page');
+  assert.equal(new URL(page.url()).search, '', 'Startup has no open-content parameters');
+  assert.equal(await page.locator('.close-up,.focus-mode').count(), 0, 'Fresh plain-root visit shows the complete machine');
+  assert.equal(await page.locator('[data-window-id]:not([hidden])').count(), 0, 'Fresh startup does not pre-open a window');
+  await assertMachineOnlyExterior(page);
+}
+
+async function assertSixDiskItems(page) {
+  await shown(page, 'macintosh');
+  const items = contentFor(page, 'macintosh').locator('[data-testid^="icon-"]');
+  const actual = await items.evaluateAll(nodes => nodes.map(node => node.dataset.testid.replace('icon-', '')).sort());
+  assert.deepEqual(actual, [...expectedDiskItems].sort(), 'Macintosh contains exactly the six supported homepage items');
+  assert.equal(await windowFor(page, 'macintosh').count(), 1, 'Opening the disk does not duplicate its window');
+  for (const id of expectedDiskItems) assert.ok(await iconFor(page, id).isVisible(), `Disk item ${id} is visible`);
+}
+
+async function assertCloseUp(page, originalMetrics, originalShell) {
+  assert.equal(await page.locator('.close-up').count(), 1, 'Disk opening automatically enters chassis close-up');
+  assert.equal(await page.locator('.focus-mode').count(), 0, 'Automatic close-up keeps the chassis presentation');
+  const m = await assertGeometry(page);
+  const shell = await page.locator('.hardware-shell').boundingBox();
+  assert.ok(await page.locator('.hardware-shell').isVisible(), 'The SVG chassis remains visible around the enlarged screen');
+  const displayRatio = m.desktop.width / originalMetrics.desktop.width;
+  const shellRatio = shell.width / originalShell.width;
+  assert.ok(displayRatio > 1.05, 'Automatic close-up makes the actual CRT larger');
+  near(shellRatio, displayRatio, .01, 'The shell and CRT enlarge together');
+  near(shell.width / shell.height, originalShell.width / originalShell.height, .001, 'Chassis proportions remain unchanged');
+  assert.ok(m.desktop.x >= -.5 && m.desktop.y >= -.5 && m.desktop.right <= m.viewport.width + .5 && m.desktop.bottom <= m.viewport.height + .5, 'Entire usable Finder remains within the viewport');
+  await assertSixDiskItems(page);
+  return { ...m, shell, enlargement: displayRatio };
+}
+
+async function assertReturnedToFullMachine(page, originalMetrics, desktopHandle) {
+  await page.locator('.close-up,.focus-mode').waitFor({ state: 'hidden' });
+  await settle(page);
+  const m = await assertGeometry(page);
+  assert.equal(m.closeUp, false);
+  assert.equal(m.focused, false);
+  near(m.desktop.width, originalMetrics.desktop.width, .2, 'Returning restores the startup CRT size');
+  near(m.desktop.x, originalMetrics.desktop.x, .5, 'Returning restores the startup CRT x');
+  near(m.desktop.y, originalMetrics.desktop.y, .5, 'Returning restores the startup CRT y');
+  await sameNode(desktop(page), desktopHandle, 'Returning keeps the same Finder node');
+  await shown(page, 'macintosh');
+  await assertMachineOnlyExterior(page);
+  return m;
 }
 
 async function save(page, filename) {
@@ -178,7 +237,10 @@ async function desktopBehavior(page, entry) {
   await check('Desktop double-click opens Macintosh and genuine About content', async () => {
     await iconFor(page, 'macintosh').dblclick();
     await shown(page, 'macintosh');
+    await settle(page);
     assert.equal(await windowFor(page, 'macintosh').getAttribute('aria-label'), 'Macintosh');
+    entry.closeUp = await assertCloseUp(page, entry.hardware, entry.originalShell);
+    await save(page, 'desktop-close-up-1440x900.png');
     await iconFor(page, 'about').dblclick();
     await shown(page, 'about');
     assert.ok((await contentFor(page, 'about').innerText()).includes('I come from Pudong, Shanghai.'));
@@ -203,6 +265,7 @@ async function desktopBehavior(page, entry) {
   await check('File Open/Close and keyboard Enter perform real window actions', async () => {
     await iconFor(page, 'macintosh').dblclick();
     await shown(page, 'macintosh');
+    await settle(page);
     await iconFor(page, 'about').click();
     await hidden(page, 'about');
     await openMenu(page, 'File');
@@ -224,6 +287,11 @@ async function desktopBehavior(page, entry) {
     await page.getByRole('menu', { name: 'Edit menu' }).waitFor({ state: 'hidden' });
   });
 
+  // Preserve this screenshot's historical meaning: full chassis with About open.
+  if (await page.locator('.close-up').count()) {
+    await page.getByRole('button', { name: '返回机身', exact: true }).click();
+    await settle(page);
+  }
   await save(page, 'desktop-machine-about-1440x900.png');
   const desktopHandle = await desktop(page).elementHandle();
   const aboutHandle = await windowFor(page, 'about').elementHandle();
@@ -332,11 +400,14 @@ async function mobileReadingRoundTrip(page) {
   report.checks.push({ name: 'Mobile Notes bottom/middle reading survives focus → hardware → focus; final close restores desktop focus', status: 'pass', positions });
 }
 
-async function smallerViewportBehavior(page, name, width, height) {
+async function smallerViewportBehavior(page, name, width, height, entry) {
   const touch = name === 'mobile';
   if (touch) await iconFor(page, 'macintosh').tap();
   else await iconFor(page, 'macintosh').dblclick();
   await shown(page, 'macintosh');
+  await settle(page);
+  entry.closeUp = await assertCloseUp(page, entry.hardware, entry.originalShell);
+  await save(page, `${name}-close-up-${width}x${height}.png`);
   const desktopHandle = await desktop(page).elementHandle();
   await page.getByRole('button', { name: '放大屏幕', exact: true })[touch ? 'tap' : 'click']();
   await page.locator('.focus-mode').waitFor();
@@ -359,6 +430,82 @@ async function smallerViewportBehavior(page, name, width, height) {
   return m;
 }
 
+async function activateDisk(page, method) {
+  const disk = iconFor(page, 'macintosh');
+  if (method === 'Enter') { await disk.focus(); await disk.press('Enter'); }
+  else await disk[method]();
+  await shown(page, 'macintosh');
+  await page.locator('.close-up').waitFor();
+}
+
+async function zoomInputAndMotionRegression() {
+  for (const motion of ['no-preference', 'reduce']) {
+    for (const method of ['click', 'dblclick', 'Enter', 'tap']) {
+      const touch = method === 'tap';
+      const viewport = touch ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+      const context = await browser.newContext({ viewport, deviceScaleFactor: 1, isMobile: touch, hasTouch: touch, reducedMotion: motion });
+      const page = await context.newPage();
+      currentPage = page;
+      page.setDefaultTimeout(10000);
+      const errors = [], failedRequests = [];
+      page.on('pageerror', error => errors.push(error.message));
+      page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+      page.on('requestfailed', request => failedRequests.push({ url: request.url(), failure: request.failure() }));
+      page.on('response', response => { if (response.status() >= 400) failedRequests.push({ url: response.url(), status: response.status() }); });
+      const scenario = { method, motion, viewport, errors, failedRequests };
+      report.zoomScenarios.push(scenario);
+      await page.goto(baseURL, { waitUntil: 'networkidle' });
+      await settle(page);
+      await assertPlainRootStartup(page);
+      const initial = await assertGeometry(page);
+      const initialShell = await page.locator('.hardware-shell').boundingBox();
+      const originalDesktop = await desktop(page).elementHandle();
+      await activateDisk(page, method);
+      scenario.animations = await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve(document.getAnimations()
+        .filter(animation => animation.playState === 'running' && animation.effect?.target instanceof Element && animation.effect.target.closest('.homepage'))
+        .map(animation => ({ duration: animation.effect.getTiming().duration, playbackRate: animation.playbackRate }))))));
+      if (motion === 'reduce') assert.equal(scenario.animations.length, 0, 'Reduced motion enters close-up without animation');
+      else assert.ok(scenario.animations.some(animation => Number(animation.duration) > 0), 'Normal motion uses a real camera transition');
+      await settle(page);
+      await sameNode(desktop(page), originalDesktop, `${method}/${motion} keeps the original Finder node`);
+      scenario.closeUp = await assertCloseUp(page, initial, initialShell);
+      if (motion === 'no-preference' && (method === 'click' || touch)) {
+        await save(page, `${touch ? 'mobile' : 'desktop'}-close-up-normal-motion-${viewport.width}x${viewport.height}.png`);
+      }
+      if (method === 'click') {
+        await openMenu(page, 'Edit');
+        await page.keyboard.press('Escape');
+        await page.getByRole('menu', { name: 'Edit menu' }).waitFor({ state: 'hidden' });
+        assert.equal(await page.locator('.close-up').count(), 1, 'First Escape closes a menu without leaving close-up');
+        await page.keyboard.press('Escape');
+        await assertReturnedToFullMachine(page, initial, originalDesktop);
+        await activateDisk(page, 'click');
+        await settle(page);
+        await page.getByRole('button', { name: '放大屏幕', exact: true }).click();
+        await page.locator('.focus-mode').waitFor();
+        await settle(page);
+        assert.equal(await page.locator('.close-up').count(), 0, 'Manual focus and chassis close-up are mutually exclusive');
+        await sameNode(desktop(page), originalDesktop, 'Manual focus from close-up retains Finder state');
+        await assertSixDiskItems(page);
+        await assertGeometry(page);
+        await page.keyboard.press('Escape');
+        await assertReturnedToFullMachine(page, initial, originalDesktop);
+        await activateDisk(page, 'click');
+        await settle(page);
+      }
+      if (method === 'Enter') await page.keyboard.press('Escape');
+      else await page.getByRole('button', { name: '返回机身', exact: true })[touch ? 'tap' : 'click']();
+      scenario.returned = await assertReturnedToFullMachine(page, initial, originalDesktop);
+      assert.deepEqual(errors, [], `${method}/${motion} has no console errors`);
+      assert.deepEqual(failedRequests, [], `${method}/${motion} has no failed resources`);
+      report.checks.push({ name: `Automatic chassis close-up: ${method}, motion=${motion}, six items, persistent Finder, return`, status: 'pass' });
+      console.log(`PASS automatic close-up ${method}, motion=${motion}`);
+      await context.close();
+      currentPage = undefined;
+    }
+  }
+}
+
 try {
   for (const [name, width, height] of [['desktop', 1440, 900], ['laptop', 1280, 800], ['mobile', 390, 844]]) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: name === 'mobile', hasTouch: name === 'mobile', reducedMotion: 'reduce' });
@@ -375,10 +522,11 @@ try {
     await page.goto(baseURL, { waitUntil: 'networkidle' });
     await settle(page);
     entry.hardware = await assertGeometry(page);
-    await assertMachineOnlyExterior(page);
+    entry.originalShell = await page.locator('.hardware-shell').boundingBox();
+    await assertPlainRootStartup(page);
     await save(page, `${name}-machine-${width}x${height}.png`);
     if (name === 'desktop') await desktopBehavior(page, entry);
-    else entry.focus = await smallerViewportBehavior(page, name, width, height);
+    else entry.focus = await smallerViewportBehavior(page, name, width, height, entry);
 
     if (name === 'desktop') {
       await check('Old open parameters and blog alias open the corresponding Finder content', async () => {
@@ -399,6 +547,7 @@ try {
     await context.close();
     currentPage = undefined;
   }
+  await zoomInputAndMotionRegression();
   report.status = 'passed';
 } catch (error) {
   report.status = 'failed';

@@ -4,21 +4,21 @@ import { PersonalContent } from '../apps/PersonalContent';
 import { contentItems, contentTitles } from '../content/siteContent';
 import type { ContentId } from '../content/siteContent';
 import { PixelIcon } from './PixelIcon';
-import { initialWindowState, windowReducer } from './windowState';
+import { DESKTOP_WIDTH, initialWindowState, windowReducer } from './windowState';
 import type { WindowFrame } from './windowState';
 import './finder.css';
 
 const menuNames = ['Apple', 'File', 'Edit', 'View', 'Special'] as const;
 type MenuName = typeof menuNames[number];
 type MenuEntry = { label: string; action?: () => void; checked?: boolean; shortcut?: string; divider?: boolean };
-type Drag = { id: string; pointerId: number; x: number; y: number; clientX: number; clientY: number; scale: number };
+type Drag = { id: string; pointerId: number; grabX: number; grabY: number };
 const extraTitles: Record<string, string> = { macintosh: 'Macintosh', trash: 'Trash', help: 'Using this Macintosh' };
 const isContent = (id: string): id is ContentId => Object.hasOwn(contentTitles, id);
 const validId = (id: string) => isContent(id) || Object.hasOwn(extraTitles, id);
 const titleFor = (id: string) => isContent(id) ? contentTitles[id] : extraTitles[id] ?? id;
 
 /** A single persistent 512×342 DOM desktop. The hardware/focus host owns scaling. */
-export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) {
+export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: string[]; onOpenDisk?: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const menuBar = useRef<HTMLDivElement>(null);
   const menuPanel = useRef<HTMLDivElement>(null);
@@ -55,6 +55,7 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
   function openWindow(id: string) {
     if (!validId(id)) return;
     dispatch({ type: 'open', id });
+    if (id === 'macintosh') onOpenDisk?.();
     setMenu(null);
     setAnnouncement(`${titleFor(id)} opened`);
     scheduleFocus(id);
@@ -109,7 +110,7 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
   }
 
   function menuKey(event: KeyboardEvent, name: MenuName, inPanel = false) {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && menu) {
       event.preventDefault(); event.stopPropagation(); setMenu(null);
       menuBar.current?.querySelector<HTMLButtonElement>(`[data-menu="${name}"]`)?.focus();
     } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -129,9 +130,13 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
     if (event.button !== 0) return;
     dispatch({ type: 'activate', id: frame.id });
     setMenu(null);
-    const scale = (root.current?.getBoundingClientRect().width ?? 512) / 512;
-    drag.current = { id: frame.id, pointerId: event.pointerId, x: frame.x, y: frame.y,
-      clientX: event.clientX, clientY: event.clientY, scale };
+    const desktop = root.current!.getBoundingClientRect();
+    const scale = desktop.width / DESKTOP_WIDTH;
+    drag.current = {
+      id: frame.id, pointerId: event.pointerId,
+      grabX: (event.clientX - desktop.left) / scale - frame.x,
+      grabY: (event.clientY - desktop.top) / scale - frame.y,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
     event.currentTarget.focus({ preventScroll: true });
     event.preventDefault();
@@ -140,9 +145,11 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
   function moveDrag(event: PointerEvent<HTMLButtonElement>) {
     const current = drag.current;
     if (!current || current.pointerId !== event.pointerId) return;
+    const desktop = root.current!.getBoundingClientRect();
+    const scale = desktop.width / DESKTOP_WIDTH;
     dispatch({ type: 'move', id: current.id,
-      x: current.x + (event.clientX - current.clientX) / current.scale,
-      y: current.y + (event.clientY - current.clientY) / current.scale });
+      x: (event.clientX - desktop.left) / scale - current.grabX,
+      y: (event.clientY - desktop.top) / scale - current.grabY });
   }
 
   function endDrag(event: PointerEvent<HTMLButtonElement>) {
@@ -161,6 +168,12 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
   }
 
   function desktopKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape' && drag.current) {
+      const { id, pointerId } = drag.current;
+      const title = root.current?.querySelector<HTMLElement>(`[data-testid="titlebar-${id}"]`);
+      if (title?.hasPointerCapture(pointerId)) title.releasePointerCapture(pointerId);
+      drag.current = null;
+    }
     if (event.key === 'Escape' && menu) {
       event.preventDefault(); event.stopPropagation(); setMenu(null);
     }
@@ -171,12 +184,13 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
 
   function icon(id: string, kind: 'disk' | 'trash' | 'folder' | 'document', location: 'desktop' | 'folder') {
     const label = titleFor(id);
+    const quickOpen = id === 'macintosh' && Boolean(onOpenDisk);
     return <button key={id} type="button" className={`finder-icon finder-icon--${location}${selected === id ? ' is-selected' : ''}`}
       data-testid={`icon-${id}`} aria-label={label} aria-pressed={selected === id}
-      title={`${label} · 双击或 Enter 打开；触屏轻点打开`}
+      title={quickOpen ? 'Macintosh · 单击或 Enter 打开' : `${label} · 双击或 Enter 打开；触屏轻点打开`}
       onPointerDown={event => { pointerKind.current = event.pointerType; if (event.pointerType === 'touch') setTouch(true); }}
-      onClick={event => { event.stopPropagation(); setSelected(id); setMenu(null); if (pointerKind.current === 'touch') openWindow(id); }}
-      onDoubleClick={event => { event.preventDefault(); event.stopPropagation(); openWindow(id); }}
+      onClick={event => { event.stopPropagation(); setSelected(id); setMenu(null); if ((quickOpen && event.detail < 2) || pointerKind.current === 'touch') openWindow(id); }}
+      onDoubleClick={event => { event.preventDefault(); event.stopPropagation(); if (!quickOpen) openWindow(id); }}
       onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); openWindow(id); } }}>
       <span className="finder-icon-picture"><PixelIcon kind={kind} size={32}/></span><span className="finder-icon-label">{label}</span>
     </button>;
@@ -233,7 +247,7 @@ export function FinderDesktop({ initialOpen = [] }: { initialOpen?: string[] }) 
               .map(item => icon(item.id, item.kind, 'folder'))}
           </div> : frame.id === 'trash' ? <div className="finder-empty"><PixelIcon kind="trash" size={32}/><p>The Trash is empty.</p><p>原站资料只读保留。</p></div>
           : frame.id === 'help' ? <div className="finder-help"><h2>Welcome to Macintosh.</h2><p>打开右上角 Macintosh 软盘，浏览孙翌的个人资料。</p>
-            <dl><dt>鼠标</dt><dd>单击选择，双击图标打开。拖动标题栏移动窗口；左上角小方框关闭。</dd>
+            <dl><dt>鼠标</dt><dd>{onOpenDisk && '单击 Macintosh 软盘，机身会拉近。'}双击文件图标打开，拖动标题栏移动窗口，点左上角小方框关闭。</dd>
               <dt>触屏</dt><dd>轻点图标即可打开。可在机身外放大屏幕后阅读与操作。</dd>
               <dt>键盘</dt><dd>Tab 切换控件，Enter 打开图标。标题栏聚焦后使用方向键移动窗口。菜单支持方向键，Esc 收起菜单。</dd></dl>
             <p>这是以 1984 System 1 为视觉参考的新网页。灰色菜单项当前不可用。</p></div>

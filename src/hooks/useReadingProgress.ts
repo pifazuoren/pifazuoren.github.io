@@ -4,7 +4,7 @@ import type { RefObject } from 'react';
 type Position = { element: HTMLElement; top: number; maximum: number; progress: number };
 
 /** Keep the same reading progress when mobile focus uses a more legible type size. */
-export function useReadingProgress(host: RefObject<HTMLElement | null>, focused: boolean) {
+export function useReadingProgress(host: RefObject<HTMLElement | null>, view: string) {
   const positions = useRef<Position[]>([]);
   const capture = useCallback(() => {
     positions.current = [...(host.current?.querySelectorAll<HTMLElement>('.finder-window-content') ?? [])]
@@ -27,6 +27,6 @@ export function useReadingProgress(host: RefObject<HTMLElement | null>, focused:
       });
     });
     return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
-  }, [focused]);
+  }, [view]);
   return capture;
 }

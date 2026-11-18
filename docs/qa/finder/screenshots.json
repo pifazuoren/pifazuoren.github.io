@@ -1,5 +1,17 @@
 [
   {
+    "file": "desktop-close-up-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "3680563f49cb4801d252392f47a23019cedd9a58504c5c5a0c1363ac6ff10ff3"
+  },
+  {
+    "file": "desktop-close-up-normal-motion-1440x900.png",
+    "width": 1440,
+    "height": 900,
+    "sha256": "3680563f49cb4801d252392f47a23019cedd9a58504c5c5a0c1363ac6ff10ff3"
+  },
+  {
     "file": "desktop-focus-1440x900.png",
     "width": 1440,
     "height": 900,
@@ -15,13 +27,19 @@
     "file": "desktop-machine-about-1440x900.png",
     "width": 1440,
     "height": 900,
-    "sha256": "7e8144dfc8966dcf562e6b55944a72922aae60054be4774cda48a250b4ac730f"
+    "sha256": "7c05e042f5c40e19e44c87b419dbb9dfd2f3abb62881419a7eb18e10aa543f9a"
+  },
+  {
+    "file": "laptop-close-up-1280x800.png",
+    "width": 1280,
+    "height": 800,
+    "sha256": "7ca428cfbd4485b8551d8b84ef0cd6ba3a1180962417863c03cd026ee43a3080"
   },
   {
     "file": "laptop-focus-1280x800.png",
     "width": 1280,
     "height": 800,
-    "sha256": "6ad1538b41edd3ee496827c5d861be436eefae2390e773a6f563364701d3d077"
+    "sha256": "e326d0d058d44145c01f7bd2642e5de6414ccb6f9113174b9b07f3c15c9ae00a"
   },
   {
     "file": "laptop-machine-1280x800.png",
@@ -30,10 +48,22 @@
     "sha256": "2e93698e91d922e6a6bf5735cf3144e61df347e21acbdfdb2740a2fc46ab21db"
   },
   {
+    "file": "mobile-close-up-390x844.png",
+    "width": 390,
+    "height": 844,
+    "sha256": "1143df4fe2e382277605511e98ccbfba70c65a974ee6c0a0f74486ddac4ba528"
+  },
+  {
+    "file": "mobile-close-up-normal-motion-390x844.png",
+    "width": 390,
+    "height": 844,
+    "sha256": "1143df4fe2e382277605511e98ccbfba70c65a974ee6c0a0f74486ddac4ba528"
+  },
+  {
     "file": "mobile-focus-390x844.png",
     "width": 390,
     "height": 844,
-    "sha256": "62a00a0f7990040238ab78f16f4894740a68a5e88e2120f660734c2bf95bf219"
+    "sha256": "31ce3d784846781525aeb8d906ef0ac99fa675f46015cf53b7bf75be7d990a2c"
   },
   {
     "file": "mobile-machine-390x844.png",

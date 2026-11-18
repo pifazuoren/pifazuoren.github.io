@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-17T16:40:41.276Z",
+  "capturedAt": "2026-11-18T13:50:52.042Z",
   "timezone": "Asia/Shanghai",
   "baseURL": "http://127.0.0.1:4173",
   "status": "passed",
@@ -45,9 +45,60 @@
           "y": 0.6640625
         },
         "focused": false,
+        "closeUp": false,
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
+      },
+      "originalShell": {
+        "x": 460,
+        "y": 85,
+        "width": 520,
+        "height": 730
+      },
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
       },
       "focus": {
         "viewport": {
@@ -81,6 +132,7 @@
           "y": 2
         },
         "focused": true,
+        "closeUp": false,
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
@@ -209,9 +261,60 @@
           "y": 0.6640625
         },
         "focused": false,
+        "closeUp": false,
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
+      },
+      "originalShell": {
+        "x": 380,
+        "y": 35,
+        "width": 520,
+        "height": 730
+      },
+      "closeUp": {
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 320.921875,
+          "y": 202.859375,
+          "width": 638.1409912109375,
+          "height": 426.25823974609375,
+          "right": 959.0628662109375,
+          "bottom": 629.1176147460938
+        },
+        "raster": {
+          "x": 320.921875,
+          "y": 202.859375,
+          "width": 638.140625,
+          "height": 426.25,
+          "right": 959.0625,
+          "bottom": 629.109375
+        },
+        "scale": {
+          "x": 1.2463691234588623,
+          "y": 1.2463691220646016
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 152,
+          "y": -22.359375,
+          "width": 976,
+          "height": 1370.140625
+        },
+        "enlargement": 1.8768852682674633
       },
       "focus": {
         "viewport": {
@@ -245,6 +348,7 @@
           "y": 2
         },
         "focused": true,
+        "closeUp": false,
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
@@ -272,10 +376,10 @@
         "desktop": {
           "x": 79.265625,
           "y": 255.203125,
-          "width": 231.453125,
-          "height": 154.60345458984375,
-          "right": 310.71875,
-          "bottom": 409.80657958984375
+          "width": 231.4530029296875,
+          "height": 154.6033935546875,
+          "right": 310.7186279296875,
+          "bottom": 409.8065185546875
         },
         "raster": {
           "x": 79.265625,
@@ -286,13 +390,64 @@
           "bottom": 409.796875
         },
         "scale": {
-          "x": 0.452056884765625,
-          "y": 0.452056884765625
+          "x": 0.4520566463470459,
+          "y": 0.45205670630025585
         },
         "focused": false,
+        "closeUp": false,
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
+      },
+      "originalShell": {
+        "x": 18,
+        "y": 173.515625,
+        "width": 354,
+        "height": 496.953125
+      },
+      "closeUp": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 19.046875,
+          "y": 321.328125,
+          "width": 351.8909912109375,
+          "height": 235.05218505859375,
+          "right": 370.9378662109375,
+          "bottom": 556.3803100585938
+        },
+        "raster": {
+          "x": 19.046875,
+          "y": 321.328125,
+          "width": 351.890625,
+          "height": 235.046875,
+          "right": 370.9375,
+          "bottom": 556.375
+        },
+        "scale": {
+          "x": 0.6872870922088623,
+          "y": 0.6872870908146016
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": -74.09375,
+          "y": 197.140625,
+          "width": 538.1875,
+          "height": 755.53125
+        },
+        "enlargement": 1.5203561274071589
       },
       "focus": {
         "viewport": {
@@ -326,6 +481,765 @@
           "y": 0.71484375
         },
         "focused": true,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    }
+  ],
+  "zoomScenarios": [
+    {
+      "method": "click",
+      "motion": "no-preference",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [
+        {
+          "duration": 540,
+          "playbackRate": 1
+        }
+      ],
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
+      },
+      "returned": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "raster": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "scale": {
+          "x": 0.6640625,
+          "y": 0.6640625
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "dblclick",
+      "motion": "no-preference",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [
+        {
+          "duration": 540,
+          "playbackRate": 1
+        }
+      ],
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
+      },
+      "returned": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "raster": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "scale": {
+          "x": 0.6640625,
+          "y": 0.6640625
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "Enter",
+      "motion": "no-preference",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [
+        {
+          "duration": 540,
+          "playbackRate": 1
+        }
+      ],
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
+      },
+      "returned": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "raster": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "scale": {
+          "x": 0.6640625,
+          "y": 0.6640625
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "tap",
+      "motion": "no-preference",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [
+        {
+          "duration": 540,
+          "playbackRate": 1
+        }
+      ],
+      "closeUp": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 19.046875,
+          "y": 321.328125,
+          "width": 351.8909912109375,
+          "height": 235.05218505859375,
+          "right": 370.9378662109375,
+          "bottom": 556.3803100585938
+        },
+        "raster": {
+          "x": 19.046875,
+          "y": 321.328125,
+          "width": 351.890625,
+          "height": 235.046875,
+          "right": 370.9375,
+          "bottom": 556.375
+        },
+        "scale": {
+          "x": 0.6872870922088623,
+          "y": 0.6872870908146016
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": -74.09375,
+          "y": 197.140625,
+          "width": 538.1875,
+          "height": 755.53125
+        },
+        "enlargement": 1.5203561274071589
+      },
+      "returned": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 79.265625,
+          "y": 255.203125,
+          "width": 231.4530029296875,
+          "height": 154.6033935546875,
+          "right": 310.7186279296875,
+          "bottom": 409.8065185546875
+        },
+        "raster": {
+          "x": 79.265625,
+          "y": 255.203125,
+          "width": 231.453125,
+          "height": 154.59375,
+          "right": 310.71875,
+          "bottom": 409.796875
+        },
+        "scale": {
+          "x": 0.4520566463470459,
+          "y": 0.45205670630025585
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "click",
+      "motion": "reduce",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [],
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
+      },
+      "returned": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "raster": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "scale": {
+          "x": 0.6640625,
+          "y": 0.6640625
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "dblclick",
+      "motion": "reduce",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [],
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
+      },
+      "returned": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "raster": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "scale": {
+          "x": 0.6640625,
+          "y": 0.6640625
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "Enter",
+      "motion": "reduce",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [],
+      "closeUp": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.9219970703125,
+          "height": 479.5494384765625,
+          "right": 1078.9532470703125,
+          "bottom": 707.7681884765625
+        },
+        "raster": {
+          "x": 361.03125,
+          "y": 228.21875,
+          "width": 717.921875,
+          "height": 479.546875,
+          "right": 1078.953125,
+          "bottom": 707.765625
+        },
+        "scale": {
+          "x": 1.402191400527954,
+          "y": 1.4021913405747441
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": 171,
+          "y": -25.15625,
+          "width": 1098,
+          "height": 1541.421875
+        },
+        "enlargement": 2.1115352855009193
+      },
+      "returned": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "raster": {
+          "x": 550,
+          "y": 205,
+          "width": 340,
+          "height": 227.109375,
+          "right": 890,
+          "bottom": 432.109375
+        },
+        "scale": {
+          "x": 0.6640625,
+          "y": 0.6640625
+        },
+        "focused": false,
+        "closeUp": false,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0
+      }
+    },
+    {
+      "method": "tap",
+      "motion": "reduce",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "errors": [],
+      "failedRequests": [],
+      "animations": [],
+      "closeUp": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 19.046875,
+          "y": 321.328125,
+          "width": 351.8909912109375,
+          "height": 235.05218505859375,
+          "right": 370.9378662109375,
+          "bottom": 556.3803100585938
+        },
+        "raster": {
+          "x": 19.046875,
+          "y": 321.328125,
+          "width": 351.890625,
+          "height": 235.046875,
+          "right": 370.9375,
+          "bottom": 556.375
+        },
+        "scale": {
+          "x": 0.6872870922088623,
+          "y": 0.6872870908146016
+        },
+        "focused": false,
+        "closeUp": true,
+        "overflow": false,
+        "canvasCount": 0,
+        "iframeCount": 0,
+        "shell": {
+          "x": -74.09375,
+          "y": 197.140625,
+          "width": 538.1875,
+          "height": 755.53125
+        },
+        "enlargement": 1.5203561274071589
+      },
+      "returned": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "desktop": {
+          "x": 79.265625,
+          "y": 255.203125,
+          "width": 231.4530029296875,
+          "height": 154.6033935546875,
+          "right": 310.7186279296875,
+          "bottom": 409.8065185546875
+        },
+        "raster": {
+          "x": 79.265625,
+          "y": 255.203125,
+          "width": 231.453125,
+          "height": 154.59375,
+          "right": 310.71875,
+          "bottom": 409.796875
+        },
+        "scale": {
+          "x": 0.4520566463470459,
+          "y": 0.45205670630025585
+        },
+        "focused": false,
+        "closeUp": false,
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
@@ -415,6 +1329,38 @@
     },
     {
       "name": "mobile: single-touch open, close and focus return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: click, motion=no-preference, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: dblclick, motion=no-preference, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: Enter, motion=no-preference, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: tap, motion=no-preference, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: click, motion=reduce, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: dblclick, motion=reduce, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: Enter, motion=reduce, six items, persistent Finder, return",
+      "status": "pass"
+    },
+    {
+      "name": "Automatic chassis close-up: tap, motion=reduce, six items, persistent Finder, return",
       "status": "pass"
     }
   ]
