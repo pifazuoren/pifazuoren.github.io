@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-18T14:06:07.323Z",
+  "capturedAt": "2026-11-18T14:23:23.516Z",
   "timezone": "Asia/Shanghai",
   "baseURL": "http://127.0.0.1:4173",
   "status": "passed",
@@ -582,7 +582,7 @@
             "top": 0,
             "maximum": 355
           },
-          "afterTop": 119,
+          "afterTop": 115,
           "outerBefore": 0,
           "outerAfter": 0
         },

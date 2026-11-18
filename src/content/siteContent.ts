@@ -3,7 +3,6 @@ export type ContentId =
   | 'research'
   | 'projects'
   | 'photography'
-  | 'interests'
   | 'contact'
   | 'notes'
   | 'wechat'
@@ -14,7 +13,6 @@ export const contentTitles: Record<ContentId, string> = {
   research: 'Research',
   projects: 'Projects',
   photography: 'Photography',
-  interests: 'Interests',
   contact: 'Contact',
   notes: 'Desk Notes',
   wechat: 'WeChat',

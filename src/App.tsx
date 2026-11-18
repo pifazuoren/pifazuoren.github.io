@@ -6,8 +6,9 @@ import { hardware } from './hardware/geometry';
 import type { MacintoshView } from './hardware/geometry';
 import { useReadingProgress } from './hooks/useReadingProgress';
 
+const legacyWindows = new Map([['blog', 'notes'], ['interests', 'about']]);
 const initialOpen = new URLSearchParams(window.location.search).get('open')
-  ?.split(',').map(key => key.trim().toLowerCase()).map(key => key === 'blog' ? 'notes' : key) ?? [];
+  ?.split(',').map(key => key.trim().toLowerCase()).map(key => legacyWindows.get(key) ?? key) ?? [];
 const screenCenter = (hardware.raster.y + hardware.raster.height / 2) / hardware.viewBox.width;
 const closeUpCenter = 0.52;
 

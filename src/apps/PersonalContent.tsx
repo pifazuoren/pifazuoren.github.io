@@ -12,17 +12,15 @@ export function PersonalContent({ id, onOpen }: Props) {
         <img className="personal-content__portrait" {...siteContent.portrait} decoding="async" />
         <h2 lang="zh-Hans">{siteContent.name}</h2>
         {siteContent.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <button className="personal-content__button" type="button" onClick={() => onOpen('interests')}>
-          Interests…
-        </button>
+        <p>{siteContent.interests}</p>
       </article>
     );
   }
 
-  if (id === 'research' || id === 'interests') {
+  if (id === 'research') {
     return (
       <article className="personal-content">
-        <p>{siteContent[id]}</p>
+        <p>{siteContent.research}</p>
       </article>
     );
   }

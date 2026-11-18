@@ -30,7 +30,6 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: 
   const [menu, setMenu] = useState<MenuName | null>(null);
   const [view, setView] = useState<'icons' | 'list'>('icons');
   const [announcement, setAnnouncement] = useState('');
-  const [touch, setTouch] = useState(false);
   const menuId = `finder-menu-${useId().replaceAll(':', '')}`;
   const activeId = windows.order.at(-1);
 
@@ -186,8 +185,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: 
     const quickOpen = id === 'macintosh' && Boolean(onOpenDisk);
     return <button key={id} type="button" className={`finder-icon finder-icon--${location}${selected === id ? ' is-selected' : ''}`}
       data-testid={`icon-${id}`} aria-label={label} aria-pressed={selected === id}
-      title={quickOpen ? 'Macintosh · 单击或 Enter 打开' : `${label} · 双击或 Enter 打开；触屏轻点打开`}
-      onPointerDown={event => { pointerKind.current = event.pointerType; if (event.pointerType === 'touch') setTouch(true); }}
+      onPointerDown={event => { pointerKind.current = event.pointerType; }}
       onClick={event => { event.stopPropagation(); setSelected(id); setMenu(null); if ((quickOpen && event.detail < 2) || pointerKind.current === 'touch') openWindow(id); }}
       onDoubleClick={event => { event.preventDefault(); event.stopPropagation(); if (!quickOpen) openWindow(id); }}
       onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); openWindow(id); } }}>
@@ -239,7 +237,6 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: 
             onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={() => { drag.current = null; }}
             onKeyDown={event => titleKey(event, frame)}><span>{title}</span></button>
         </div>
-        {frame.id === 'macintosh' && <div className="finder-window-info"><span>{contentItems.length} items</span><span>400K disk</span><span>{touch ? '轻点打开' : '双击打开 · Enter'}</span></div>}
         <div className="finder-window-content" data-testid={`content-${frame.id}`} tabIndex={0}>
           {frame.id === 'macintosh' ? <div className={`finder-folder-items finder-folder-items--${view}`}>
             {(view === 'list' ? [...contentItems].sort((a, b) => a.title.localeCompare(b.title)) : contentItems)

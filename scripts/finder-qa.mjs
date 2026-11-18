@@ -124,6 +124,7 @@ async function assertMachineOnlyExterior(page) {
 }
 
 const expectedDiskItems = ['about', 'research', 'projects', 'photography', 'contact', 'notes'];
+const originalInterestsText = 'My hobbies include film photography and collecting medals from various countries.';
 
 async function assertPlainRootStartup(page) {
   assert.equal(new URL(page.url()).pathname, '/', 'Startup is the plain root page');
@@ -140,6 +141,8 @@ async function assertSixDiskItems(page) {
   assert.deepEqual(actual, [...expectedDiskItems].sort(), 'Macintosh contains exactly the six supported homepage items');
   assert.equal(await windowFor(page, 'macintosh').count(), 1, 'Opening the disk does not duplicate its window');
   for (const id of expectedDiskItems) assert.ok(await iconFor(page, id).isVisible(), `Disk item ${id} is visible`);
+  assert.equal(await windowFor(page, 'macintosh').locator('.finder-window-info:visible').count(), 0, 'Macintosh has no visible status row');
+  assert.doesNotMatch(await windowFor(page, 'macintosh').innerText(), /6 items|400K disk|轻点打开|双击打开\s*·\s*Enter/, 'Disk counts, capacity, and opening hints are not displayed');
 }
 
 async function assertCloseUp(page, originalMetrics, originalShell) {
@@ -349,6 +352,7 @@ async function desktopBehavior(page, entry) {
     await iconFor(page, 'about').dblclick();
     await shown(page, 'about');
     assert.ok((await contentFor(page, 'about').innerText()).includes('I come from Pudong, Shanghai.'));
+    assert.ok((await contentFor(page, 'about').innerText()).includes(originalInterestsText), 'About preserves the original interests paragraph');
   });
   await check('Activating an exposed older titlebar raises it; closing restores the remaining window', async () => {
     const title = await titleFor(page, 'macintosh').boundingBox();
@@ -638,11 +642,15 @@ try {
 
     if (name === 'desktop') {
       await check('Old open parameters and blog alias open the corresponding Finder content', async () => {
-        for (const [query, ids] of [['about,contact', ['about', 'contact']], ['notes,wechat,rednote', ['notes', 'wechat', 'rednote']], ['blog,interests', ['notes', 'interests']]]) {
+        for (const [query, ids] of [['about,contact', ['about', 'contact']], ['notes,wechat,rednote', ['notes', 'wechat', 'rednote']], ['blog,interests', ['notes', 'about']]]) {
           await page.goto(`${baseURL}/?open=${query}`, { waitUntil: 'networkidle' });
           await settle(page);
           assert.equal(new URL(page.url()).pathname, '/', 'Old bookmarks stay in the new homepage');
           for (const id of ids) await shown(page, id);
+          if (query.includes('interests')) {
+            await hidden(page, 'interests');
+            assert.ok((await contentFor(page, 'about').innerText()).includes(originalInterestsText), 'Legacy interests link opens its preserved paragraph in About');
+          }
           if (ids.includes('contact')) {
             assert.equal(await contentFor(page, 'contact').locator('a[href="https://github.com/pifazuoren"]').count(), 1);
             assert.equal(await contentFor(page, 'contact').locator('a[href="mailto:lalegebo@gmail.com"]').count(), 1);

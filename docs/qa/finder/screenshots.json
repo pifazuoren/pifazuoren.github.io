@@ -3,7 +3,7 @@
     "file": "desktop-close-up-1440x900.png",
     "width": 1440,
     "height": 900,
-    "sha256": "5561e1cf7df1f44c6eeea3c124ff7d67af80a0399301a075a611a5ce5f99ec66"
+    "sha256": "4b689ed2e53a2d8913b09c242d3bc681bcdbff9ca1fb2a49d6473235dfd3e4b3"
   },
   {
     "file": "desktop-close-up-base-1440x900.png",
@@ -15,13 +15,13 @@
     "file": "desktop-close-up-normal-motion-1440x900.png",
     "width": 1440,
     "height": 900,
-    "sha256": "5561e1cf7df1f44c6eeea3c124ff7d67af80a0399301a075a611a5ce5f99ec66"
+    "sha256": "4b689ed2e53a2d8913b09c242d3bc681bcdbff9ca1fb2a49d6473235dfd3e4b3"
   },
   {
     "file": "desktop-focus-1440x900.png",
     "width": 1440,
     "height": 900,
-    "sha256": "bc0769628d0628a23389de703941df0b70ddcbd03047497968e6c682a6ecb4ea"
+    "sha256": "258d5d06bd8a263c21c5fe6008fd681c44d64f2cbcea78f377a461f20df220ee"
   },
   {
     "file": "desktop-machine-1440x900.png",
@@ -33,19 +33,19 @@
     "file": "desktop-machine-about-1440x900.png",
     "width": 1440,
     "height": 900,
-    "sha256": "f2c35b30cf7b5f52f7e5253134b6cf111e4ccaa03f7bafdb0600c974042d33f4"
+    "sha256": "d2a958074b747b849e6b27dfb5b81699f597eaacbebb2876794b4a35e4169a69"
   },
   {
     "file": "laptop-close-up-1280x800.png",
     "width": 1280,
     "height": 800,
-    "sha256": "0f13d9dc231d9ed63426629e6de9048f2450a14e0bbdaa432868dc80b70e6ad6"
+    "sha256": "1b42a228c906ba4be96a16338d410741bd9c41f466b102078be6cc7d8ad86430"
   },
   {
     "file": "laptop-focus-1280x800.png",
     "width": 1280,
     "height": 800,
-    "sha256": "e326d0d058d44145c01f7bd2642e5de6414ccb6f9113174b9b07f3c15c9ae00a"
+    "sha256": "4247b80e587cc0985395568cae9b6dc2eb957c0dccdd7c7506b01b4353ef1d0f"
   },
   {
     "file": "laptop-machine-1280x800.png",
@@ -57,25 +57,25 @@
     "file": "mobile-close-up-390x844.png",
     "width": 390,
     "height": 844,
-    "sha256": "18362baa0d8e49a4b2c0350848ac1fc3333b3254f5e8e74192a93b299a4371b9"
+    "sha256": "7b0bcd379af3190cfcdc5f10a4d36188b2e6123325c6738f867404cf40d318eb"
   },
   {
     "file": "mobile-close-up-base-390x844.png",
     "width": 390,
     "height": 844,
-    "sha256": "d11c9b21d2ab385f7ba3145a0b02fdcfa4b3559b87b714b7d4dbd8697b1bf0fa"
+    "sha256": "873f082b70f174fde831de619581a2e08681414c60639a1ab328b4fa602c36ea"
   },
   {
     "file": "mobile-close-up-normal-motion-390x844.png",
     "width": 390,
     "height": 844,
-    "sha256": "18362baa0d8e49a4b2c0350848ac1fc3333b3254f5e8e74192a93b299a4371b9"
+    "sha256": "7b0bcd379af3190cfcdc5f10a4d36188b2e6123325c6738f867404cf40d318eb"
   },
   {
     "file": "mobile-focus-390x844.png",
     "width": 390,
     "height": 844,
-    "sha256": "31ce3d784846781525aeb8d906ef0ac99fa675f46015cf53b7bf75be7d990a2c"
+    "sha256": "12f9b559163bb67d4ecafed6f083965f2ed9c45362ec228f9bdd999f5a38f1ed"
   },
   {
     "file": "mobile-machine-390x844.png",
