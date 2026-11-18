@@ -233,6 +233,111 @@ async function sameNode(locator, handle, label) {
   assert.ok(await locator.evaluate((node, original) => node === original, handle), label);
 }
 
+async function closeUpScrollRoundTrip(page, name, entry) {
+  const touch = name === 'mobile';
+  const cdp = touch ? await page.context().newCDPSession(page) : null;
+  const originalDesktop = await desktop(page).elementHandle();
+  const viewport = page.viewportSize();
+  const read = () => page.locator('.homepage').evaluate(el => {
+    const shell = document.querySelector('.hardware-shell').getBoundingClientRect();
+    return {
+      top: el.scrollTop, maximum: el.scrollHeight - el.clientHeight, left: el.scrollLeft,
+      overflowX: getComputedStyle(el).overflowX, overflowY: getComputedStyle(el).overflowY,
+      documentLeft: document.scrollingElement.scrollLeft,
+      documentOverflow: document.documentElement.scrollWidth > innerWidth + 1,
+      // Accepted SVG lower body/base: y=625…698 in the unchanged 520×730 viewBox.
+      baseTop: shell.y + shell.height * 625 / 730,
+      baseBottom: shell.y + shell.height * 698 / 730,
+    };
+  });
+  const noHorizontal = state => {
+    near(state.left, 0, .5, 'Close-up has no horizontal scroll displacement');
+    near(state.documentLeft, 0, .5, 'Document has no horizontal scroll displacement');
+    assert.equal(state.documentOverflow, false, 'Close-up does not widen the document');
+    assert.ok(['hidden', 'clip'].includes(state.overflowX), 'Horizontal chassis overflow stays clipped');
+  };
+  const input = async (delta, point) => {
+    if (cdp) await cdp.send('Input.synthesizeScrollGesture', {
+      x: point.x, y: point.y, yDistance: -delta, speed: 600,
+      gestureSourceType: 'touch', preventFling: true,
+    });
+    else {
+      await page.mouse.move(point.x, point.y);
+      await page.mouse.wheel(0, delta);
+    }
+  };
+  const scrollToEdge = async direction => {
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const before = await read();
+      const remaining = direction > 0 ? before.maximum - before.top : before.top;
+      if (remaining <= 1) break;
+      // Stay outside the CRT; these are native inputs, never JS scrollTop writes.
+      const raster = await page.getByTestId('crt-raster').boundingBox();
+      const point = { x: Math.max(4, Math.min(24, raster.x / 2)), y: direction > 0 ? viewport.height - 60 : 60 };
+      assert.equal(await page.evaluate(({ x, y }) => !!document.elementFromPoint(x, y)?.closest('[data-testid="finder-desktop"]'), point), false, 'Chassis gesture starts outside Finder');
+      await input(direction * Math.min(touch ? 240 : 480, Math.max(80, remaining + 20)), point);
+      await page.waitForFunction(top => Math.abs(document.querySelector('.homepage').scrollTop - top) > .5, before.top);
+      await settle(page);
+    }
+    const state = await read();
+    near(state.top, direction > 0 ? state.maximum : 0, 1, 'Native input reaches the chassis scroll edge');
+    noHorizontal(state);
+    return state;
+  };
+  try {
+    await check(`${name}: native ${touch ? 'touch' : 'wheel'} scroll reveals the base and returns to the CRT`, async () => {
+      const initial = await read();
+      assert.ok(['auto', 'scroll'].includes(initial.overflowY), 'Close-up uses a native vertical scroll container');
+      assert.ok(initial.maximum - initial.top > 20, 'Enlarged chassis has reachable content below its initial view');
+      noHorizontal(initial);
+      near(entry.closeUp.desktop.y + entry.closeUp.desktop.height / 2, viewport.height * .52, 1, 'Initial close-up keeps the CRT centered at 52% viewport height');
+      const base = await scrollToEdge(1);
+      assert.ok(base.baseTop >= -.5 && base.baseBottom <= viewport.height + .5, 'The entire lower body and base are visible after scrolling');
+      await save(page, `${name}-close-up-base-${viewport.width}x${viewport.height}.png`);
+      const top = await scrollToEdge(-1);
+      await assertCloseUp(page, entry.hardware, entry.originalShell);
+      entry.nativeScroll = { input: touch ? 'CDP trusted touch' : 'mouse wheel', initial, base, top };
+    });
+    await check(`${name}: Notes scrolls before the surrounding chassis while it has room`, async () => {
+      await iconFor(page, 'notes')[touch ? 'tap' : 'dblclick']();
+      await shown(page, 'notes');
+      await settle(page);
+      const content = contentFor(page, 'notes');
+      const before = await content.evaluate(el => ({ top: el.scrollTop, maximum: el.scrollHeight - el.clientHeight }));
+      assert.ok(before.maximum - before.top > 60, 'Notes has inner scroll room');
+      const outer = await read();
+      const box = await content.boundingBox();
+      await input(Math.min(80, box.height / 2), { x: box.x + box.width / 2, y: box.y + box.height - 16 });
+      await page.waitForFunction(top => document.querySelector('[data-testid="content-notes"]').scrollTop > top + .5, before.top);
+      await settle(page);
+      const after = await read();
+      near(after.top, outer.top, 1, 'Nested Notes consumes scrolling before the chassis');
+      noHorizontal(after);
+      entry.nativeScroll.notes = { before, afterTop: await content.evaluate(el => el.scrollTop), outerBefore: outer.top, outerAfter: after.top };
+      await closeFor(page, 'notes')[touch ? 'tap' : 'click']();
+      await hidden(page, 'notes');
+    });
+    await check(`${name}: return from a scrolled chassis fits the overview and reopening restores the initial view`, async () => {
+      await scrollToEdge(1);
+      const control = page.getByRole('button', { name: '返回机身', exact: true });
+      const box = await control.boundingBox();
+      assert.ok(box.y >= 0 && box.y + box.height <= viewport.height, 'Return control stays within the viewport after scrolling');
+      await control[touch ? 'tap' : 'click']();
+      await assertReturnedToFullMachine(page, entry.hardware, originalDesktop);
+      await activateDisk(page, touch ? 'tap' : 'click');
+      await settle(page);
+      const reopened = await assertCloseUp(page, entry.hardware, entry.originalShell);
+      const scroll = await read();
+      near(scroll.top, entry.nativeScroll.initial.top, 1, 'Reopening resets the native scroll anchor');
+      near(reopened.desktop.y, entry.closeUp.desktop.y, 1, 'Reopening restores the initial CRT framing');
+      await sameNode(desktop(page), originalDesktop, 'Scrolling and reopening retain the same Finder DOM');
+      entry.nativeScroll.reopened = scroll;
+    });
+  } finally {
+    await cdp?.detach();
+  }
+}
+
 async function desktopBehavior(page, entry) {
   await check('Desktop double-click opens Macintosh and genuine About content', async () => {
     await iconFor(page, 'macintosh').dblclick();
@@ -249,8 +354,11 @@ async function desktopBehavior(page, entry) {
     const title = await titleFor(page, 'macintosh').boundingBox();
     const m = await metrics(page);
     // The upper three logical pixels stay exposed behind the staggered About window.
-    await page.mouse.click(title.x + title.width / 2, title.y + 3 * m.scale.y);
-    assert.equal(await windowFor(page, 'macintosh').getAttribute('data-active'), 'true');
+    const point = { x: title.x + title.width / 2, y: title.y + 3 * m.scale.y };
+    const hit = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('[data-testid]')?.getAttribute('data-testid'), point);
+    assert.equal(hit, 'titlebar-macintosh', 'The exposed titlebar is hit at its rendered coordinates');
+    await page.mouse.click(point.x, point.y);
+    assert.equal(await windowFor(page, 'macintosh').getAttribute('data-active'), 'true', 'Clicking the exposed Macintosh titlebar activates it');
     const z = await page.locator('[data-window-id="macintosh"],[data-window-id="about"]').evaluateAll(nodes => Object.fromEntries(nodes.map(node => [node.dataset.windowId, Number(getComputedStyle(node).zIndex)])));
     assert.ok(z.macintosh > z.about, 'Active Macintosh window is above About');
     await closeFor(page, 'macintosh').click();
@@ -312,7 +420,7 @@ async function desktopBehavior(page, entry) {
     assert.ok(scrollable.maximum >= 40, 'Real Desk Notes content scrolls');
     await contentFor(page, 'notes').hover();
     await page.mouse.wheel(0, Math.min(80, scrollable.maximum));
-    await page.waitForFunction(() => document.querySelector('[data-testid="content-notes"]').scrollTop > 0);
+    await page.waitForFunction(before => document.querySelector('[data-testid="content-notes"]').scrollTop > before, scrollable.top);
     const scrollTop = await contentFor(page, 'notes').evaluate(el => el.scrollTop);
     await page.getByRole('button', { name: '返回机身', exact: true }).click();
     await page.locator('.focus-mode').waitFor({ state: 'hidden' });
@@ -541,6 +649,12 @@ try {
           }
         }
       });
+    }
+    if (name === 'desktop' || name === 'mobile') {
+      await page.goto(baseURL, { waitUntil: 'networkidle' });
+      await activateDisk(page, name === 'mobile' ? 'tap' : 'click');
+      await settle(page);
+      await closeUpScrollRoundTrip(page, name, entry);
     }
     assert.deepEqual(errors, [], `${name} has no browser console errors`);
     assert.deepEqual(failedRequests, [], `${name} has no failed page resources`);

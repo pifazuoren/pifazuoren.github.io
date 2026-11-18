@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-18T13:50:52.042Z",
+  "capturedAt": "2026-11-18T14:06:07.323Z",
   "timezone": "Asia/Shanghai",
   "baseURL": "http://127.0.0.1:4173",
   "status": "passed",
@@ -69,19 +69,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -94,7 +94,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -219,6 +219,62 @@
           },
           "scale": 2
         }
+      },
+      "nativeScroll": {
+        "input": "mouse wheel",
+        "initial": {
+          "top": 25,
+          "maximum": 641,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 1294.7105094178082,
+          "baseBottom": 1448.8526969178083
+        },
+        "base": {
+          "top": 641,
+          "maximum": 641,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 678.7105094178082,
+          "baseBottom": 832.8526969178083
+        },
+        "top": {
+          "top": 0,
+          "maximum": 641,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 1319.7105094178082,
+          "baseBottom": 1473.8526969178083
+        },
+        "notes": {
+          "before": {
+            "top": 0,
+            "maximum": 167
+          },
+          "afterTop": 80,
+          "outerBefore": 0,
+          "outerAfter": 0
+        },
+        "reopened": {
+          "top": 25,
+          "maximum": 641,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 1294.7105094178082,
+          "baseBottom": 1448.8526969178083
+        }
       }
     },
     {
@@ -285,19 +341,19 @@
         },
         "desktop": {
           "x": 320.921875,
-          "y": 202.859375,
+          "y": 203.21875,
           "width": 638.1409912109375,
           "height": 426.25823974609375,
           "right": 959.0628662109375,
-          "bottom": 629.1176147460938
+          "bottom": 629.4769897460938
         },
         "raster": {
           "x": 320.921875,
-          "y": 202.859375,
+          "y": 203.21875,
           "width": 638.140625,
           "height": 426.25,
           "right": 959.0625,
-          "bottom": 629.109375
+          "bottom": 629.46875
         },
         "scale": {
           "x": 1.2463691234588623,
@@ -310,7 +366,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 152,
-          "y": -22.359375,
+          "y": -22,
           "width": 976,
           "height": 1370.140625
         },
@@ -485,6 +541,62 @@
         "overflow": false,
         "canvasCount": 0,
         "iframeCount": 0
+      },
+      "nativeScroll": {
+        "input": "CDP trusted touch",
+        "initial": {
+          "top": 0,
+          "maximum": 109,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 843.9995719178082,
+          "baseBottom": 919.5526969178082
+        },
+        "base": {
+          "top": 109,
+          "maximum": 109,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 734.9995719178082,
+          "baseBottom": 810.5526969178082
+        },
+        "top": {
+          "top": 0,
+          "maximum": 109,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 843.9995719178082,
+          "baseBottom": 919.5526969178082
+        },
+        "notes": {
+          "before": {
+            "top": 0,
+            "maximum": 355
+          },
+          "afterTop": 119,
+          "outerBefore": 0,
+          "outerAfter": 0
+        },
+        "reopened": {
+          "top": 0,
+          "maximum": 109,
+          "left": 0,
+          "overflowX": "hidden",
+          "overflowY": "auto",
+          "documentLeft": 0,
+          "documentOverflow": false,
+          "baseTop": 843.9995719178082,
+          "baseBottom": 919.5526969178082
+        }
       }
     }
   ],
@@ -517,19 +629,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -542,7 +654,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -614,19 +726,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -639,7 +751,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -711,19 +823,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -736,7 +848,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -900,19 +1012,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -925,7 +1037,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -992,19 +1104,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -1017,7 +1129,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -1084,19 +1196,19 @@
         },
         "desktop": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.9219970703125,
           "height": 479.5494384765625,
           "right": 1078.9532470703125,
-          "bottom": 707.7681884765625
+          "bottom": 707.9244384765625
         },
         "raster": {
           "x": 361.03125,
-          "y": 228.21875,
+          "y": 228.375,
           "width": 717.921875,
           "height": 479.546875,
           "right": 1078.953125,
-          "bottom": 707.765625
+          "bottom": 707.921875
         },
         "scale": {
           "x": 1.402191400527954,
@@ -1109,7 +1221,7 @@
         "iframeCount": 0,
         "shell": {
           "x": 171,
-          "y": -25.15625,
+          "y": -25,
           "width": 1098,
           "height": 1541.421875
         },
@@ -1280,6 +1392,18 @@
       "status": "pass"
     },
     {
+      "name": "desktop: native wheel scroll reveals the base and returns to the CRT",
+      "status": "pass"
+    },
+    {
+      "name": "desktop: Notes scrolls before the surrounding chassis while it has room",
+      "status": "pass"
+    },
+    {
+      "name": "desktop: return from a scrolled chassis fits the overview and reopening restores the initial view",
+      "status": "pass"
+    },
+    {
       "name": "laptop: keyboard open, close and focus return",
       "status": "pass"
     },
@@ -1329,6 +1453,18 @@
     },
     {
       "name": "mobile: single-touch open, close and focus return",
+      "status": "pass"
+    },
+    {
+      "name": "mobile: native touch scroll reveals the base and returns to the CRT",
+      "status": "pass"
+    },
+    {
+      "name": "mobile: Notes scrolls before the surrounding chassis while it has room",
+      "status": "pass"
+    },
+    {
+      "name": "mobile: return from a scrolled chassis fits the overview and reopening restores the initial view",
       "status": "pass"
     },
     {

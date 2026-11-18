@@ -21,6 +21,7 @@ npm run dev
 - 打开首页先看到整台 Macintosh。单击软盘（触屏轻点，键盘按 Enter）会打开六项资料，同时将机身和 CRT 拉近。启用系统「减少动态效果」时直接显示近景。
 - 打开 About Me、Research、Projects、Photography、Contact、Desk Notes。项目与摄影作品未有原始资料，目录保持为空；简介、研究、兴趣、博客与联系方式来自原站。
 - 拖动标题栏、点击窗口激活置顶、点左上角小框关闭。标题栏聚焦后可用方向键移动，Shift 加速。
+- 近景支持滚轮、触控板或手指上下滑动：向下浏览软驱和底座，向上回到 CRT。指针或手指位于长文上时优先滚动文章。
 - 在近景点右上角 × 或按 Esc 回到整机。整机右下角和近景右上角的四向箭头均可进入专注模式。窗口状态、位置、选中项与阅读进度在切换时保留。
 - 菜单支持方向键与 Esc；未实现的历史命令为禁用状态。View 的图标/按名称视图只在 Macintosh 窗口活动时可用。
 - 旧 `?open=about,research,interests,contact,blog,notes,wechat,rednote` 参数直接打开新 Finder 内对应内容。

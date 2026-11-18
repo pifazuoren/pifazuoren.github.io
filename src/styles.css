@@ -41,16 +41,26 @@ figcaption{display:flex;justify-content:space-between;padding:0 5%;margin-top:0;
 .homepage .macintosh { transform-origin: top left; }
 .close-up {
   --camera-width: min(1120px, max(79vw, min(138vw, 840px)), 122svh);
+  display: block;
+  flex: none;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  overflow-anchor: none;
 }
-.close-up .machine-stage { position: static; }
+.close-up .machine-stage {
+  width: 100%;
+  padding-top: max(0px, calc(var(--close-up-center) - var(--camera-width) * var(--screen-center)));
+  overflow-x: clip;
+}
 .close-up .macintosh {
-  position: absolute;
   width: var(--camera-width);
   left: calc((100% - var(--camera-width)) / 2);
-  top: calc(52% - var(--camera-width) * var(--screen-center));
 }
+.close-up .finder-window-content { overscroll-behavior-y: auto; }
 .close-up .screen-control {
-  position: absolute;
+  position: fixed;
   top: max(10px, env(safe-area-inset-top));
   right: max(60px, calc(52px + env(safe-area-inset-right)));
   bottom: auto;

@@ -1,4 +1,4 @@
-import { useEffect, useId, useReducer, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { PersonalContent } from '../apps/PersonalContent';
 import { contentItems, contentTitles } from '../content/siteContent';
@@ -24,7 +24,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: 
   const menuPanel = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const pointerKind = useRef('mouse');
-  const focusRequest = useRef<number | null>(null);
+  const pendingFocus = useRef<string | null | undefined>(undefined);
   const [windows, dispatch] = useReducer(windowReducer, initialOpen.filter(validId), initialWindowState);
   const [selected, setSelected] = useState<string | null>(null);
   const [menu, setMenu] = useState<MenuName | null>(null);
@@ -39,33 +39,32 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: 
       if (!menuBar.current?.contains(event.target as Node)) setMenu(null);
     };
     document.addEventListener('pointerdown', outside);
-    return () => { document.removeEventListener('pointerdown', outside); if (focusRequest.current !== null) cancelAnimationFrame(focusRequest.current); };
+    return () => document.removeEventListener('pointerdown', outside);
   }, []);
 
-  function scheduleFocus(id: string | undefined) {
-    if (focusRequest.current !== null) cancelAnimationFrame(focusRequest.current);
-    focusRequest.current = requestAnimationFrame(() => {
-      focusRequest.current = null;
-      const target = id ? root.current?.querySelector<HTMLButtonElement>(`[data-testid="titlebar-${id}"]`) : null;
-      const visible = target?.offsetParent !== null ? target : null;
-      (visible ?? root.current?.querySelector<HTMLButtonElement>('[data-testid="icon-macintosh"]'))?.focus({ preventScroll: true });
-    });
-  }
+  // Focus the committed window before the next pointer action can activate another one.
+  useLayoutEffect(() => {
+    const id = pendingFocus.current;
+    if (id === undefined) return;
+    pendingFocus.current = undefined;
+    const target = id ? root.current?.querySelector<HTMLButtonElement>(`[data-testid="titlebar-${id}"]`) : null;
+    (target ?? root.current?.querySelector<HTMLButtonElement>('[data-testid="icon-macintosh"]'))?.focus({ preventScroll: true });
+  }, [windows]);
 
   function openWindow(id: string) {
     if (!validId(id)) return;
+    pendingFocus.current = id;
     dispatch({ type: 'open', id });
     if (id === 'macintosh') onOpenDisk?.();
     setMenu(null);
     setAnnouncement(`${titleFor(id)} opened`);
-    scheduleFocus(id);
   }
 
   function closeWindow(id: string) {
+    pendingFocus.current = windows.order.filter(windowId => windowId !== id).at(-1) ?? null;
     dispatch({ type: 'close', id });
     setMenu(null);
     setAnnouncement(`${titleFor(id)} closed`);
-    scheduleFocus(windows.order.filter(windowId => windowId !== id).at(-1));
   }
 
   const entries: Record<MenuName, MenuEntry[]> = {

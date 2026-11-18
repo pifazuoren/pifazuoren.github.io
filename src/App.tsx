@@ -9,6 +9,7 @@ import { useReadingProgress } from './hooks/useReadingProgress';
 const initialOpen = new URLSearchParams(window.location.search).get('open')
   ?.split(',').map(key => key.trim().toLowerCase()).map(key => key === 'blog' ? 'notes' : key) ?? [];
 const screenCenter = (hardware.raster.y + hardware.raster.height / 2) / hardware.viewBox.width;
+const closeUpCenter = 0.52;
 
 function ReturnIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>;
@@ -16,6 +17,7 @@ function ReturnIcon() {
 
 export default function App() {
   const [view, setView] = useState<MacintoshView>('overview');
+  const viewport = useRef<HTMLElement>(null);
   const control = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const machine = useRef<HTMLDivElement>(null);
@@ -34,8 +36,18 @@ export default function App() {
     const shell = machine.current;
     const from = previousFrame.current;
     previousFrame.current = null;
+    const port = viewport.current;
+    if (!shell || !port) return;
+    if (view === 'close-up') {
+      // Start on the CRT each time; leave the full height of the cabinet available to scroll.
+      const frame = shell.getBoundingClientRect();
+      port.scrollTop += frame.top - port.getBoundingClientRect().top
+        + frame.width * screenCenter - port.clientHeight * closeUpCenter;
+    } else {
+      port.scrollTop = 0;
+    }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!shell || !from || motion.matches) return;
+    if (!from || motion.matches) return;
     // Lay out the crisp final CRT first, then move the entire assembly from its last visible frame.
     const to = shell.getBoundingClientRect();
     const animation = shell.animate([
@@ -70,8 +82,9 @@ export default function App() {
 
   const focused = view === 'focus';
   const closeUp = view === 'close-up';
-  return <main className={`homepage${focused ? ' focus-mode' : closeUp ? ' close-up' : ''}`} aria-label="孙翌的 Macintosh 个人主页"
-    style={{ '--screen-center': screenCenter } as CSSProperties}>
+  return <main ref={viewport} className={`homepage${focused ? ' focus-mode' : closeUp ? ' close-up' : ''}`} aria-label="孙翌的 Macintosh 个人主页"
+    tabIndex={closeUp ? 0 : undefined}
+    style={{ '--screen-center': screenCenter, '--close-up-center': `${closeUpCenter * 100}svh` } as CSSProperties}>
     <div className="machine-stage" ref={stage}>
       <button className="screen-control" ref={control} type="button"
         aria-label={focused ? '返回机身' : '放大屏幕'} title={focused ? '返回机身 · Esc' : '放大屏幕'}
