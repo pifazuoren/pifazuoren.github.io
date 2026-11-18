@@ -2,7 +2,7 @@
 # Finder opens .command files in Terminal when double-clicked.
 set -euo pipefail
 cd "$(dirname "$0")"
-export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+export PATH="$PWD/.pages-tools/bin:$PATH:/opt/homebrew/bin:/usr/local/bin"
 
 repo=pifazuoren/pifazuoren.github.io
 site=https://pifazuoren.github.io/
@@ -20,7 +20,7 @@ fi
 
 if ! command -v gh >/dev/null; then
   echo '首次使用，正在通过 Homebrew 安装 GitHub CLI…'
-  brew install gh
+  HOMEBREW_NO_AUTO_UPDATE=1 brew install gh
 fi
 if ! gh auth status --hostname github.com >/dev/null 2>&1; then
   echo '请在浏览器中授权拥有此仓库的 GitHub 账号。'
