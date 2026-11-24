@@ -29,11 +29,15 @@
 
 ## 2. 填写资料、选片和排序
 
+- 可给每个卷条目加 `"archiveNo":"024"`。相同型号可以拍多卷，每次使用独立的卷 ID 与档案编号。实际发生的拍摄日期写入 `shootingPeriod`。
+- 例如 `"film":{"stock":"Kodak Gold 200","exposures":36}`。stock 在包装库中查找，exposures 表示标称张数；右上角的照片数从公开选片计算。未知的张数或日期留空。没有对应包装时，列表显示通用胶卷图标。
+- 新的包装图与胶片扫描分开维护，见[封面导入与映射](film-covers/README.md)。
+
 - 给卷与照片命名稳定的 ID，只用字母、数字、下划线和连字符，以字母或数字开头，最多 80 字符。照片 ID 在所有卷中唯一。日后改卷名或顺序，保留已有 ID。
-- 每卷的 `photos` 中用不同的非负整数 `order` 排序，例如 10、20、30。真实底片帧号填字符串 `"frameNo": "12A"`，保留前导零和跳号。缺省时界面显示浏览序号。
+- 每卷的 `photos` 中用不同的非负整数 `order` 排序，例如 10、20、30。真实底片帧号填字符串 `"frameNo": "12A"`，保留前导零和跳号。帧号缺省时底片格显示横线，大图仍显示这张照片的浏览序号。
 - 可在卷上填 `camera`、`lens`、`places`（字符串数组）、`note`（完整手记），以及 `"film": {"stock":"胶片名称","boxIso":400,"exposureIndex":200}`。盒标感光度和实际曝光指数按已知信息各自填写；缺省的项目在界面隐藏。
 - 卷上可写 `"shootingPeriod": {"start":{"value":"2026-10","precision":"month"},"end":{"value":"2026-11","precision":"month"}}`，或只填 `{"label":"十月底到十一月初"}`。年、月、日的日期精度分别用 year、month、day。照片上的 `shotAt` 为拍摄日期，`scannedAt` 只作本地扫描记录，两者格式相同。可在照片上填 `title` 和 `caption`。
-- 卷和照片都标记 `published` 才会公开。暂存用 `draft`。某卷没有公开照片时自动从目录排除。卷上可写 `"coverPhotoId": "first-roll-01"` 选择一张本卷公开照片作为软盘标签的封面，默认采用顺序中的第一张。
+- 卷和照片都标记 `published` 才会公开。暂存用 `draft`。某卷没有公开照片时自动从目录排除。卷上可写 `"coverPhotoId": "first-roll-01"` 选择一张本卷公开照片作为卷的代表照片，默认采用顺序中的第一张。
 - 以上可选信息一概按实填写。公开清单只输出允许的字段，原始路径、扫描时间、草稿文字和扫描图像的 EXIF／GPS 不随网页图发布。
 
 ## 3. 导入、预览、发布
@@ -46,7 +50,7 @@ npm run verify:preservation
 npm run preview
 ```
 
-打开 [正式预览](http://127.0.0.1:4173/?open=photography)，检查封面、帧号、方向、色彩、手记与照片说明。导入生成 `public/film/catalog.json` 与 `public/film/generated/`。确认后将这两个位置的更新和删除一并提交，使用已有 Pages 发布流程。在这台 Mac 可双击仓库根的「发布主页.command」发布已提交版本。GitHub Actions 仅校验和构建公开结果。
+打开 [正式预览](http://127.0.0.1:4173/?open=photography)，检查包装型号、帧号、方向、色彩、手记与照片说明。导入生成 `public/film/catalog.json` 与 `public/film/generated/`。导入同时刷新 `docs/film-covers/usage-report.json`。确认后将公开清单、派生图和引用报告的变化一并提交，使用已有 Pages 发布流程。在这台 Mac 可双击仓库根的「发布主页.command」发布已提交版本。GitHub Actions 仅校验和构建公开结果。
 
 改文字或顺序后重新导入。缓存按源图内容、转换参数和编码器版本工作；相同输入复用图片。换片时覆盖本地扫描或修改 file，保留对应的照片 ID，然后重新导入。撤片时将其设为 draft 或从清单移除；如该片为封面，先移除或更新 coverPhotoId。重新导入会清理不再引用的模块派生图，保留原始扫描、无关资料和 Git 历史。过去提交或别人已经保存的副本仍可取得旧文件。
 
@@ -67,4 +71,4 @@ npm run film:demo:preview
 
 打开 [演示预览](http://127.0.0.1:4174/?open=photography)。两卷都标记为演示插画，无个人拍摄资料。示例源与生成程序在 `dev/film-source/`，转换结果在 `dev/film-public/`，演示构建写入 `dist-film-demo/`。当前 Pages 只上传正式的 `dist/`。
 
-数据回归运行 `npm run film:test`。在正式和演示预览都运行时，`npm run film:qa` 会启动本机 Chrome 并将截图和报告写入 `docs/qa/film/`。若 Chrome 装在其他位置，可设置 `CHROME_PATH`。
+数据回归运行 `npm run film:test`。在正式和演示预览都运行时，`npm run film:qa` 会启动本机 Chrome 并将截图和报告写入 `docs/qa/film-design/`。若 Chrome 装在其他位置，可设置 `CHROME_PATH`。

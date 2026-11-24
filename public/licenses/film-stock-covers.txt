@@ -1,0 +1,20 @@
+FILM PACKAGING COVER ARTWORK
+
+These packaging images were supplied by the site owner and authorized for use
+on this personal website. The supplied source folder did not include a LICENSE,
+README, original source URL, or a notice limiting use to local-only/no distribution.
+No public-domain or open-source license is claimed for the artwork.
+
+Brand names, logos and packaging artwork remain associated with their respective
+rights holders. This website does not grant permission for unrelated reuse or
+redistribution. The Crystal range contains the visible text "BY YUE FILMS";
+this is recorded as a marking in the supplied art, not a verified authorship claim.
+
+The images identify film stocks. They are not the owner's photographic works,
+and their presence does not imply that the owner has used every depicted stock.
+
+The source file cinestill-400t.jpg depicts CineStill 400D. Its catalog identity
+was corrected to CineStill 400D; the original source file remains unchanged.
+
+Per-file hashes, metadata observations and the conversion record are retained in
+docs/film-covers/source-audit.json in the source repository.

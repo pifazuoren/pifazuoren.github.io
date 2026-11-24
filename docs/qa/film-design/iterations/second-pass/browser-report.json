@@ -1,0 +1,2516 @@
+{
+  "capturedAt": "2026-11-24T16:48:27.526Z",
+  "command": "node scripts/film-qa.mjs",
+  "phase": "Film Archive two-column design",
+  "outputDirectory": "/Users/pifazuoren/Desktop/life/macintosh-128k-redesign/docs/qa/film-design",
+  "productionURL": "http://127.0.0.1:4173",
+  "demoURL": "http://127.0.0.1:4174",
+  "productionDir": "/Users/pifazuoren/Desktop/life/macintosh-128k-redesign/dist",
+  "demoDir": "/Users/pifazuoren/Desktop/life/macintosh-128k-redesign/dist-film-demo",
+  "status": "failed",
+  "browser": "158.0.8127.37",
+  "checks": [
+    {
+      "ids": [
+        "D05",
+        "D07"
+      ],
+      "name": "Production and demo build artifacts remain separate",
+      "status": "passed",
+      "evidence": {
+        "productionRolls": 0,
+        "demoRolls": [
+          {
+            "id": "tide-studies",
+            "photos": 12
+          },
+          {
+            "id": "single-study",
+            "photos": 1
+          }
+        ],
+        "productionFiles": 83
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-1440-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6640625,
+        "scaleY": 0.6640625,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-1440-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6640625,
+        "scaleY": 0.6640625,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-1440-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 1.402191400527954,
+        "scaleY": 1.4021913405747441,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-1440-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 1.402191400527954,
+        "scaleY": 1.4021913405747441,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up",
+        "firstImageVisibleHeight": 36.128326416015625,
+        "firstNoteLine": {
+          "top": 630.124755859375,
+          "bottom": 649.7554321289062,
+          "height": 19.63067626953125,
+          "panelBottom": 677.0762329101562,
+          "fullyVisible": true
+        }
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-1440-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 2,
+        "scaleY": 2,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-1440-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 2,
+        "scaleY": 2,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus",
+        "firstImageVisibleHeight": 51.53125
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-390-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.4520566463470459,
+        "scaleY": 0.45205670630025585,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-390-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.4520566463470459,
+        "scaleY": 0.45205670630025585,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-390-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6872870922088623,
+        "scaleY": 0.6872870908146016,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-390-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6872870922088623,
+        "scaleY": 0.6872870908146016,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up",
+        "firstImageVisibleHeight": 42.61181640625
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-390-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.71484375,
+        "scaleY": 0.71484375,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-390-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.71484375,
+        "scaleY": 0.71484375,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus",
+        "firstImageVisibleHeight": 42.5555419921875
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-320-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.3626718819141388,
+        "scaleY": 0.3626718799970303,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-320-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.3626718819141388,
+        "scaleY": 0.3626718799970303,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-320-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.5639042854309082,
+        "scaleY": 0.5639043439898574,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-320-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.5639042854309082,
+        "scaleY": 0.5639043439898574,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up",
+        "firstImageVisibleHeight": 42.856719970703125
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-320-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.578125,
+        "scaleY": 0.578125,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-320-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.578125,
+        "scaleY": 0.578125,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus",
+        "firstImageVisibleHeight": 42.826416015625
+      }
+    },
+    {
+      "ids": [
+        "DESIGN"
+      ],
+      "name": "Real stock covers, selection, and independent catalog scrolling remain truthful",
+      "status": "passed",
+      "evidence": {
+        "currentUserRolls": 0,
+        "currentUserPhotos": 0,
+        "before": {
+          "film-roll-list": {
+            "top": 0,
+            "maximum": 1455,
+            "left": 0
+          },
+          "film-roll-detail": {
+            "top": 0,
+            "maximum": 0,
+            "left": 0
+          }
+        },
+        "moved": {
+          "film-roll-list": {
+            "top": 260,
+            "maximum": 1455,
+            "left": 0
+          },
+          "film-roll-detail": {
+            "top": 0,
+            "maximum": 0,
+            "left": 0
+          }
+        },
+        "selected": {
+          "background": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "covers": [
+          {
+            "stock": "Kodak Gold 200",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak Portra 400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak Ektar 100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm Pro 400H",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "CineStill 800T",
+            "url": "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fomapan 400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "CineStill 400D",
+            "url": "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal 50D / 5203",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal 250D / 5207",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal 200T / 5213",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal 500T / 5219",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal Double-X 5222",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal 100D / 5294",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal F-64D / 8522",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal FPAN100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal FPAN200",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal FPAN400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal Color400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Crystal Halo Film",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Lucky SHD 400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fomapan 100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fomapan 200",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm C200",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm C400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-c400-43bae26e72e2.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujicolor 100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm Gyomu 100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm Superia Premium 400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-premium-400-808000c91744.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm Provia 100F",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-provia-100f-772ab95b8a63.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm Velvia 100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-velvia-100-d9fc2d86a3d1.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Fujifilm Velvia 50",
+            "url": "http://127.0.0.1:4173/film-stock-covers/fuji-velvia-50-4d0c814d9dcd.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak ColorPlus 200",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-colorplus-200-d480bc1f5244.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak Ektachrome E100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-e100-dbe45ada7bfb.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak Portra 160",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-portra-160-25e95f9c4d58.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak Portra 800",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-portra-800-a21ac6851c17.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak T-Max 100",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-tmax-100-8dbd3aab334f.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak T-Max 400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-tmax-400-505310d0104f.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak T-Max P3200",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-tmax-p3200-d9a79512ae75.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          },
+          {
+            "stock": "Kodak UltraMax 400",
+            "url": "http://127.0.0.1:4173/film-stock-covers/kodak-ultramax-400-8899740980b4.webp",
+            "width": 384,
+            "height": 384,
+            "filter": "none"
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        "A02",
+        "DESIGN"
+      ],
+      "name": "Both nonzero panel positions survive the viewer, and each roll retains its detail position",
+      "status": "passed",
+      "evidence": {
+        "fixture": "Isolated intercepted test catalog; production and demo build files are unchanged",
+        "before": {
+          "film-roll-list": {
+            "top": 216,
+            "maximum": 216,
+            "left": 0
+          },
+          "film-roll-detail": {
+            "top": 106,
+            "maximum": 126,
+            "left": 0
+          }
+        },
+        "restored": {
+          "film-roll-list": {
+            "top": 216,
+            "maximum": 216,
+            "left": 0
+          },
+          "film-roll-detail": {
+            "top": 106,
+            "maximum": 126,
+            "left": 0
+          }
+        }
+      }
+    },
+    {
+      "ids": [
+        "DESIGN"
+      ],
+      "name": "Unknown packaging falls back honestly and recorded dates keep their precision",
+      "status": "passed",
+      "evidence": {
+        "fixture": "Isolated route mock only",
+        "period": {
+          "start": {
+            "value": "2026-06",
+            "precision": "month"
+          },
+          "end": {
+            "value": "2026-07",
+            "precision": "month"
+          }
+        },
+        "unknownStock": "Unlisted QA test stock"
+      }
+    },
+    {
+      "ids": [
+        "DESIGN",
+        "A07"
+      ],
+      "name": "390px native taps hit catalog and photo controls",
+      "status": "passed",
+      "evidence": {
+        "toggleHit": {
+          "x": 31.30078125,
+          "y": 347.66015625,
+          "width": 64.72686767578125,
+          "height": 43.99639892578125,
+          "point": {
+            "x": 63.664215087890625,
+            "y": 369.6583557128906
+          }
+        },
+        "rollHit": {
+          "x": 30.5859375,
+          "y": 437.7974853515625,
+          "width": 320.25,
+          "height": 43.99639892578125,
+          "point": {
+            "x": 190.7109375,
+            "y": 459.7956848144531
+          }
+        },
+        "photoHit": {
+          "x": 38.44921875,
+          "y": 440.46697998046875,
+          "width": 73.986328125,
+          "height": 59.09747314453125,
+          "point": {
+            "x": 75.4423828125,
+            "y": 470.0157165527344
+          }
+        }
+      }
+    },
+    {
+      "ids": [
+        "DESIGN",
+        "A07"
+      ],
+      "name": "320px native taps hit catalog and photo controls",
+      "status": "passed",
+      "evidence": {
+        "toggleHit": {
+          "x": 27.609375,
+          "y": 259.875,
+          "width": 60.766357421875,
+          "height": 43.99169921875,
+          "point": {
+            "x": 57.9925537109375,
+            "y": 281.870849609375
+          }
+        },
+        "rollHit": {
+          "x": 27.03125,
+          "y": 349.5927734375,
+          "width": 259,
+          "height": 43.99169921875,
+          "point": {
+            "x": 156.53125,
+            "y": 371.588623046875
+          }
+        },
+        "photoHit": {
+          "x": 33.390625,
+          "y": 346.7744140625,
+          "width": 80.549072265625,
+          "height": 58.959716796875,
+          "point": {
+            "x": 73.6651611328125,
+            "y": 376.2542724609375
+          }
+        }
+      }
+    },
+    {
+      "ids": [
+        "DESIGN",
+        "A08"
+      ],
+      "name": "Unmodified near view shows the filmstrip and Notes after closing the color viewer",
+      "status": "passed",
+      "evidence": {
+        "source": "Real demo build; no routed fixture or DOM styling changes",
+        "clip": {
+          "x": 170.76923076923077,
+          "y": 109.05616438356165,
+          "width": 1098.4615384615386,
+          "height": 824.9174015410958
+        },
+        "perforations": {
+          "background": "rgb(0, 0, 0)",
+          "top": "repeating-linear-gradient(to right, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 3px, rgba(0, 0, 0, 0) 3px, rgba(0, 0, 0, 0) 8px)",
+          "bottom": "repeating-linear-gradient(to right, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 3px, rgba(0, 0, 0, 0) 3px, rgba(0, 0, 0, 0) 8px)"
+        }
+      }
+    },
+    {
+      "ids": [
+        "A01"
+      ],
+      "name": "Finder Photography entry opens catalog, roll, and original color photo",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A02",
+        "A04"
+      ],
+      "name": "Middle-index origin survives multiple next photos and Escape",
+      "status": "passed",
+      "evidence": {
+        "top": 106,
+        "maximum": 126
+      }
+    },
+    {
+      "ids": [
+        "A03"
+      ],
+      "name": "First, last, and single-photo boundaries do not wrap",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A05",
+        "REGRESSION"
+      ],
+      "name": "Closed viewer releases Finder menus and other-window keyboard movement",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A07"
+      ],
+      "name": "Window drag stays distinct from index/photo interaction",
+      "status": "passed",
+      "evidence": {
+        "before": {
+          "x": 20,
+          "y": 43
+        },
+        "moved": {
+          "x": 26,
+          "y": 47
+        }
+      }
+    },
+    {
+      "ids": [
+        "A08",
+        "A09"
+      ],
+      "name": "Landscape, portrait, panorama, and long captions retain composition and color",
+      "status": "passed",
+      "evidence": {
+        "photos": [
+          {
+            "id": "channel-light",
+            "src": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+            "alt": "A banded lighthouse rises above a rocky headland.",
+            "width": 1600,
+            "height": 1067,
+            "bounds": {
+              "x": 240.140625,
+              "y": 84,
+              "width": 959.6875,
+              "height": 640
+            },
+            "objectFit": "contain",
+            "ancestors": [
+              {
+                "tag": "IMG",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "BODY",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "HTML",
+                "filter": "none",
+                "backdropFilter": "none"
+              }
+            ],
+            "insideCRT": false,
+            "pixelDimensions": {
+              "width": 1600,
+              "height": 1067
+            }
+          },
+          {
+            "id": "outer-buoy",
+            "src": "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+            "alt": "A red navigation buoy floats in an open channel.",
+            "width": 427,
+            "height": 640,
+            "bounds": {
+              "x": 506.484375,
+              "y": 84,
+              "width": 427,
+              "height": 640
+            },
+            "objectFit": "contain",
+            "ancestors": [
+              {
+                "tag": "IMG",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "BODY",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "HTML",
+                "filter": "none",
+                "backdropFilter": "none"
+              }
+            ],
+            "insideCRT": false,
+            "pixelDimensions": {
+              "width": 427,
+              "height": 640
+            }
+          },
+          {
+            "id": "across-the-inlet",
+            "src": "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-color-1600x533.webp",
+            "alt": "Two triangular sails cross the mouth of an inlet.",
+            "width": 1600,
+            "height": 533,
+            "bounds": {
+              "x": 15.984375,
+              "y": 169.484375,
+              "width": 1408.015625,
+              "height": 469.03125
+            },
+            "objectFit": "contain",
+            "ancestors": [
+              {
+                "tag": "IMG",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "BODY",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "HTML",
+                "filter": "none",
+                "backdropFilter": "none"
+              }
+            ],
+            "insideCRT": false,
+            "pixelDimensions": {
+              "width": 1600,
+              "height": 533
+            }
+          }
+        ],
+        "pixelEvidence": [
+          {
+            "path": "film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+            "binary": true,
+            "hasColor": false,
+            "levels": 2
+          },
+          {
+            "path": "film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+            "binary": false,
+            "hasColor": true,
+            "levels": 244
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        "A06"
+      ],
+      "name": "Owner close and mode changes dispose viewer, listeners, and scroll locks",
+      "status": "passed",
+      "evidence": {
+        "trigger": "DOM click on existing inert background controls for external lifecycle coverage"
+      }
+    },
+    {
+      "ids": [
+        "A07"
+      ],
+      "name": "Trusted touch swipe and zoom/pan target the color photo",
+      "status": "passed",
+      "evidence": {
+        "before": {
+          "x": 15.984375,
+          "y": 107.703125,
+          "width": 358.015625,
+          "height": 536.59375
+        },
+        "zoomed": {
+          "x": -163.0234375,
+          "y": 376,
+          "width": 716.03125,
+          "height": 0
+        },
+        "panned": {
+          "x": -73.0234375,
+          "y": -130.84375,
+          "width": 716.03125,
+          "height": 1073.6875
+        }
+      }
+    },
+    {
+      "ids": [],
+      "name": "caption-scroll",
+      "status": "failed",
+      "message": "Expected values to be strictly equal:\n\n55 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n55 !== 0\n\n    at file:///Users/pifazuoren/Desktop/life/macintosh-128k-redesign/scripts/film-qa.mjs:731:14\n    at async check (file:///Users/pifazuoren/Desktop/life/macintosh-128k-redesign/scripts/film-qa.mjs:49:20)\n    at async file:///Users/pifazuoren/Desktop/life/macintosh-128k-redesign/scripts/film-qa.mjs:712:5\n    at async contextCase (file:///Users/pifazuoren/Desktop/life/macintosh-128k-redesign/scripts/film-qa.mjs:88:5)\n    at async group (file:///Users/pifazuoren/Desktop/life/macintosh-128k-redesign/scripts/film-qa.mjs:55:9)\n    at async file:///Users/pifazuoren/Desktop/life/macintosh-128k-redesign/scripts/film-qa.mjs:705:3"
+    },
+    {
+      "ids": [
+        "A02",
+        "A06"
+      ],
+      "name": "Reopening Photography reconciles a withdrawn roll with the refreshed catalog",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A10"
+      ],
+      "name": "Failed thumbnail retains a labeled entry and opens its color photo",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A10"
+      ],
+      "name": "Failed color image offers Retry and an always-available Close",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A10"
+      ],
+      "name": "Manifest failure recovers through Retry archive to the truthful empty state",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [
+    "production-1440-overview.png",
+    "demo-1440-overview.png",
+    "demo-1440-close-up.png",
+    "catalog-1440.png",
+    "demo-1440-focus.png",
+    "viewer-1440.png",
+    "production-stock-entry-390.png",
+    "production-390-overview.png",
+    "demo-390-overview.png",
+    "demo-390-close-up.png",
+    "demo-390-focus.png",
+    "viewer-390.png",
+    "production-stock-entry-320.png",
+    "production-320-overview.png",
+    "demo-320-overview.png",
+    "demo-320-close-up.png",
+    "demo-320-focus.png",
+    "viewer-320.png",
+    "production-stock-list-scrolled.png",
+    "mobile-after-touch-390.png",
+    "mobile-after-touch-320.png",
+    "reference-close-up-full-1440x1086.png",
+    "reference-close-up-frame.png",
+    "close-up-notes-reading.png",
+    "contact-sheet-midroll.png",
+    "orientation-channel-light.png",
+    "orientation-outer-buoy.png",
+    "orientation-across-the-inlet.png",
+    "mobile-zoom-pan.png",
+    "failure-caption-scroll.png",
+    "thumbnail-failure-390.png",
+    "color-failure-390.png",
+    "catalog-failure-320.png"
+  ],
+  "network": [
+    {
+      "name": "production-1440-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp"
+      ]
+    },
+    {
+      "name": "demo-1440-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "production-1440-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c400-43bae26e72e2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-gyomu-100-6b8548061055.webp"
+      ]
+    },
+    {
+      "name": "demo-1440-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c400-43bae26e72e2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "production-1440-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp"
+      ]
+    },
+    {
+      "name": "demo-1440-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "production-390-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp"
+      ]
+    },
+    {
+      "name": "demo-390-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "production-390-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c200-f6c7aa330f54.webp"
+      ]
+    },
+    {
+      "name": "demo-390-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "production-390-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c400-43bae26e72e2.webp"
+      ]
+    },
+    {
+      "name": "demo-390-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "production-320-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp"
+      ]
+    },
+    {
+      "name": "demo-320-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "production-320-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp"
+      ]
+    },
+    {
+      "name": "demo-320-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "production-320-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp"
+      ]
+    },
+    {
+      "name": "demo-320-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "stock-design",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-c400-43bae26e72e2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-premium-400-808000c91744.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-provia-100f-772ab95b8a63.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-velvia-100-d9fc2d86a3d1.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-velvia-50-4d0c814d9dcd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-colorplus-200-d480bc1f5244.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-e100-dbe45ada7bfb.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-160-25e95f9c4d58.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-800-a21ac6851c17.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-tmax-100-8dbd3aab334f.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-tmax-400-505310d0104f.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-tmax-p3200-d9a79512ae75.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ultramax-400-8899740980b4.webp"
+      ]
+    },
+    {
+      "name": "two-scroll-positions",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/7a21d1e998d08249dc37-mono-96x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-color-1600x800.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-color-1600x667.webp"
+      ]
+    },
+    {
+      "name": "date-and-stock-fallback",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png"
+      ]
+    },
+    {
+      "name": "mobile-design-390",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/7a21d1e998d08249dc37-mono-96x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "mobile-design-320",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/7a21d1e998d08249dc37-mono-96x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "reference-composition",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c400-43bae26e72e2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-color-1600x1138.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-color-1600x1067.webp"
+      ]
+    },
+    {
+      "name": "desktop-core",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-c400-43bae26e72e2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-color-1600x533.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-color-1600x800.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-color-1600x667.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-color-640x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-color-1600x1138.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/7a21d1e998d08249dc37-mono-96x128.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/7a21d1e998d08249dc37-color-480x640.webp",
+        "http://127.0.0.1:4174/legacy/TouXiang.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-color-640x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-1600x1067.webp"
+      ]
+    },
+    {
+      "name": "mobile-gestures",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-color-640x213.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-1067x1600.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-color-1600x533.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-color-640x640.webp"
+      ]
+    },
+    {
+      "name": "caption-scroll",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-color-640x213.webp"
+      ]
+    },
+    {
+      "name": "withdrawn-roll",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [
+        {
+          "url": "http://127.0.0.1:4174/film/catalog.json",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/7a21d1e998d08249dc37-mono-96x128.png"
+      ]
+    },
+    {
+      "name": "image-failures",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4174/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4174/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4174/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/3b1d4f836eb1848f151a-mono-128x43.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b6754de974614b3c2901-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/92f8b471141181dbda31-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/fce3b6e249305c9138d8-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/111537b3e22fa9699aa1-mono-128x64.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/4c080ef4e55dcdbb6361-mono-85x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/a14cc289bd52be053a46-mono-128x53.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/c2b65fce07ffc5093e80-mono-128x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/9ca3da2c0104dc30c578-mono-128x91.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/9f4af88873663c7db27c-mono-128x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/ea5698737864c0f1e5f9-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/15a37b74c9f06117c529-color-640x427.webp?retry=1"
+      ]
+    },
+    {
+      "name": "catalog-failure",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [
+        {
+          "url": "http://127.0.0.1:4173/film/catalog.json",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "http://127.0.0.1:4173/film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "http://127.0.0.1:4173/film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "http://127.0.0.1:4173/film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp"
+      ]
+    }
+  ],
+  "limitations": [
+    "Demo images are explicitly labeled illustrations, not the user’s scans. Real scan color and photographic quality await user-supplied originals.",
+    "Lifecycle teardown uses DOM clicks on existing background controls while inert, explicitly exercising external state changes rather than claiming an available user interaction."
+  ],
+  "coveredAcceptance": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "D05",
+    "D07",
+    "DESIGN",
+    "LAYOUT",
+    "REGRESSION"
+  ],
+  "unexecutedAcceptance": []
+}

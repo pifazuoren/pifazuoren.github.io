@@ -239,7 +239,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
             onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={() => { drag.current = null; }}
             onKeyDown={event => titleKey(event, frame)}><span>{title}</span></button>
         </div>
-        <div className="finder-window-content" data-testid={`content-${frame.id}`} tabIndex={0}>
+        <div className={`finder-window-content${frame.id === 'photography' ? ' finder-window-content--film' : ''}`} data-testid={`content-${frame.id}`} tabIndex={0}>
           {frame.id === 'macintosh' ? <div className={`finder-folder-items finder-folder-items--${view}`}>
             {(view === 'list' ? [...contentItems].sort((a, b) => a.title.localeCompare(b.title)) : contentItems)
               .map(item => icon(item.id, item.kind, 'folder'))}

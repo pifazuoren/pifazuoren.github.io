@@ -4,6 +4,11 @@
     {
       "id": "tide-studies",
       "title": "Tide studies",
+      "archiveNo": "024",
+      "film": {
+        "stock": "Kodak Gold 200",
+        "exposures": 36
+      },
       "publication": "published",
       "provenance": "demo-illustration",
       "photos": [
@@ -194,6 +199,10 @@
     {
       "id": "single-study",
       "title": "A sail in the inlet",
+      "archiveNo": "027",
+      "film": {
+        "stock": "Fujifilm Pro 400H"
+      },
       "publication": "published",
       "provenance": "demo-illustration",
       "photos": [

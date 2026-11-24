@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import { applyPaletteSync, utils } from 'image-q';
+import { distance, image, utils } from 'image-q';
 import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -9,13 +9,13 @@ const require = createRequire(import.meta.url);
 // image-q 4 deliberately does not export its package.json subpath.
 const imageQPackage = JSON.parse(await readFile(path.resolve(path.dirname(require.resolve('image-q')), '../../package.json'), 'utf8'));
 export const processing = {
-  revision: 2,
+  revision: 3,
   colorLongEdges: [640, 1600, 2400],
-  monochromeLongEdge: 256,
+  monochromeLongEdge: 128,
   webp: { quality: 88, effort: 5 },
   colorSpace: 'sRGB with embedded profile; no EXIF/XMP/IPTC',
   orientation: 'autoOrient before resize',
-  monochrome: { palette: [[0, 0, 0, 255], [255, 255, 255, 255]], algorithm: 'atkinson', brightness: 1, contrast: 1 },
+  monochrome: { palette: [[0, 0, 0, 255], [255, 255, 255, 255]], algorithm: 'atkinson', luminance: [0.2126, 0.7152, 0.0722], diffuseCorrectedError: true },
   sharp: sharp.versions,
   imageQ: imageQPackage.version,
 };
@@ -43,14 +43,18 @@ export async function generateImages({ bytes, stageRoot, rollId, photoId, hash }
     if (edge === 1600) display = variant;
   }
 
+  const luma = processing.monochrome.luminance;
   const { data: rgba, info } = await source.clone().autoOrient()
     .resize({ width: processing.monochromeLongEdge, height: processing.monochromeLongEdge, fit: 'inside', withoutEnlargement: true })
-    .flatten({ background: '#fff' }).toColourspace('srgb').ensureAlpha().raw()
+    .flatten({ background: '#fff' }).toColourspace('srgb').recomb([luma, luma, luma]).ensureAlpha().raw()
     .toBuffer({ resolveWithObject: true });
   const palette = new utils.Palette();
   for (const color of processing.monochrome.palette) palette.add(utils.Point.createByRGBA(...color));
   const points = utils.PointContainer.fromUint8Array(rgba, info.width, info.height);
-  const dithered = applyPaletteSync(points, palette, { imageQuantization: 'atkinson' });
+  // Diffuse the residual of the corrected pixel so pale skies keep their dots.
+  const diffusion = new image.ErrorDiffusionArray(new distance.EuclideanBT709NoAlpha(),
+    image.ErrorDiffusionArrayKernel.Atkinson, true, 0, processing.monochrome.diffuseCorrectedError);
+  const dithered = diffusion.quantizeSync(points, palette);
   const monochromeThumbnail = { path: `film/generated/${rollId}/${photoId}/${hash.slice(0, 20)}-mono-${info.width}x${info.height}.png`, width: info.width, height: info.height };
   const monochromeBytes = await sharp(Buffer.from(dithered.toUint8Array()), { raw: { width: info.width, height: info.height, channels: 4 } })
     .removeAlpha().png({ palette: true, colours: 2, effort: 10 }).toBuffer();

@@ -1,0 +1,58 @@
+// Labels and corrections were checked against all 38 user-supplied images.
+// These are packaging identities, not claims that the owner used each stock.
+const definitions = [
+  ['kodak-gold-200', 'Kodak Gold 200', ['Gold 200', 'Kodak Gold', '柯达金200', '柯达 Gold 200']],
+  ['kodak-portra-400', 'Kodak Portra 400', ['Portra 400', '柯达 Portra 400', '柯达炮塔400']],
+  ['kodak-ektar-100', 'Kodak Ektar 100', ['Ektar 100', '柯达 Ektar 100']],
+  ['fuji-pro400h', 'Fujifilm Pro 400H', ['Fuji Pro 400H', 'Fujicolor Pro 400H', 'Pro 400H', '富士 Pro400H']],
+  ['cinestill-800t', 'CineStill 800T', ['Cine Still 800T']],
+  ['fomapan-400', 'Fomapan 400', ['Foma 400', 'Fomapan 400 Action', '福马400']],
+  ['cinestill-400d', 'CineStill 400D', ['Cine Still 400D'], 'cinestill-400t.jpg', 'Source filename says 400t; the artwork visibly says 400D. 400T is not an alias.'],
+  ['crystal-film-5203', 'Crystal 50D / 5203', ['Crystal 5203', 'Crystal Film 5203', 'Crystal 50D']],
+  ['crystal-film-5207', 'Crystal 250D / 5207', ['Crystal 5207', 'Crystal Film 5207', 'Crystal 250D']],
+  ['crystal-film-5213', 'Crystal 200T / 5213', ['Crystal 5213', 'Crystal Film 5213', 'Crystal 200T']],
+  ['crystal-film-5219', 'Crystal 500T / 5219', ['Crystal 5219', 'Crystal Film 5219', 'Crystal 500T']],
+  ['crystal-film-5222', 'Crystal Double-X 5222', ['Crystal 5222', 'Crystal Film 5222', 'Crystal Double X 5222']],
+  ['crystal-film-5294', 'Crystal 100D / 5294', ['Crystal 5294', 'Crystal Film 5294', 'Crystal 100D']],
+  ['crystal-film-8522', 'Crystal F-64D / 8522', ['Crystal 8522', 'Crystal Film 8522', 'Crystal F64D']],
+  ['crystal-film-fpan100', 'Crystal FPAN100', ['Crystal FPAN 100', 'Crystal Film FPAN100']],
+  ['crystal-film-fpan200', 'Crystal FPAN200', ['Crystal FPAN 200', 'Crystal Film FPAN200']],
+  ['crystal-film-fpan400', 'Crystal FPAN400', ['Crystal FPAN 400', 'Crystal Film FPAN400']],
+  ['crystal-film-sp-color400', 'Crystal Color400', ['Crystal Color 400', 'Crystal SP Color400']],
+  ['crystal-film-sp-halo', 'Crystal Halo Film', ['Crystal Halo', 'Crystal SP Halo']],
+  ['crystal-film-sp-lucky-shd400', 'Lucky SHD 400', ['Lucky SHD400', 'Lucky 400', '乐凯SHD400', '乐凯 SHD 400']],
+  ['fomapan-100', 'Fomapan 100', ['Foma 100', 'Fomapan 100 Classic', '福马100']],
+  ['fomapan-200', 'Fomapan 200', ['Foma 200', 'Fomapan 200 Creative', '福马200']],
+  ['fuji-c200', 'Fujifilm C200', ['Fuji C200', 'Fujicolor C200', 'Fuji 200', 'Fujifilm 200', '富士C200']],
+  ['fuji-c400', 'Fujifilm C400', ['Fuji C400', 'Fujicolor C400', 'Fuji 400', 'Fujifilm 400', '富士C400']],
+  ['fuji-color-100', 'Fujicolor 100', ['Fuji Color 100', 'Fujifilm Color 100', '富士Color100']],
+  ['fuji-gyomu-100', 'Fujifilm Gyomu 100', ['Fuji Gyomu 100', 'Fujicolor Gyomu 100', '富士业务100', '富士業務100']],
+  ['fuji-premium-400', 'Fujifilm Superia Premium 400', ['Fuji Premium 400', 'Fuji Superia Premium 400', 'Fujifilm Premium 400', 'Superia Premium 400', '富士Premium400']],
+  ['fuji-provia-100f', 'Fujifilm Provia 100F', ['Fuji Provia 100F', 'Fujichrome Provia 100F', 'Provia 100F', '富士Provia100F']],
+  ['fuji-velvia-100', 'Fujifilm Velvia 100', ['Fuji Velvia 100', 'Fujichrome Velvia 100', 'Velvia 100', '富士Velvia100']],
+  ['fuji-velvia-50', 'Fujifilm Velvia 50', ['Fuji Velvia 50', 'Fujichrome Velvia 50', 'Velvia 50', '富士Velvia50']],
+  ['kodak-colorplus-200', 'Kodak ColorPlus 200', ['Kodak Color Plus 200', 'ColorPlus 200', '柯达ColorPlus200']],
+  ['kodak-e100', 'Kodak Ektachrome E100', ['Kodak E100', 'Ektachrome E100', 'Ektachrome 100', '柯达E100']],
+  ['kodak-portra-160', 'Kodak Portra 160', ['Portra 160', '柯达Portra160', '柯达炮塔160']],
+  ['kodak-portra-800', 'Kodak Portra 800', ['Portra 800', '柯达Portra800', '柯达炮塔800']],
+  ['kodak-tmax-100', 'Kodak T-Max 100', ['Kodak TMAX 100', 'Kodak 100 TMAX', 'T-Max 100', 'TMAX100', '柯达TMAX100']],
+  ['kodak-tmax-400', 'Kodak T-Max 400', ['Kodak TMAX 400', 'Kodak 400 TMAX', 'T-Max 400', 'TMAX400', '柯达TMAX400']],
+  ['kodak-tmax-p3200', 'Kodak T-Max P3200', ['Kodak TMAX P3200', 'Kodak P3200 TMAX', 'T-Max P3200', 'TMAX P3200', '柯达P3200']],
+  ['kodak-ultramax-400', 'Kodak UltraMax 400', ['Kodak Ultra Max 400', 'UltraMax 400', '柯达UltraMax400']],
+];
+
+export const coverDefinitions = definitions.map(([id, stock, aliases, file = `${id}.jpg`, correction]) => ({
+  id, stock, aliases: [id, ...aliases], file,
+  alt: `${stock} film packaging artwork`,
+  ...(correction ? { correction } : {}),
+}));
+
+export const sourcePolicy = {
+  basis: 'The user supplied film-covers and explicitly authorized using these assets for this personal website.',
+  suppliedLicense: null,
+  openLicenseClaim: false,
+  observedRestriction: null,
+  provenance: 'User-supplied packaging artwork; upstream creator and original download URL were not supplied.',
+  trademarkNote: 'Brand names, logos and packaging artwork remain associated with their respective rights holders. This project does not grant a license for unrelated redistribution.',
+  sourceNotesPolicy: 'Source notes are retained without a manual hash gate. Explicit distribution limitations exclude only applicable images.',
+};

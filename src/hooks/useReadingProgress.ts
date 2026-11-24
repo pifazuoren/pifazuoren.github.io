@@ -7,7 +7,7 @@ type Position = { element: HTMLElement; top: number; maximum: number; progress: 
 export function useReadingProgress(host: RefObject<HTMLElement | null>, view: string) {
   const positions = useRef<Position[]>([]);
   const capture = useCallback(() => {
-    positions.current = [...(host.current?.querySelectorAll<HTMLElement>('.finder-window-content') ?? [])]
+    positions.current = [...(host.current?.querySelectorAll<HTMLElement>('.finder-window-content, [data-reading-pane]') ?? [])]
       .filter(element => !element.closest('[hidden]'))
       .map(element => {
         const maximum = Math.max(0, element.scrollHeight - element.clientHeight);

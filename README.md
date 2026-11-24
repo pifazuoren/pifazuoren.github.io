@@ -28,11 +28,13 @@ npm run dev
 
 ## 胶卷档案
 
-Macintosh → Photography 打开 Film Archive。点开软盘能看到卷手记与黑白选片。点任意一帧可在 CRT 外观看原色图、缩放与翻页，Esc 回到点入的位置。
+Macintosh → Photography 打开 Film Archive。左栏按卷显示真实彩色胶片包装，点选后右栏展示卷资料、带齿孔的黑白底片索引与手记。点任意一帧可在 CRT 外观看原色图、缩放与翻页，Esc 回到点入的位置。正式目录为空时，左侧可浏览包装型号，页面标明零卷、零照片。
 
 正式预览使用 `npm run build` 和 `npm run preview`，端口 4173。另开演示预览可运行 `npm run film:demo` 和 `npm run film:demo:preview`，端口 4174。两份构建使用同一个 Finder，演示卷来自 13 张原创插画。
 
 - [新增一卷照片](docs/FILM_ARCHIVE.md)
+- [导入胶片包装、型号匹配与来源](docs/film-covers/README.md)
+- [Photography 视觉验收与运行截图](docs/FILM_DESIGN_REVIEW.md)
 - [P0 源码核查与验证](docs/FILM_ARCHIVE_REVIEW.md)
 
 ## 验证
@@ -69,7 +71,7 @@ node scripts/finder-qa.mjs
 
 在这台 Mac 上，双击项目根目录的 **发布主页.command** 即可发布当前已提交的版本。首次运行会通过 Homebrew 安装 GitHub CLI（如尚未安装），并提示在浏览器中授权仓库账号。脚本将当前提交快进推送到 GitHub 的 `main`，配置 Pages 来源，等待部署成功后打开 <https://pifazuoren.github.io/>。
 
-之后每次推送到 `main`，GitHub Actions 都会按锁文件安装依赖、构建并校验旧站文件，然后发布 `dist/`。在 GitHub 的 Actions → Deploy GitHub Pages 也可以重新发布。构建采用根路径 `base: '/'`，并包含原图、博客与许可文件。
+之后每次推送到 `main`，GitHub Actions 都会按锁文件安装依赖、构建并校验旧站文件，然后发布 `dist/`。在 GitHub 的 Actions → Deploy GitHub Pages 也可以重新发布。构建采用根路径 `base: '/'`，并保留原站图片、博客与许可文件。Photography 发布优化后的包装图和已选为公开的胶片派生图；原始胶片扫描保存在本地。
 
 工作区保存后可用 `git switch main` 查看原站；回到当前实现用 `git switch redesign/macintosh-128k-2d`。机身历史版可在 `f7df579` 查看，不需要重写历史或 force-push。
 

@@ -1,0 +1,1512 @@
+{
+  "schemaVersion": 1,
+  "source": "User-supplied configured cover directory; read-only; absolute local path is not serialized",
+  "policy": {
+    "basis": "The user supplied film-covers and explicitly authorized using these assets for this personal website.",
+    "suppliedLicense": null,
+    "openLicenseClaim": false,
+    "observedRestriction": null,
+    "provenance": "User-supplied packaging artwork; upstream creator and original download URL were not supplied.",
+    "trademarkNote": "Brand names, logos and packaging artwork remain associated with their respective rights holders. This project does not grant a license for unrelated redistribution.",
+    "sourceNotesPolicy": "Source notes are retained without a manual hash gate. Explicit distribution limitations exclude only applicable images."
+  },
+  "processing": {
+    "revision": 1,
+    "maxWidth": 384,
+    "maxHeight": 384,
+    "format": "webp",
+    "quality": 88,
+    "effort": 6,
+    "fit": "inside",
+    "withoutEnlargement": true,
+    "orientation": "autoOrient",
+    "color": "sRGB ICC",
+    "metadata": "strip EXIF/XMP/IPTC",
+    "sharp": {
+      "aom": "3.13.1",
+      "archive": "3.8.2",
+      "cairo": "1.18.4",
+      "cgif": "0.5.0",
+      "exif": "0.6.25",
+      "expat": "2.7.3",
+      "ffi": "3.5.2",
+      "fontconfig": "2.17.1",
+      "freetype": "2.14.1",
+      "fribidi": "1.0.16",
+      "glib": "2.86.1",
+      "harfbuzz": "12.1.0",
+      "heif": "1.20.2",
+      "highway": "1.3.0",
+      "imagequant": "2.4.1",
+      "lcms": "2.17",
+      "mozjpeg": "0826579",
+      "pango": "1.57.0",
+      "pixman": "0.46.4",
+      "png": "1.6.50",
+      "proxy-libintl": "0.5",
+      "rsvg": "2.61.2",
+      "spng": "0.7.4",
+      "tiff": "4.7.1",
+      "vips": "8.17.3",
+      "webp": "1.6.0",
+      "xml2": "2.15.1",
+      "zlib-ng": "2.2.5",
+      "sharp": "0.34.5"
+    }
+  },
+  "sourceNotes": [],
+  "observations": [
+    "The initial 38-file source set was visually inspected as a contact sheet; per-file visualInspection checksums distinguish that set from later replacements.",
+    "The initial Crystal range visibly contains BY YUE FILMS lettering; this is an observed marking, not verified upstream copyright ownership.",
+    "No LICENSE, README, origin URL, local-only notice or no-distribution notice accompanied the initial 38 JPEG files."
+  ],
+  "totalSourceBytes": 2669527,
+  "totalOutputBytes": 417088,
+  "sources": [
+    {
+      "file": "kodak-gold-200.jpg",
+      "id": "kodak-gold-200",
+      "stock": "Kodak Gold 200",
+      "identification": "manual-definition",
+      "bytes": 55889,
+      "sha256": "6bd03909e24ca1226e2e12ea720f9d21c418a8442ad296b5a4a0ea0803f165a6",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:12:52",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 8480,
+        "sha256": "97d5d4203de1e0abe04db2befd8b1f34724d19f0f36c4184ed272e76b69a7461"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-portra-400.jpg",
+      "id": "kodak-portra-400",
+      "stock": "Kodak Portra 400",
+      "identification": "manual-definition",
+      "bytes": 67518,
+      "sha256": "31aa8dc02711eb08ed40ae695aa2c161a52225d467b204c87e10a6b8d34caf09",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:22:26",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-portra-400-46cfba864089.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 10920,
+        "sha256": "4d0389079d4db051f8db41a55edc015999d9430f2c6fc3b44b69052260eea0ca"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-ektar-100.jpg",
+      "id": "kodak-ektar-100",
+      "stock": "Kodak Ektar 100",
+      "identification": "manual-definition",
+      "bytes": 69507,
+      "sha256": "4fa33db0aff1a4c64354e59aa53b95487acccb7c259e383dc8e5f487994f1124",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:21:42",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11340,
+        "sha256": "dfca506aca74084ba22ccd5c4164248ec2d43a239af21b97ef28eae7253533ab"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-pro400h.jpg",
+      "id": "fuji-pro400h",
+      "stock": "Fujifilm Pro 400H",
+      "identification": "manual-definition",
+      "bytes": 72627,
+      "sha256": "2941f6b775445544a4431d19ed9b640fb07292a3c53b06628afca8c96180c829",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:02 15:55:03",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11502,
+        "sha256": "70f63d277ba0802738045c12c8a1147ffb1f08c30bdd6170c38318ec774533b9"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "cinestill-800t.jpg",
+      "id": "cinestill-800t",
+      "stock": "CineStill 800T",
+      "identification": "manual-definition",
+      "bytes": 74225,
+      "sha256": "a7b7cdee3b9a2759b7913ac3f1f7699783e024dbcb50b88eb4cf87e41fa23c02",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:07 15:47:43",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 13426,
+        "sha256": "e3e23a6e2dbc49cd46fd40efe704a65281a2cd6b8148d1a72bcd18a0cd88d11e"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fomapan-400.jpg",
+      "id": "fomapan-400",
+      "stock": "Fomapan 400",
+      "identification": "manual-definition",
+      "bytes": 68153,
+      "sha256": "c44dc912d4d8b255fc346c34295a11c664126b782b37f2bd535757e067a3dffd",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:09 16:39:32",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fomapan-400-b37c957ac41e.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11862,
+        "sha256": "863dbdde32a39d08db7d6b6a1be6ba1f3b8f2c673b5faf6b04968177b9f387c2"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "cinestill-400t.jpg",
+      "id": "cinestill-400d",
+      "stock": "CineStill 400D",
+      "identification": "manual-definition",
+      "bytes": 72293,
+      "sha256": "b2b9c5f8bd48a565db5c6234376dabde959609450f6816b77470e67a7aed3346",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:07 15:40:05",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "correction": "Source filename says 400t; the artwork visibly says 400D. 400T is not an alias.",
+      "output": {
+        "path": "film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 12076,
+        "sha256": "ac06880e4d12b87cdf062331e158238859791402846f394f8662b9ffc8da81b5"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-5203.jpg",
+      "id": "crystal-film-5203",
+      "stock": "Crystal 50D / 5203",
+      "identification": "manual-definition",
+      "bytes": 64329,
+      "sha256": "616eb3b7431acff31450aba2197adfbe21f8522a1b69dd49527254ed7a13774e",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2025:04:24 11:34:36",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-5203-766b17eab405.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7616,
+        "sha256": "de22827f1fbbb7e8e8c31c00f7c7c43040c29c525ae6723f0b4dabe0453a1cc6"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-5207.jpg",
+      "id": "crystal-film-5207",
+      "stock": "Crystal 250D / 5207",
+      "identification": "manual-definition",
+      "bytes": 63232,
+      "sha256": "c91b502c8f555c5ca9d63cc3b00a52fa1bb1e69d477a999a52abf6093c1bc2f3",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2025:04:24 11:32:35",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7802,
+        "sha256": "c4cfa8498111d8b96a7ac622b999fcc4e636bb96aa099be76376b4fbe0911bf8"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-5213.jpg",
+      "id": "crystal-film-5213",
+      "stock": "Crystal 200T / 5213",
+      "identification": "manual-definition",
+      "bytes": 59345,
+      "sha256": "6bfc664401b690619ed177a356da3d166d7274402bed33aa1d808d1d49e8f953",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2025:04:24 11:34:11",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 6276,
+        "sha256": "91c98b1fc7ee94d4bbd9074f5bbd00276a7f8658010aaf3000c12877f7652d8c"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-5219.jpg",
+      "id": "crystal-film-5219",
+      "stock": "Crystal 500T / 5219",
+      "identification": "manual-definition",
+      "bytes": 62866,
+      "sha256": "712091a97ef1de3caf1fa3dc225b6aa2749510ed5e2fd9d2f3ac90d39ec1bac6",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2025:04:24 11:33:19",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-5219-82754905fb06.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7218,
+        "sha256": "e6a002a936c9e3341982b8e3552ca0d4aa151482b80921b2c6399e322284b633"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-5222.jpg",
+      "id": "crystal-film-5222",
+      "stock": "Crystal Double-X 5222",
+      "identification": "manual-definition",
+      "bytes": 64753,
+      "sha256": "857772d7d0661fe5e1a044207ef78bdf79f93d0fc5d91d986b28835558609de0",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2025:04:24 11:33:47",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7854,
+        "sha256": "50796f337319228a5d46f0ab413895dc101921fd2196f60598cfb3eb14b5e571"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-5294.jpg",
+      "id": "crystal-film-5294",
+      "stock": "Crystal 100D / 5294",
+      "identification": "manual-definition",
+      "bytes": 67751,
+      "sha256": "9fcce67cf6098e820cd25b314ea15675908f6afa06a6626e087b584534df1134",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:10 12:39:19",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 8004,
+        "sha256": "dde33521f79561815c89cfca95b5745249c06485c733fa8da6a5c719c0f7d986"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-8522.jpg",
+      "id": "crystal-film-8522",
+      "stock": "Crystal F-64D / 8522",
+      "identification": "manual-definition",
+      "bytes": 64813,
+      "sha256": "d438b08b6c2c1fe6094f7e0f8689706be9227faa957721a3b6f88b226b94b756",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:10 12:39:39",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7392,
+        "sha256": "17f498255baec2b4e8f4dde000a6bb210f4a3b4867a82372d4452002356db1d2"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-fpan100.jpg",
+      "id": "crystal-film-fpan100",
+      "stock": "Crystal FPAN100",
+      "identification": "manual-definition",
+      "bytes": 68544,
+      "sha256": "5a20a419d5f88c253bc76f9342fc6d93cd59206da20bc59e0b19ef6a95d3e2e4",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:09 23:46:45",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7988,
+        "sha256": "0e227b26ece0abbcca2febfdd08acaa01043d24eb581aa6ec0c0817b38bf25cf"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-fpan200.jpg",
+      "id": "crystal-film-fpan200",
+      "stock": "Crystal FPAN200",
+      "identification": "manual-definition",
+      "bytes": 69769,
+      "sha256": "6c56c423ce836324e088ee716e5378a1c887257337cd1da637cc26b9a808004f",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:09 23:46:21",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 8344,
+        "sha256": "eaf65d362ac61235f9e332f95f2cab7c44ff04a165fba79fc5369c6d2993d99d"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-fpan400.jpg",
+      "id": "crystal-film-fpan400",
+      "stock": "Crystal FPAN400",
+      "identification": "manual-definition",
+      "bytes": 69445,
+      "sha256": "aebec3937cad299b260a65b930b180ef731aec7377b0bd0c487775521694562b",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:09 23:47:07",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 8274,
+        "sha256": "67a06ae319a3bd978b7bb42ec8c89e0f42e2c1f1c0cd939d89257c6d7917fa73"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-sp-color400.jpg",
+      "id": "crystal-film-sp-color400",
+      "stock": "Crystal Color400",
+      "identification": "manual-definition",
+      "bytes": 65157,
+      "sha256": "fbfc68d6a5e288ec715f3ee8fa26a78ef1ce6e5672fa543f5bb520377ecbeaa7",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:10 13:40:36",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 9466,
+        "sha256": "7f672237f0ea71b2a8d063e3123cababb5ef0383513d1315bc3cb5c11d8378eb"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-sp-halo.jpg",
+      "id": "crystal-film-sp-halo",
+      "stock": "Crystal Halo Film",
+      "identification": "manual-definition",
+      "bytes": 59436,
+      "sha256": "a557959ee768265121b90b3ed1d8dcfce5682006ef93a06d0957939e08505486",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:10 13:39:21",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 7776,
+        "sha256": "6dd2fdf50acfec6a9d056d46fed2ed617e76589f0cb0965a47b8329fd3ee346a"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "crystal-film-sp-lucky-shd400.jpg",
+      "id": "crystal-film-sp-lucky-shd400",
+      "stock": "Lucky SHD 400",
+      "identification": "manual-definition",
+      "bytes": 53826,
+      "sha256": "a14b8d065859ce10fd0b3dd667442032ddc3e97e24c450317d542b75b414bacc",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:10 13:39:58",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 5800,
+        "sha256": "67fc13355104b60756d0c6929934096402fa1d16ef32e9a6be234393d570a0d6"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fomapan-100.jpg",
+      "id": "fomapan-100",
+      "stock": "Fomapan 100",
+      "identification": "manual-definition",
+      "bytes": 67977,
+      "sha256": "766dd157e9fd822b8bdd63d34093a2b272ceb34d0b39561c357c9381a15d4f3b",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:09 18:15:17",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fomapan-100-72fbca5797f5.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 12124,
+        "sha256": "b4a79facbf6ea95e5ca2341cc0b9c32d736bd89dfb2c897f54c2f932113fb91a"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fomapan-200.jpg",
+      "id": "fomapan-200",
+      "stock": "Fomapan 200",
+      "identification": "manual-definition",
+      "bytes": 68055,
+      "sha256": "8ed28786f20cfec58dea10bf3f0a71a5d27ecde2955d9c37a3fc8f2c98e6d528",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:09 18:15:39",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fomapan-200-0f5af347d791.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 12322,
+        "sha256": "fdb42c49c6d3488078da8edbe609bc3b76340c6146aaa7a6e7612170a2832674"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-c200.jpg",
+      "id": "fuji-c200",
+      "stock": "Fujifilm C200",
+      "identification": "manual-definition",
+      "bytes": 96312,
+      "sha256": "25d1a8a819de91ea32bb444730ebef6c208cb408441712250c13ea10c2354d38",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 18:29:37",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 20184,
+        "sha256": "ae687bb0c95faf82126493589dd89e8dfc0cdd19d5b6222b04e45f46b9bac55f"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-c400.jpg",
+      "id": "fuji-c400",
+      "stock": "Fujifilm C400",
+      "identification": "manual-definition",
+      "bytes": 90060,
+      "sha256": "f0972295fbd5cb939279fa0ece593eee6a1fbeb7bbfd1123b1d240ee2e1a5b52",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 18:29:16",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-c400-43bae26e72e2.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 16456,
+        "sha256": "f6865e99eddcf6b627a02d5b0525244c10feb495b9ff69ecae7de29112949c78"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-color-100.jpg",
+      "id": "fuji-color-100",
+      "stock": "Fujicolor 100",
+      "identification": "manual-definition",
+      "bytes": 70234,
+      "sha256": "a9d34f93180bd9e4bb21e7aa37600584f3f5a40a9d0913e2f47d71249e58c9e0",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:08 17:00:19",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 12198,
+        "sha256": "f8a152ac2aa7ba4de7198cc87171904380206363920a80161898a46cbf3f984b"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-gyomu-100.jpg",
+      "id": "fuji-gyomu-100",
+      "stock": "Fujifilm Gyomu 100",
+      "identification": "manual-definition",
+      "bytes": 73823,
+      "sha256": "6e28a49e0002223204996740410e6184c9be652c6705ccbc464a6a1f3cf65bcc",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:02 16:31:33",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 12824,
+        "sha256": "2865693479adb401c6fd30e031e1f5387a4ef7ce416a4c72abd09cca36407fc7"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-premium-400.jpg",
+      "id": "fuji-premium-400",
+      "stock": "Fujifilm Superia Premium 400",
+      "identification": "manual-definition",
+      "bytes": 117907,
+      "sha256": "880e64813791becbf2a677afa1acdaa3fb405302a7436c2f5ef80a02654c2f6e",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:05:16 13:45:50",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-premium-400-808000c91744.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 24254,
+        "sha256": "6e555803fd9716d927bb2e2643576370ca99d948aa5c834813b4aa464375f1b4"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-provia-100f.jpg",
+      "id": "fuji-provia-100f",
+      "stock": "Fujifilm Provia 100F",
+      "identification": "manual-definition",
+      "bytes": 73595,
+      "sha256": "b3e3383f0a001087c702c0feee3238e09678d9b9d9465087cad07898321772de",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 19:24:43",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-provia-100f-772ab95b8a63.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11830,
+        "sha256": "65b827f31654a9ec23cd4dd2bb97dafc9fefa793af60876c880e11217864f384"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-velvia-100.jpg",
+      "id": "fuji-velvia-100",
+      "stock": "Fujifilm Velvia 100",
+      "identification": "manual-definition",
+      "bytes": 76391,
+      "sha256": "3659f21c68acd72663d5fc7db78914c0728d5bd4e564126b7afeff8665f91f80",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 19:24:27",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-velvia-100-d9fc2d86a3d1.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 12778,
+        "sha256": "9afa21747388643092d6bc188cf88ca1a98329757f10a85d56d1ffafb33fce59"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "fuji-velvia-50.jpg",
+      "id": "fuji-velvia-50",
+      "stock": "Fujifilm Velvia 50",
+      "identification": "manual-definition",
+      "bytes": 82776,
+      "sha256": "d270f1936ebd5bd74a7dbf1b68eb56689108e1e2d160da21d55c9d4aa9aa91d0",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 19:24:08",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/fuji-velvia-50-4d0c814d9dcd.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 13486,
+        "sha256": "7c8ed6173c9d3a380c0f4c656810cc658d3fcff3ca8322b9ec617a190115a9fa"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-colorplus-200.jpg",
+      "id": "kodak-colorplus-200",
+      "stock": "Kodak ColorPlus 200",
+      "identification": "manual-definition",
+      "bytes": 64665,
+      "sha256": "59b7831b50d31b2df43715429b5fbd6f4e6a278e99f9c3ce25e26f457cb83576",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:12:12",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-colorplus-200-d480bc1f5244.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 10788,
+        "sha256": "cb4bb0ed352838cbabbc307c4e1b3fb71ff6df30b9714c8030cf6241eb9a6b25"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-e100.jpg",
+      "id": "kodak-e100",
+      "stock": "Kodak Ektachrome E100",
+      "identification": "manual-definition",
+      "bytes": 66189,
+      "sha256": "9a39d4a3606dbf7fe5db5624679b74c5df4088443747dc8b3008d3de627eda3f",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:21:22",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-e100-dbe45ada7bfb.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 10830,
+        "sha256": "830814519ad2e6d567f94763d17b83dffcc89535eba5b3a2739d4fd7cc111b64"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-portra-160.jpg",
+      "id": "kodak-portra-160",
+      "stock": "Kodak Portra 160",
+      "identification": "manual-definition",
+      "bytes": 66946,
+      "sha256": "c93b2b0ca5538207ddd9a06f4cd6070f893e989d5dd8ef2998090e94b429e3fe",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:23:06",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-portra-160-25e95f9c4d58.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 10742,
+        "sha256": "757444bb1075f7cf7c383b41e8fdb0ec8516cfd6a8e15bcb810cd84e72999a21"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-portra-800.jpg",
+      "id": "kodak-portra-800",
+      "stock": "Kodak Portra 800",
+      "identification": "manual-definition",
+      "bytes": 68652,
+      "sha256": "01eedfe5df78d40d4a36b6fa9bb4dc4962192647afc9edb83f9322518a32ca39",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:22:46",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-portra-800-a21ac6851c17.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11272,
+        "sha256": "b080371325b51ba08a36dc8489884296573f97de1c8b00bf708564adfb1b4f7a"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-tmax-100.jpg",
+      "id": "kodak-tmax-100",
+      "stock": "Kodak T-Max 100",
+      "identification": "manual-definition",
+      "bytes": 68477,
+      "sha256": "f5c2ca0d1e6c2413d97a15033252f0576ee7c5095f78e44d08351804be474199",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:25:00",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-tmax-100-8dbd3aab334f.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11308,
+        "sha256": "9030392f87367aff1d8250224e4d8125ecc142514d962758ae32904557f8b3e7"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-tmax-400.jpg",
+      "id": "kodak-tmax-400",
+      "stock": "Kodak T-Max 400",
+      "identification": "manual-definition",
+      "bytes": 69329,
+      "sha256": "cdf18a5eb3b75e08b615a3512d4fa4501e5b41641b911d7142c92e3c1b48727c",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:24:41",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-tmax-400-505310d0104f.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11532,
+        "sha256": "496d2d01aa8f655236bd9edfa14eeca941130665f0cf88ddf5579c78de94f026"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-tmax-p3200.jpg",
+      "id": "kodak-tmax-p3200",
+      "stock": "Kodak T-Max P3200",
+      "identification": "manual-definition",
+      "bytes": 69780,
+      "sha256": "68863fe70508a562ac7b9124b22773846045bf9587ae35cc92d1da9cfe7b627d",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:25:20",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-tmax-p3200-d9a79512ae75.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11726,
+        "sha256": "8704f364d00a09eea4cd177ff5a0550d18ae7a5f8c64a3c3c57538d362d1d889"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    },
+    {
+      "file": "kodak-ultramax-400.jpg",
+      "id": "kodak-ultramax-400",
+      "stock": "Kodak UltraMax 400",
+      "identification": "manual-definition",
+      "bytes": 64881,
+      "sha256": "fd1c34acc2683f7525c684a6ee4ece84a07bf08f62aab7a70ea2cbd7c9450a8b",
+      "width": 720,
+      "height": 720,
+      "format": "jpeg",
+      "space": "srgb",
+      "orientation": 1,
+      "hasAlpha": false,
+      "hasIcc": true,
+      "embeddedText": {
+        "exif": [
+          "Adobe Photoshop 21.0 (Macintosh)",
+          "2026:04:29 16:13:59",
+          "2025:04:01 13:04:47"
+        ],
+        "iptc": [
+          "Photoshop 3.0",
+          "20250401",
+          "130447+08008BIM"
+        ]
+      },
+      "output": {
+        "path": "film-stock-covers/kodak-ultramax-400-8899740980b4.webp",
+        "width": 384,
+        "height": 384,
+        "bytes": 11018,
+        "sha256": "d961bee926fb8a3d65d0d4b9a5a77947733aa0bd92d3e3a5f607e2198feed16c"
+      },
+      "visualInspection": {
+        "status": "checked",
+        "date": "2026-11-25"
+      }
+    }
+  ]
+}

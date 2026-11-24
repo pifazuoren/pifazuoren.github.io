@@ -19,6 +19,9 @@ export function clampFrame(frame: WindowFrame): WindowFrame {
 }
 
 function newFrame(id: string, offset: number): WindowFrame {
+  if (id === 'photography') {
+    return { id, x: 20, y: 43, width: 472, height: 282, open: true };
+  }
   const small = id === 'trash';
   const image = id === 'wechat' || id === 'rednote';
   const width = small ? 270 : image ? 302 : id === 'macintosh' ? 382 : 420;

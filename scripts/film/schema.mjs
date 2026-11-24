@@ -46,8 +46,11 @@ function commonRoll(roll, where, publicOnly) {
   }
   if (roll.film !== undefined) {
     object(roll.film, `${where}.film`);
-    if (publicOnly) keys(roll.film, ['stock', 'boxIso', 'exposureIndex'], `${where}.film`);
+    if (publicOnly) keys(roll.film, ['stock', 'exposures', 'boxIso', 'exposureIndex'], `${where}.film`);
     text(roll.film.stock, `${where}.film.stock`, true);
+    if (roll.film.exposures !== undefined && (!Number.isSafeInteger(roll.film.exposures) || roll.film.exposures < 1)) {
+      fail(`${where}.film.exposures`, 'expected a positive integer for nominal roll capacity');
+    }
     for (const key of ['boxIso', 'exposureIndex']) {
       if (roll.film[key] !== undefined && (!Number.isFinite(roll.film[key]) || roll.film[key] <= 0)) fail(`${where}.film.${key}`, 'expected a positive number');
     }
@@ -83,14 +86,23 @@ export function validateCatalogData(catalog, { source = false, demo = false } = 
   if (catalog.schemaVersion !== 1 || !Array.isArray(catalog.rolls)) fail('catalog', 'expected {schemaVersion:1, rolls:[]}');
   if (!source) keys(catalog, ['schemaVersion', 'rolls'], 'catalog');
   const rollIds = new Set(); const photoIds = new Set();
+  const archiveNumbers = new Set();
   for (const roll of catalog.rolls) {
     const where = `roll[${roll?.id ?? '?'}]`; object(roll, where); commonRoll(roll, where, !source);
+    if (roll.archiveNo !== undefined) {
+      text(roll.archiveNo, `${where}.archiveNo`);
+      const number = roll.archiveNo.trim().replace(/^#/, '').trim();
+      if (!number) fail(`${where}.archiveNo`, 'expected an archive number');
+      const key = `${roll.provenance}/${number.toLowerCase()}`;
+      if (archiveNumbers.has(key)) fail(`${where}.archiveNo`, 'duplicate archive number');
+      archiveNumbers.add(key);
+    }
     if (rollIds.has(roll.id)) fail(`${where}.id`, 'duplicate roll ID'); rollIds.add(roll.id);
     if (source) {
       if (!['draft', 'published'].includes(roll.publication)) fail(`${where}.publication`, 'expected draft or published');
       if (!['user-film', 'demo-illustration'].includes(roll.provenance)) fail(`${where}.provenance`, 'unknown source provenance');
     } else {
-      keys(roll, ['id', 'title', 'provenance', 'shootingPeriod', 'places', 'camera', 'lens', 'film', 'note', 'coverPhotoId', 'photos'], where);
+      keys(roll, ['id', 'title', 'archiveNo', 'provenance', 'shootingPeriod', 'places', 'camera', 'lens', 'film', 'note', 'coverPhotoId', 'photos'], where);
       if (roll.provenance !== modeProvenance(demo)) fail(`${where}.provenance`, `expected ${modeProvenance(demo)}`);
       if (!roll.photos.length) fail(`${where}.photos`, 'public rolls cannot be empty');
     }
@@ -121,8 +133,8 @@ export function validateCatalogData(catalog, { source = false, demo = false } = 
 
 export function pick(object, fields) { return Object.fromEntries(fields.filter(field => object[field] !== undefined).map(field => [field, object[field]])); }
 export function publicRollMetadata(roll) {
-  const result = pick(roll, ['id', 'title', 'provenance', 'places', 'camera', 'lens', 'note']);
-  if (roll.film) result.film = pick(roll.film, ['stock', 'boxIso', 'exposureIndex']);
+  const result = pick(roll, ['id', 'title', 'archiveNo', 'provenance', 'places', 'camera', 'lens', 'note']);
+  if (roll.film) result.film = pick(roll.film, ['stock', 'exposures', 'boxIso', 'exposureIndex']);
   if (roll.shootingPeriod) {
     result.shootingPeriod = pick(roll.shootingPeriod, ['label']);
     for (const key of ['start', 'end']) if (roll.shootingPeriod[key]) result.shootingPeriod[key] = pick(roll.shootingPeriod[key], ['value', 'precision']);

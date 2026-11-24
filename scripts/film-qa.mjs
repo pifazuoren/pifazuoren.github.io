@@ -6,12 +6,14 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const out = join(root, 'docs/qa/film');
+const out = resolve(root, process.env.FILM_QA_OUT || 'docs/qa/film-design');
 const productionURL = process.env.FILM_PRODUCTION_URL || 'http://127.0.0.1:4173';
 const demoURL = process.env.FILM_DEMO_URL || 'http://127.0.0.1:4174';
 const productionDir = resolve(root, process.env.FILM_PRODUCTION_DIR || 'dist');
 const demoDir = resolve(root, process.env.FILM_DEMO_DIR || 'dist-film-demo');
-const report = { capturedAt: new Date().toISOString(), command: 'node scripts/film-qa.mjs', productionURL, demoURL,
+const coverCatalog = JSON.parse(await readFile(join(root, 'src/film/stock-covers.generated.json'), 'utf8'));
+const expectedCovers = coverCatalog.covers;
+const report = { capturedAt: new Date().toISOString(), command: 'node scripts/film-qa.mjs', phase: 'Film Archive two-column design', outputDirectory: out, productionURL, demoURL,
   productionDir, demoDir, status: 'running', browser: '', checks: [], screenshots: [], network: [], limitations: [
     'Demo images are explicitly labeled illustrations, not the user’s scans. Real scan color and photographic quality await user-supplied originals.',
     'Lifecycle teardown uses DOM clicks on existing background controls while inert, explicitly exercising external state changes rather than claiming an available user interaction.',
@@ -20,6 +22,8 @@ await mkdir(out, { recursive: true });
 let browser, currentPage;
 const photoWindow = page => page.getByTestId('window-photography');
 const content = page => page.getByTestId('content-photography');
+const rollList = page => page.getByTestId('film-roll-list');
+const detail = page => page.getByTestId('film-roll-detail');
 const viewer = page => page.getByRole('dialog', { name: 'Film viewer', exact: true });
 const currentImage = page => viewer(page).locator('.yarl__slide_current img.yarl__slide_image').first();
 const photoButton = (page, photo) => page.getByTestId(`film-photo-${photo.id}`);
@@ -103,15 +107,78 @@ async function openPhotography(page, base = demoURL) {
   assert.equal(new URL(page.url()).pathname, '/', 'Photography bookmark retains the root route');
 }
 
+async function openThroughDesktop(page, base = demoURL) {
+  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.getByTestId('icon-macintosh').click();
+  await page.locator('.close-up').waitFor();
+  await settle(page);
+  const icon = page.getByTestId('icon-photography');
+  if (page.viewportSize().width < 600) await activate(page, icon);
+  else await icon.dblclick();
+  await photoWindow(page).waitFor();
+  await page.getByTestId('film-archive').waitFor();
+  await settle(page);
+}
+
+async function firstNoteLine(page) {
+  return page.getByTestId('film-notes').locator('p').first().evaluate(el => {
+    const panel = el.closest('[data-testid="film-roll-detail"]').getBoundingClientRect();
+    const range = document.createRange(); range.selectNodeContents(el);
+    const first = [...range.getClientRects()].find(rect => rect.height > 0);
+    return { top: first.top, bottom: first.bottom, height: first.height, panelBottom: panel.bottom,
+      fullyVisible: first.top >= panel.top && first.bottom <= panel.bottom && first.bottom <= innerHeight };
+  });
+}
+
 async function mode(page, value) {
   if (value === 'close-up') {
-    await page.getByTestId('icon-macintosh').click();
+    await page.getByTestId('icon-macintosh').focus();
+    await page.getByTestId('icon-macintosh').press('Enter');
     await page.locator('.close-up').waitFor();
     await page.getByTestId('close-macintosh').click();
   } else if (value === 'focus') {
     await page.getByRole('button', { name: '放大屏幕', exact: true }).click();
     await page.locator('.focus-mode').waitFor();
   }
+  await settle(page);
+}
+
+async function showList(page) {
+  if (!await rollList(page).isVisible()) {
+    await activate(page, page.getByRole('button', { name: /^(All rolls|Film stocks)$/ }));
+  }
+}
+
+async function revealEmptyArchive(page) {
+  await page.getByTestId('film-empty').waitFor({ state: 'attached' });
+  if (!await page.getByTestId('film-empty').isVisible()) {
+    const stock = rollList(page).locator('button[aria-label^="Select film stock:"]').first();
+    if (await stock.count()) await activate(page, stock);
+    else await activate(page, page.getByRole('button', { name: 'Film stocks', exact: true }));
+  }
+  await page.getByTestId('film-empty').waitFor();
+}
+
+async function scrollPair(page) {
+  return page.evaluate(() => Object.fromEntries(['film-roll-list', 'film-roll-detail'].map(id => {
+    const el = document.querySelector(`[data-testid="${id}"]`);
+    return [id, { top: el.scrollTop, maximum: el.scrollHeight - el.clientHeight, left: el.scrollLeft }];
+  })));
+}
+
+async function wheelPanel(page, locator, delta) {
+  const before = await locator.evaluate(el => el.scrollTop);
+  await locator.hover();
+  await page.mouse.wheel(0, delta);
+  await locator.evaluate((el, top) => new Promise((resolve, reject) => {
+    let attempts = 0;
+    const frame = () => {
+      if (Math.abs(el.scrollTop - top) > .5) resolve();
+      else if (++attempts > 120) reject(new Error('Native panel wheel did not scroll'));
+      else requestAnimationFrame(frame);
+    };
+    frame();
+  }), before);
   await settle(page);
 }
 
@@ -135,13 +202,27 @@ async function layout(page) {
 }
 
 async function openRoll(page, roll) {
-  await page.getByTestId(`film-roll-${roll.id}`).click();
+  if (!await page.getByTestId(`film-roll-${roll.id}`).isVisible()) {
+    await activate(page, page.getByRole('button', { name: 'All rolls', exact: true }));
+  }
+  await activate(page, page.getByTestId(`film-roll-${roll.id}`));
   await page.getByTestId('film-contact-sheet').waitFor();
-  assert.equal(await page.locator('[data-testid^="film-photo-"]').count(), roll.photos.length, 'Index count matches manifest');
+  assert.equal(await page.locator('button[data-testid^="film-photo-"]').count(), roll.photos.length, 'Index count matches manifest');
+  assert.equal(await page.getByTestId(`film-roll-${roll.id}`).getAttribute('aria-pressed'), 'true', 'Chosen roll is explicitly selected');
+}
+
+async function activate(page, locator) {
+  await locator.scrollIntoViewIfNeeded();
+  const bounds = await locator.boundingBox();
+  const point = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+  assert.ok(await locator.evaluate((el, point) => el.contains(document.elementFromPoint(point.x, point.y)), point), 'The visible control is the real hit target');
+  if (page.viewportSize().width < 600) await page.touchscreen.tap(point.x, point.y);
+  else await locator.click();
+  return { ...bounds, point };
 }
 
 async function openPhoto(page, photo) {
-  await photoButton(page, photo).click();
+  await activate(page, photoButton(page, photo));
   await viewer(page).waitFor();
   await expectPhoto(page, photo);
 }
@@ -149,10 +230,10 @@ async function openPhoto(page, photo) {
 async function expectPhoto(page, photo) {
   const image = currentImage(page);
   await image.waitFor();
-  await page.waitForFunction(({ alt }) => {
+  await page.waitForFunction(({ alt, id }) => {
     const image = document.querySelector('.yarl__slide_current img.yarl__slide_image');
-    return image?.alt === alt && image.complete && image.naturalWidth > 0;
-  }, { alt: photo.alt });
+    return document.querySelector('[data-testid="film-viewer"]')?.dataset.photoId === id && image?.alt === alt && image.complete && image.naturalWidth > 0;
+  }, { alt: photo.alt, id: photo.id });
   // YARL's navigation interval remains 220 ms even when CSS motion is reduced.
   await page.waitForTimeout(240);
   const data = await image.evaluate(el => {
@@ -224,6 +305,34 @@ async function filesAt(directory, prefix = '') {
   return files;
 }
 
+async function installScrollFixture(page, catalog, sourceRoll, lastRoll) {
+  const copies = [];
+  const routes = new Map();
+  for (let index = 0; index < 8; index++) {
+    const roll = structuredClone(sourceRoll);
+    const oldId = roll.id;
+    roll.id = `qa-roll-${index + 1}`; roll.title = `Browser QA roll ${index + 1}`; roll.archiveNo = `QA-${index + 1}`;
+    roll.photos = roll.photos.map(photo => {
+      const oldPhotoId = photo.id;
+      photo.id = `qa-photo-${index + 1}`;
+      for (const variant of variants(photo)) {
+        const original = variant.path;
+        variant.path = original.replace(`/${oldId}/${oldPhotoId}/`, `/${roll.id}/${photo.id}/`);
+        routes.set(variant.path, original);
+      }
+      return photo;
+    });
+    if (roll.coverPhotoId) roll.coverPhotoId = roll.photos[0].id;
+    copies.push(roll);
+  }
+  for (const [path, original] of routes) await page.route(`${demoURL}/${path}`, async route => route.fulfill({
+    contentType: original.endsWith('.png') ? 'image/png' : 'image/webp', body: await readFile(join(demoDir, original)),
+  }));
+  const fixture = { ...catalog, rolls: [sourceRoll, ...copies, lastRoll] };
+  await page.route(`${demoURL}/film/catalog.json`, route => route.fulfill({ json: fixture }));
+  return fixture;
+}
+
 let production, demo, longRoll, singleRoll;
 try {
   await check(['D05', 'D07'], 'Production and demo build artifacts remain separate', async () => {
@@ -242,9 +351,11 @@ try {
     const published = new Set(production.rolls.flatMap(roll => roll.photos.flatMap(photo => variants(photo).map(variant => variant.path))));
     assert.deepEqual(new Set(files.filter(path => path.startsWith('film/') && path !== 'film/catalog.json')), published,
       'Production contains exactly the referenced film derivatives');
-    return { productionRolls: production.rolls.length, demoRolls: demo.rolls.map(roll => ({ id: roll.id, photos: roll.photos.length })), productionFiles: files.length };
+    return { productionRolls: production.rolls.length, productionPhotos: production.rolls.reduce((count, roll) => count + roll.photos.length, 0),
+      generatedStockCovers: expectedCovers.length, demoRolls: demo.rolls.map(roll => ({ id: roll.id, photos: roll.photos.length })), productionFiles: files.length };
   });
-  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });
+  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
+    ignoreDefaultArgs: ['--hide-scrollbars'] });
   report.browser = browser.version();
 
   for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) {
@@ -252,11 +363,17 @@ try {
       for (const [target, base] of [['production', productionURL], ['demo', demoURL]]) {
         const name = `${target}-${width}-${view}`;
         await group(name, () => contextCase(name, width, height, async page => {
-          await openPhotography(page, base);
-          await mode(page, view);
+          if (view === 'close-up') await openThroughDesktop(page, base);
+          else { await openPhotography(page, base); await mode(page, view); }
           if (target === 'production') {
-            if (production.rolls.length === 0) await page.getByTestId('film-empty').waitFor();
-            else await page.getByTestId(`film-roll-${production.rolls[0].id}`).waitFor();
+            if (production.rolls.length === 0) {
+              await page.getByTestId('film-empty').waitFor({ state: 'attached' });
+              if (!await page.getByTestId('film-empty').isVisible()) {
+                if (view === 'overview') await screenshot(page, `production-stock-entry-${width}.png`);
+              }
+              await revealEmptyArchive(page);
+            }
+            else await openRoll(page, production.rolls[0]);
           }
           else {
             assert.match(await page.getByTestId('film-archive').innerText(), /示例|demo|illustration/i, 'Demo is visibly disclosed');
@@ -268,12 +385,17 @@ try {
             if (target === 'demo' && view !== 'overview') {
               const img = page.locator('.film-thumbnail').first();
               await img.evaluate(el => el.decode());
+              result.thumbnailRendering = await img.evaluate(el => getComputedStyle(el).imageRendering);
               result.firstImageVisibleHeight = await img.evaluate(el => {
-                const frame = el.closest('.finder-window-content').getBoundingClientRect();
+                const frame = el.closest('[data-testid="film-roll-detail"]').getBoundingClientRect();
                 const rect = el.getBoundingClientRect();
                 return Math.min(rect.bottom, frame.bottom, innerHeight) - Math.max(rect.top, frame.top, 0);
               });
               assert.ok(result.firstImageVisibleHeight > 24, 'A visible part of the first image appears without scrolling');
+              if (width === 1440 && view === 'close-up') {
+                result.firstNoteLine = await firstNoteLine(page);
+                assert.ok(result.firstNoteLine.fullyVisible, 'Initial desktop close-up shows at least one complete Notes line');
+              }
               if (width < 600) {
                 const back = await page.getByRole('button', { name: /All rolls$/ }).boundingBox();
                 assert.ok(back.height >= 43.5, 'Scaled Finder back button has a 44px touch target');
@@ -281,7 +403,7 @@ try {
             }
             return result;
           });
-          if (target === 'demo' || view === 'overview') await screenshot(page, `${name}.png`);
+          if (target === 'demo' || view === 'overview' || (target === 'production' && width === 1440 && view === 'close-up')) await screenshot(page, `${name}.png`);
           if (target === 'demo' && view === 'focus') {
             await openPhoto(page, longRoll.photos[0]);
             await controlBounds(page);
@@ -292,6 +414,145 @@ try {
       }
     }
   }
+
+  await group('stock-design', () => contextCase('stock-design', 1440, 900, async (page, _expected, network) => {
+    const isolatedEmptyCatalog = production.rolls.length > 0;
+    if (isolatedEmptyCatalog) await page.route(`${productionURL}/film/catalog.json`, route => route.fulfill({ json: { schemaVersion: 1, rolls: [] } }));
+    await openPhotography(page, productionURL); await mode(page, 'focus'); await showList(page);
+    await check(['DESIGN'], 'Real stock covers, selection, and independent catalog scrolling remain truthful', async () => {
+      const covers = rollList(page).getByTestId('film-stock-cover');
+      assert.equal(await covers.count(), expectedCovers.length, 'Empty archive presents every entry from the generated packaging map');
+      assert.equal(await page.locator('button[data-testid^="film-photo-"]').count(), 0);
+      assert.match(await page.getByTestId('film-photo-count').innerText(), /0/);
+      const before = await scrollPair(page);
+      if (before['film-roll-list'].maximum > before['film-roll-list'].top + 1) await wheelPanel(page, rollList(page), 260);
+      const moved = await scrollPair(page);
+      if (before['film-roll-list'].maximum > before['film-roll-list'].top + 1) assert.ok(moved['film-roll-list'].top > before['film-roll-list'].top);
+      near(moved['film-roll-detail'].top, before['film-roll-detail'].top, 1, 'Left wheel leaves right detail in place');
+      const routes = [];
+      for (let index = 0; index < await covers.count(); index++) {
+        const image = covers.nth(index);
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate(el => el.decode());
+        const value = await image.evaluate(el => ({ stock: el.dataset.stock, url: el.currentSrc, width: el.naturalWidth, height: el.naturalHeight, filter: getComputedStyle(el).filter }));
+        assert.ok(new URL(value.url).pathname.startsWith('/film-stock-covers/'), 'Cover is a real packaged image request');
+        const expectedCover = expectedCovers.find(cover => cover.stock === value.stock);
+        assert.ok(expectedCover, 'Rendered stock occurs in generated packaging map');
+        assert.equal(decodeURI(new URL(value.url).pathname), `/${expectedCover.path}`, 'Rendered stock loads its own mapped cover path');
+        assert.deepEqual([value.width, value.height], [expectedCover.width, expectedCover.height], 'Cover dimensions match the generated map');
+        assert.equal(value.filter, 'none', 'Cover colors are preserved');
+        routes.push(value);
+      }
+      assert.deepEqual(new Set(routes.map(cover => cover.stock)), new Set(expectedCovers.map(cover => cover.stock)), 'All mapped stock names are represented exactly');
+      if (!expectedCovers.length) {
+        await revealEmptyArchive(page);
+        return { actualPublishedRolls: production.rolls.length, isolatedEmptyCatalog, coverLibrary: 'empty', before, moved, covers: [] };
+      }
+      const choice = rollList(page).locator('button[aria-label^="Select film stock:"]').last();
+      const scroll = await rollList(page).evaluate(el => el.scrollTop);
+      await activate(page, choice);
+      assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+      assert.equal(await rollList(page).locator('button[aria-pressed="true"]').count(), 1);
+      const selected = await choice.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color }));
+      assert.equal(selected.background, 'rgb(0, 0, 0)', 'Selected stock row has a black background');
+      assert.equal(selected.color, 'rgb(255, 255, 255)', 'Selected stock row has white text');
+      near(await rollList(page).evaluate(el => el.scrollTop), scroll, 1, 'Selection preserves the list scroll');
+      assert.equal(await detail(page).getByTestId('film-stock-cover').count(), 0, 'No duplicate box image in the detail panel');
+      assert.ok(routes.every(item => network.imageRequests.includes(item.url)), 'All mapped covers were requested by the real browser');
+      await screenshot(page, isolatedEmptyCatalog ? 'fixture-stock-list-scrolled.png' : 'production-stock-list-scrolled.png');
+      return { actualPublishedRolls: production.rolls.length, isolatedEmptyCatalog, before, moved, selected, covers: routes };
+    });
+  }));
+
+  await group('two-scroll-positions', () => contextCase('two-scroll-positions', 1440, 900, async page => {
+    await installScrollFixture(page, demo, singleRoll, longRoll);
+    await openPhotography(page); await mode(page, 'focus');
+    await openRoll(page, longRoll);
+    await check(['A02', 'DESIGN'], 'Both nonzero panel positions survive the viewer, and each roll retains its detail position', async () => {
+      await wheelPanel(page, detail(page), 160);
+      const origin = longRoll.photos[Math.floor(longRoll.photos.length / 2)];
+      await photoButton(page, origin).scrollIntoViewIfNeeded();
+      const before = await scrollPair(page);
+      assert.ok(before['film-roll-list'].top > 0 && before['film-roll-detail'].top > 0, 'Both independent panels are actually scrolled');
+      await openPhoto(page, origin); await button(page, 'Next photo').click();
+      await expectPhoto(page, longRoll.photos[longRoll.photos.indexOf(origin) + 1]);
+      await closeViewer(page);
+      const restored = await scrollPair(page);
+      for (const id of ['film-roll-list', 'film-roll-detail']) near(restored[id].top, before[id].top, 1, `${id} position restored`);
+      assert.equal(await page.evaluate(() => document.activeElement?.dataset.testid), `film-photo-${origin.id}`);
+      await openRoll(page, singleRoll); await openRoll(page, longRoll);
+      near(await detail(page).evaluate(el => el.scrollTop), before['film-roll-detail'].top, 1, 'Switching rolls restores the original roll detail position');
+      return { fixture: 'Isolated intercepted test catalog; production and demo build files are unchanged', before, restored };
+    });
+  }));
+
+  await group('date-and-stock-fallback', () => contextCase('date-and-stock-fallback', 1440, 900, async page => {
+    const fixture = structuredClone(demo);
+    const roll = fixture.rolls[0];
+    roll.film = { ...roll.film, stock: 'Unlisted QA test stock' };
+    roll.shootingPeriod = { start: { value: '2026-06', precision: 'month' }, end: { value: '2026-07', precision: 'month' } };
+    await page.route(`${demoURL}/film/catalog.json`, route => route.fulfill({ json: fixture }));
+    await openPhotography(page); await mode(page, 'focus'); await openRoll(page, roll);
+    await check(['DESIGN'], 'Unknown packaging falls back honestly and recorded dates keep their precision', async () => {
+      const row = page.getByTestId(`film-roll-${roll.id}`);
+      assert.equal(await row.getByTestId('film-stock-cover-generic').count(), 1);
+      assert.equal(await row.getByTestId('film-stock-cover').count(), 0);
+      assert.ok((await row.innerText()).includes('2026-06–2026-07'));
+      assert.ok((await detail(page).innerText()).includes('2026-06–2026-07'));
+      assert.doesNotMatch(await detail(page).innerText(), /2026-0[67]-\d\d/, 'Month precision does not invent a day');
+      return { fixture: 'Isolated route mock only', period: roll.shootingPeriod, unknownStock: roll.film.stock };
+    });
+  }));
+
+  for (const width of [390, 320]) await group(`mobile-design-${width}`, () => contextCase(`mobile-design-${width}`, width, width === 390 ? 844 : 640, async page => {
+    await openPhotography(page); await mode(page, 'focus'); await openRoll(page, longRoll);
+    await check(['DESIGN', 'A07'], `${width}px native taps hit catalog and photo controls`, async () => {
+      const toggle = page.getByRole('button', { name: 'All rolls', exact: true });
+      const toggleHit = await activate(page, toggle);
+      assert.ok(await rollList(page).isVisible());
+      const rollHit = await activate(page, page.getByTestId(`film-roll-${singleRoll.id}`));
+      assert.equal(await page.getByTestId(`film-roll-${singleRoll.id}`).getAttribute('aria-pressed'), 'true');
+      await openRoll(page, longRoll);
+      const photoHit = await activate(page, photoButton(page, longRoll.photos[0]));
+      await expectPhoto(page, longRoll.photos[0]); await closeViewer(page);
+      assert.ok(toggleHit.height >= 40 && rollHit.height >= 40 && photoHit.height >= 40, 'Actual scaled touch targets remain usable');
+      await screenshot(page, `mobile-after-touch-${width}.png`);
+      return { toggleHit, rollHit, photoHit };
+    });
+  }));
+
+  await group('reference-composition', () => contextCase('reference-composition', 1440, 1086, async page => {
+    await openThroughDesktop(page); await openRoll(page, longRoll);
+    await check(['DESIGN', 'A08'], 'Unmodified near view shows the filmstrip and Notes after closing the color viewer', async () => {
+      const sheet = page.getByTestId('film-contact-sheet');
+      assert.match(await sheet.getAttribute('class'), /film-strip/);
+      const perforations = await sheet.evaluate(el => ({ background: getComputedStyle(el).backgroundColor,
+        top: getComputedStyle(el, '::before').backgroundImage, bottom: getComputedStyle(el, '::after').backgroundImage }));
+      assert.match(perforations.top, /gradient/, 'Filmstrip has a rendered perforation band');
+      assert.match(perforations.bottom, /gradient/, 'Filmstrip has a second rendered perforation band');
+      assert.equal(await detail(page).getByTestId('film-stock-cover').count(), 0, 'Selected packaging is not duplicated beside the photos');
+      assert.match(await page.getByTestId('film-photo-count').innerText(), new RegExp(String(longRoll.photos.length)));
+      const notes = page.getByTestId('film-notes');
+      assert.ok((await notes.innerText()).includes(longRoll.note), 'Full original Notes text remains available');
+      await openPhoto(page, longRoll.photos.at(-1)); await closeViewer(page);
+      await detail(page).evaluate(el => { el.scrollTop = 0; });
+      await screenshot(page, 'reference-close-up-full-1440x1086.png');
+      const shell = await page.locator('.hardware-shell').boundingBox();
+      const clip = { x: Math.max(0, shell.x + shell.width * 5 / 520), y: Math.max(0, shell.y + shell.height * 22 / 730),
+        width: shell.width * 510 / 520, height: shell.height * 383 / 730 };
+      clip.width = Math.min(clip.width, 1440 - clip.x); clip.height = Math.min(clip.height, 1086 - clip.y);
+      await page.screenshot({ path: join(out, 'reference-close-up-frame.png'), clip, scale: 'css' });
+      report.screenshots.push('reference-close-up-frame.png');
+      await detail(page).evaluate(el => {
+        const notes = el.querySelector('[data-testid="film-notes"]');
+        const port = el.getBoundingClientRect(); const box = notes.getBoundingClientRect();
+        const scale = port.height / el.clientHeight;
+        el.scrollTop += (box.top - port.top - port.height * .55) / scale;
+      });
+      await screenshot(page, 'close-up-notes-reading.png');
+      return { source: 'Real demo build; no routed fixture or DOM styling changes', clip, perforations };
+    });
+  }));
 
   await group('desktop-core', () => contextCase('desktop-core', 1440, 900, async (page, _expected, network) => {
     await check(['A01'], 'Finder Photography entry opens catalog, roll, and original color photo', async () => {
@@ -310,13 +571,13 @@ try {
     });
     await check(['A02', 'A04'], 'Middle-index origin survives multiple next photos and Escape', async () => {
       const chassisTop = await page.locator('.homepage').evaluate(el => el.scrollTop);
-      await content(page).hover();
+      await detail(page).hover();
       await page.mouse.wheel(0, 180);
-      await page.waitForFunction(() => document.querySelector('[data-testid="content-photography"]').scrollTop > 0);
+      await page.waitForFunction(() => document.querySelector('[data-testid="film-roll-detail"]').scrollTop > 0);
       near(await page.locator('.homepage').evaluate(el => el.scrollTop), chassisTop, 1, 'Index wheel scrolling does not move the chassis');
       const origin = longRoll.photos[Math.floor(longRoll.photos.length / 2)];
       await photoButton(page, origin).scrollIntoViewIfNeeded();
-      const before = await content(page).evaluate(el => ({ top: el.scrollTop, maximum: el.scrollHeight - el.clientHeight }));
+      const before = await detail(page).evaluate(el => ({ top: el.scrollTop, maximum: el.scrollHeight - el.clientHeight }));
       assert.ok(before.top > 0 && before.maximum > 40, 'Index is genuinely scrolled');
       await screenshot(page, 'contact-sheet-midroll.png');
       await openPhoto(page, origin);
@@ -328,7 +589,7 @@ try {
       assert.notEqual(await page.locator('#root').getAttribute('inert'), null, 'Viewer makes the actual app background inert');
       await closeViewer(page, true);
       assert.ok(await page.locator('.focus-mode').count(), 'Escape does not also leave focus mode');
-      near(await content(page).evaluate(el => el.scrollTop), before.top, 1, 'Original index scroll position is restored');
+      near(await detail(page).evaluate(el => el.scrollTop), before.top, 1, 'Original index scroll position is restored');
       assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), `film-photo-${origin.id}`, 'Focus returns to the entry photo, not the last viewed photo');
       return before;
     });
@@ -432,8 +693,8 @@ try {
       assert.equal(await page.locator('.focus-mode,.close-up,[inert]').count(), 0, 'Mode transition cleans the modal');
       await mode(page, 'focus');
       assert.equal(await viewer(page).count(), 0, 'Returning to focus does not reopen the viewer');
-      await content(page).hover(); await page.mouse.wheel(0, 200);
-      await page.waitForFunction(() => document.querySelector('[data-testid="content-photography"]').scrollTop > 0);
+      await detail(page).hover(); await page.mouse.wheel(0, 200);
+      await page.waitForFunction(() => document.querySelector('[data-testid="film-roll-detail"]').scrollTop > 0);
       return { trigger: 'DOM click on existing inert background controls for external lifecycle coverage' };
     });
   }));
@@ -478,11 +739,23 @@ try {
       await notes.hover();
       await page.mouse.wheel(0, 160);
       await page.waitForFunction(() => document.querySelector('.film-viewer__notes').scrollTop > 0);
+      const wheelTop = await notes.evaluate(el => el.scrollTop);
+      const area = await notes.boundingBox();
+      await swipe(page, { x: area.x + area.width / 2, y: area.y + area.height - 8 }, { x: area.x + area.width / 2, y: area.y + 8 });
+      await page.waitForFunction(top => document.querySelector('.film-viewer__notes').scrollTop > top, wheelTop);
+      const touchTop = await notes.evaluate(el => el.scrollTop);
+      await notes.focus(); await page.keyboard.press('PageDown');
+      await page.waitForFunction(top => document.querySelector('.film-viewer__notes').scrollTop > top, touchTop);
+      assert.equal(await viewer(page).getAttribute('data-photo-id'), photo.id, 'Caption input does not change the current photo');
       assert.equal(Number(await viewer(page).getAttribute('data-zoom')), 1, 'Caption scrolling does not zoom the photograph');
       await controlBounds(page);
       await button(page, 'Next photo').click();
       await expectPhoto(page, roll.photos[1]);
       assert.equal(await notes.evaluate(el => el.scrollTop), 0);
+      await notes.focus(); await page.keyboard.press('ArrowRight');
+      await expectPhoto(page, roll.photos[2]);
+      assert.ok(await notes.evaluate(el => document.activeElement === el), 'Keyboard navigation from Notes preserves focus in the new description');
+      assert.equal(await notes.evaluate(el => el.scrollTop), 0, 'Keyboard navigation also starts the new description at its top');
       await closeViewer(page, true);
     });
   }));
@@ -500,7 +773,8 @@ try {
       await page.unroute(url);
       await page.route(url, route => route.fulfill({ json: { schemaVersion: 1, rolls: [singleRoll] } }));
       await page.getByRole('button', { name: 'Retry archive' }).tap();
-      await page.getByTestId(`film-roll-${singleRoll.id}`).waitFor();
+      await page.getByTestId(`film-roll-${singleRoll.id}`).waitFor({ state: 'attached' });
+      await openRoll(page, singleRoll);
       assert.equal(await page.getByTestId(`film-roll-${longRoll.id}`).count(), 0);
       assert.equal(await viewer(page).count(), 0);
     });
@@ -544,7 +818,7 @@ try {
         await page.route(url, route => route.fulfill({ json: { schemaVersion: 1, rolls: [] } }));
       }
       await page.getByRole('button', { name: 'Retry archive', exact: true }).click();
-      await page.getByTestId('film-empty').waitFor();
+      await revealEmptyArchive(page);
       await page.getByTestId('close-photography').click();
       await photoWindow(page).waitFor({ state: 'hidden' });
     });

@@ -29,11 +29,12 @@ export interface PublishedRoll {
   id: string;
   title: string;
   provenance: 'user-film';
+  archiveNo?: string;
   shootingPeriod?: { start?: RecordedDate; end?: RecordedDate; label?: string };
   places?: string[];
   camera?: string;
   lens?: string;
-  film?: { stock?: string; boxIso?: number; exposureIndex?: number };
+  film?: { stock?: string; exposures?: number; boxIso?: number; exposureIndex?: number };
   note?: string;
   coverPhotoId?: string;
   photos: Photo[];

@@ -42,6 +42,7 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
   const [zoom, setZoom] = useState(1);
   const controller = useRef<ControllerRef>(null);
   const notes = useRef<HTMLDivElement>(null);
+  const restoreNotesFocus = useRef(false);
   const index = roll.photos.findIndex(photo => photo.id === photoId);
   const photo = roll.photos[index];
   const slides = useMemo<SlideImage[]>(() => roll.photos.map(item => {
@@ -55,6 +56,10 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
 
   useLayoutEffect(() => {
     if (notes.current) notes.current.scrollTop = 0;
+    if (restoreNotesFocus.current) {
+      notes.current?.focus({ preventScroll: true });
+      restoreNotesFocus.current = false;
+    }
   }, [photoId]);
 
   if (!photo) return null;
@@ -85,7 +90,10 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
     } }}
     on={{ view: ({ index: nextIndex }) => {
       const next = roll.photos[nextIndex];
-      if (next && next.id !== photoId) onPhotoChange(next.id);
+      if (next && next.id !== photoId) {
+        restoreNotesFocus.current = Boolean(notes.current?.contains(document.activeElement));
+        onPhotoChange(next.id);
+      }
     }, zoom: ({ zoom: nextZoom }) => setZoom(nextZoom) }}
     render={{
       controls: () => <>
@@ -94,7 +102,8 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
           <div className="film-viewer__position" aria-live="polite" aria-atomic="true">
             <strong>{frame}</strong><span>{index + 1} / {roll.photos.length}</span>
           </div>
-          <div className="film-viewer__notes" ref={notes} role="region" tabIndex={0} aria-label="Photo information"
+          {/* Replacing the scroll node also discards the previous photo's native scroll momentum. */}
+          <div key={photo.id} className="film-viewer__notes" ref={notes} role="region" tabIndex={0} aria-label="Photo information"
             onPointerDown={event => event.stopPropagation()} onPointerMove={event => event.stopPropagation()}
             onPointerUp={event => event.stopPropagation()}
             onWheelCapture={event => event.stopPropagation()}

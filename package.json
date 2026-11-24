@@ -6,15 +6,17 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "generate:hardware": "node scripts/draw-hardware.mjs",
-    "build": "npm run film:validate && npm run generate:hardware && tsc -b && vite build && node scripts/preserve-legacy.mjs",
+    "build": "npm run film:validate && npm run film:covers:validate && npm run generate:hardware && tsc -b && vite build && node scripts/preserve-legacy.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "verify:preservation": "node scripts/verify-preservation.mjs",
     "film:import": "node scripts/film-import.mjs",
     "film:validate": "node scripts/film-validate.mjs",
-    "film:test": "node --test scripts/film/film.test.mjs",
+    "film:test": "node --test scripts/film/film.test.mjs scripts/film-covers/film-covers.test.mjs",
     "film:demo": "node dev/film-source/illustrate.mjs && node scripts/film-import.mjs --demo && node scripts/film-validate.mjs --demo && tsc -b && vite build --mode film-demo && node scripts/preserve-legacy.mjs --demo",
     "film:demo:preview": "vite preview --mode film-demo --host 127.0.0.1 --port 4174 --strictPort",
-    "film:qa": "node scripts/film-qa.mjs"
+    "film:qa": "node scripts/film-qa.mjs",
+    "film:covers:import": "node scripts/film-covers-import.mjs",
+    "film:covers:validate": "node scripts/film-covers-validate.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

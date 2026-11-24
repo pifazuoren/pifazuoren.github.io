@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "covers": [
+    {
+      "id": "kodak-gold-200",
+      "stock": "Kodak Gold 200",
+      "alt": "Kodak Gold 200 film packaging artwork",
+      "aliases": [
+        "kodak-gold-200",
+        "Gold 200",
+        "Kodak Gold",
+        "柯达金200",
+        "柯达 Gold 200"
+      ],
+      "path": "film-stock-covers/kodak-gold-200-697a337fbb15.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-portra-400",
+      "stock": "Kodak Portra 400",
+      "alt": "Kodak Portra 400 film packaging artwork",
+      "aliases": [
+        "kodak-portra-400",
+        "Portra 400",
+        "柯达 Portra 400",
+        "柯达炮塔400"
+      ],
+      "path": "film-stock-covers/kodak-portra-400-46cfba864089.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-ektar-100",
+      "stock": "Kodak Ektar 100",
+      "alt": "Kodak Ektar 100 film packaging artwork",
+      "aliases": [
+        "kodak-ektar-100",
+        "Ektar 100",
+        "柯达 Ektar 100"
+      ],
+      "path": "film-stock-covers/kodak-ektar-100-413607beadf2.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-pro400h",
+      "stock": "Fujifilm Pro 400H",
+      "alt": "Fujifilm Pro 400H film packaging artwork",
+      "aliases": [
+        "fuji-pro400h",
+        "Fuji Pro 400H",
+        "Fujicolor Pro 400H",
+        "Pro 400H",
+        "富士 Pro400H"
+      ],
+      "path": "film-stock-covers/fuji-pro400h-9f1c4f05cc22.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "cinestill-800t",
+      "stock": "CineStill 800T",
+      "alt": "CineStill 800T film packaging artwork",
+      "aliases": [
+        "cinestill-800t",
+        "Cine Still 800T"
+      ],
+      "path": "film-stock-covers/cinestill-800t-bfdc1998fab3.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fomapan-400",
+      "stock": "Fomapan 400",
+      "alt": "Fomapan 400 film packaging artwork",
+      "aliases": [
+        "fomapan-400",
+        "Foma 400",
+        "Fomapan 400 Action",
+        "福马400"
+      ],
+      "path": "film-stock-covers/fomapan-400-b37c957ac41e.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "cinestill-400d",
+      "stock": "CineStill 400D",
+      "alt": "CineStill 400D film packaging artwork",
+      "aliases": [
+        "cinestill-400d",
+        "Cine Still 400D"
+      ],
+      "path": "film-stock-covers/cinestill-400d-4e9ad5d872b7.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-5203",
+      "stock": "Crystal 50D / 5203",
+      "alt": "Crystal 50D / 5203 film packaging artwork",
+      "aliases": [
+        "crystal-film-5203",
+        "Crystal 5203",
+        "Crystal Film 5203",
+        "Crystal 50D"
+      ],
+      "path": "film-stock-covers/crystal-film-5203-766b17eab405.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-5207",
+      "stock": "Crystal 250D / 5207",
+      "alt": "Crystal 250D / 5207 film packaging artwork",
+      "aliases": [
+        "crystal-film-5207",
+        "Crystal 5207",
+        "Crystal Film 5207",
+        "Crystal 250D"
+      ],
+      "path": "film-stock-covers/crystal-film-5207-5ac66bb64f1e.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-5213",
+      "stock": "Crystal 200T / 5213",
+      "alt": "Crystal 200T / 5213 film packaging artwork",
+      "aliases": [
+        "crystal-film-5213",
+        "Crystal 5213",
+        "Crystal Film 5213",
+        "Crystal 200T"
+      ],
+      "path": "film-stock-covers/crystal-film-5213-8f7c65a555cc.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-5219",
+      "stock": "Crystal 500T / 5219",
+      "alt": "Crystal 500T / 5219 film packaging artwork",
+      "aliases": [
+        "crystal-film-5219",
+        "Crystal 5219",
+        "Crystal Film 5219",
+        "Crystal 500T"
+      ],
+      "path": "film-stock-covers/crystal-film-5219-82754905fb06.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-5222",
+      "stock": "Crystal Double-X 5222",
+      "alt": "Crystal Double-X 5222 film packaging artwork",
+      "aliases": [
+        "crystal-film-5222",
+        "Crystal 5222",
+        "Crystal Film 5222",
+        "Crystal Double X 5222"
+      ],
+      "path": "film-stock-covers/crystal-film-5222-a08f4f7a707e.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-5294",
+      "stock": "Crystal 100D / 5294",
+      "alt": "Crystal 100D / 5294 film packaging artwork",
+      "aliases": [
+        "crystal-film-5294",
+        "Crystal 5294",
+        "Crystal Film 5294",
+        "Crystal 100D"
+      ],
+      "path": "film-stock-covers/crystal-film-5294-eb2eac866cdc.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-8522",
+      "stock": "Crystal F-64D / 8522",
+      "alt": "Crystal F-64D / 8522 film packaging artwork",
+      "aliases": [
+        "crystal-film-8522",
+        "Crystal 8522",
+        "Crystal Film 8522",
+        "Crystal F64D"
+      ],
+      "path": "film-stock-covers/crystal-film-8522-ca6ab898104b.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-fpan100",
+      "stock": "Crystal FPAN100",
+      "alt": "Crystal FPAN100 film packaging artwork",
+      "aliases": [
+        "crystal-film-fpan100",
+        "Crystal FPAN 100",
+        "Crystal Film FPAN100"
+      ],
+      "path": "film-stock-covers/crystal-film-fpan100-4f72dafb7c8a.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-fpan200",
+      "stock": "Crystal FPAN200",
+      "alt": "Crystal FPAN200 film packaging artwork",
+      "aliases": [
+        "crystal-film-fpan200",
+        "Crystal FPAN 200",
+        "Crystal Film FPAN200"
+      ],
+      "path": "film-stock-covers/crystal-film-fpan200-ff34750031dc.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-fpan400",
+      "stock": "Crystal FPAN400",
+      "alt": "Crystal FPAN400 film packaging artwork",
+      "aliases": [
+        "crystal-film-fpan400",
+        "Crystal FPAN 400",
+        "Crystal Film FPAN400"
+      ],
+      "path": "film-stock-covers/crystal-film-fpan400-5f89972788cd.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-sp-color400",
+      "stock": "Crystal Color400",
+      "alt": "Crystal Color400 film packaging artwork",
+      "aliases": [
+        "crystal-film-sp-color400",
+        "Crystal Color 400",
+        "Crystal SP Color400"
+      ],
+      "path": "film-stock-covers/crystal-film-sp-color400-029e6ce7930b.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-sp-halo",
+      "stock": "Crystal Halo Film",
+      "alt": "Crystal Halo Film film packaging artwork",
+      "aliases": [
+        "crystal-film-sp-halo",
+        "Crystal Halo",
+        "Crystal SP Halo"
+      ],
+      "path": "film-stock-covers/crystal-film-sp-halo-214be38a9d92.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "crystal-film-sp-lucky-shd400",
+      "stock": "Lucky SHD 400",
+      "alt": "Lucky SHD 400 film packaging artwork",
+      "aliases": [
+        "crystal-film-sp-lucky-shd400",
+        "Lucky SHD400",
+        "Lucky 400",
+        "乐凯SHD400",
+        "乐凯 SHD 400"
+      ],
+      "path": "film-stock-covers/crystal-film-sp-lucky-shd400-fe67f4547f13.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fomapan-100",
+      "stock": "Fomapan 100",
+      "alt": "Fomapan 100 film packaging artwork",
+      "aliases": [
+        "fomapan-100",
+        "Foma 100",
+        "Fomapan 100 Classic",
+        "福马100"
+      ],
+      "path": "film-stock-covers/fomapan-100-72fbca5797f5.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fomapan-200",
+      "stock": "Fomapan 200",
+      "alt": "Fomapan 200 film packaging artwork",
+      "aliases": [
+        "fomapan-200",
+        "Foma 200",
+        "Fomapan 200 Creative",
+        "福马200"
+      ],
+      "path": "film-stock-covers/fomapan-200-0f5af347d791.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-c200",
+      "stock": "Fujifilm C200",
+      "alt": "Fujifilm C200 film packaging artwork",
+      "aliases": [
+        "fuji-c200",
+        "Fuji C200",
+        "Fujicolor C200",
+        "Fuji 200",
+        "Fujifilm 200",
+        "富士C200"
+      ],
+      "path": "film-stock-covers/fuji-c200-f6c7aa330f54.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-c400",
+      "stock": "Fujifilm C400",
+      "alt": "Fujifilm C400 film packaging artwork",
+      "aliases": [
+        "fuji-c400",
+        "Fuji C400",
+        "Fujicolor C400",
+        "Fuji 400",
+        "Fujifilm 400",
+        "富士C400"
+      ],
+      "path": "film-stock-covers/fuji-c400-43bae26e72e2.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-color-100",
+      "stock": "Fujicolor 100",
+      "alt": "Fujicolor 100 film packaging artwork",
+      "aliases": [
+        "fuji-color-100",
+        "Fuji Color 100",
+        "Fujifilm Color 100",
+        "富士Color100"
+      ],
+      "path": "film-stock-covers/fuji-color-100-38ac60d500fa.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-gyomu-100",
+      "stock": "Fujifilm Gyomu 100",
+      "alt": "Fujifilm Gyomu 100 film packaging artwork",
+      "aliases": [
+        "fuji-gyomu-100",
+        "Fuji Gyomu 100",
+        "Fujicolor Gyomu 100",
+        "富士业务100",
+        "富士業務100"
+      ],
+      "path": "film-stock-covers/fuji-gyomu-100-6b8548061055.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-premium-400",
+      "stock": "Fujifilm Superia Premium 400",
+      "alt": "Fujifilm Superia Premium 400 film packaging artwork",
+      "aliases": [
+        "fuji-premium-400",
+        "Fuji Premium 400",
+        "Fuji Superia Premium 400",
+        "Fujifilm Premium 400",
+        "Superia Premium 400",
+        "富士Premium400"
+      ],
+      "path": "film-stock-covers/fuji-premium-400-808000c91744.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-provia-100f",
+      "stock": "Fujifilm Provia 100F",
+      "alt": "Fujifilm Provia 100F film packaging artwork",
+      "aliases": [
+        "fuji-provia-100f",
+        "Fuji Provia 100F",
+        "Fujichrome Provia 100F",
+        "Provia 100F",
+        "富士Provia100F"
+      ],
+      "path": "film-stock-covers/fuji-provia-100f-772ab95b8a63.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-velvia-100",
+      "stock": "Fujifilm Velvia 100",
+      "alt": "Fujifilm Velvia 100 film packaging artwork",
+      "aliases": [
+        "fuji-velvia-100",
+        "Fuji Velvia 100",
+        "Fujichrome Velvia 100",
+        "Velvia 100",
+        "富士Velvia100"
+      ],
+      "path": "film-stock-covers/fuji-velvia-100-d9fc2d86a3d1.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "fuji-velvia-50",
+      "stock": "Fujifilm Velvia 50",
+      "alt": "Fujifilm Velvia 50 film packaging artwork",
+      "aliases": [
+        "fuji-velvia-50",
+        "Fuji Velvia 50",
+        "Fujichrome Velvia 50",
+        "Velvia 50",
+        "富士Velvia50"
+      ],
+      "path": "film-stock-covers/fuji-velvia-50-4d0c814d9dcd.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-colorplus-200",
+      "stock": "Kodak ColorPlus 200",
+      "alt": "Kodak ColorPlus 200 film packaging artwork",
+      "aliases": [
+        "kodak-colorplus-200",
+        "Kodak Color Plus 200",
+        "ColorPlus 200",
+        "柯达ColorPlus200"
+      ],
+      "path": "film-stock-covers/kodak-colorplus-200-d480bc1f5244.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-e100",
+      "stock": "Kodak Ektachrome E100",
+      "alt": "Kodak Ektachrome E100 film packaging artwork",
+      "aliases": [
+        "kodak-e100",
+        "Kodak E100",
+        "Ektachrome E100",
+        "Ektachrome 100",
+        "柯达E100"
+      ],
+      "path": "film-stock-covers/kodak-e100-dbe45ada7bfb.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-portra-160",
+      "stock": "Kodak Portra 160",
+      "alt": "Kodak Portra 160 film packaging artwork",
+      "aliases": [
+        "kodak-portra-160",
+        "Portra 160",
+        "柯达Portra160",
+        "柯达炮塔160"
+      ],
+      "path": "film-stock-covers/kodak-portra-160-25e95f9c4d58.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-portra-800",
+      "stock": "Kodak Portra 800",
+      "alt": "Kodak Portra 800 film packaging artwork",
+      "aliases": [
+        "kodak-portra-800",
+        "Portra 800",
+        "柯达Portra800",
+        "柯达炮塔800"
+      ],
+      "path": "film-stock-covers/kodak-portra-800-a21ac6851c17.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-tmax-100",
+      "stock": "Kodak T-Max 100",
+      "alt": "Kodak T-Max 100 film packaging artwork",
+      "aliases": [
+        "kodak-tmax-100",
+        "Kodak TMAX 100",
+        "Kodak 100 TMAX",
+        "T-Max 100",
+        "TMAX100",
+        "柯达TMAX100"
+      ],
+      "path": "film-stock-covers/kodak-tmax-100-8dbd3aab334f.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-tmax-400",
+      "stock": "Kodak T-Max 400",
+      "alt": "Kodak T-Max 400 film packaging artwork",
+      "aliases": [
+        "kodak-tmax-400",
+        "Kodak TMAX 400",
+        "Kodak 400 TMAX",
+        "T-Max 400",
+        "TMAX400",
+        "柯达TMAX400"
+      ],
+      "path": "film-stock-covers/kodak-tmax-400-505310d0104f.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-tmax-p3200",
+      "stock": "Kodak T-Max P3200",
+      "alt": "Kodak T-Max P3200 film packaging artwork",
+      "aliases": [
+        "kodak-tmax-p3200",
+        "Kodak TMAX P3200",
+        "Kodak P3200 TMAX",
+        "T-Max P3200",
+        "TMAX P3200",
+        "柯达P3200"
+      ],
+      "path": "film-stock-covers/kodak-tmax-p3200-d9a79512ae75.webp",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "id": "kodak-ultramax-400",
+      "stock": "Kodak UltraMax 400",
+      "alt": "Kodak UltraMax 400 film packaging artwork",
+      "aliases": [
+        "kodak-ultramax-400",
+        "Kodak Ultra Max 400",
+        "UltraMax 400",
+        "柯达UltraMax400"
+      ],
+      "path": "film-stock-covers/kodak-ultramax-400-8899740980b4.webp",
+      "width": 384,
+      "height": 384
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "missingSourceFiles": [],
+  "unmappedSourceImages": [],
+  "duplicateSourceImages": [],
+  "conflicts": [],
+  "restrictedSourceImages": [],
+  "ignoredSourceFiles": [],
+  "sourceNotes": [],
+  "inferredCovers": [],
+  "matchedCoverIds": [
+    "fuji-pro400h",
+    "kodak-gold-200"
+  ],
+  "matchedRolls": [
+    {
+      "mode": "demo",
+      "rollId": "tide-studies",
+      "stock": "Kodak Gold 200",
+      "coverId": "kodak-gold-200"
+    },
+    {
+      "mode": "demo",
+      "rollId": "single-study",
+      "stock": "Fujifilm Pro 400H",
+      "coverId": "fuji-pro400h"
+    }
+  ],
+  "unmatchedStocks": [],
+  "stocksNotSpecified": [],
+  "unusedByRollMetadata": [
+    {
+      "id": "kodak-portra-400",
+      "stock": "Kodak Portra 400"
+    },
+    {
+      "id": "kodak-ektar-100",
+      "stock": "Kodak Ektar 100"
+    },
+    {
+      "id": "cinestill-800t",
+      "stock": "CineStill 800T"
+    },
+    {
+      "id": "fomapan-400",
+      "stock": "Fomapan 400"
+    },
+    {
+      "id": "cinestill-400d",
+      "stock": "CineStill 400D"
+    },
+    {
+      "id": "crystal-film-5203",
+      "stock": "Crystal 50D / 5203"
+    },
+    {
+      "id": "crystal-film-5207",
+      "stock": "Crystal 250D / 5207"
+    },
+    {
+      "id": "crystal-film-5213",
+      "stock": "Crystal 200T / 5213"
+    },
+    {
+      "id": "crystal-film-5219",
+      "stock": "Crystal 500T / 5219"
+    },
+    {
+      "id": "crystal-film-5222",
+      "stock": "Crystal Double-X 5222"
+    },
+    {
+      "id": "crystal-film-5294",
+      "stock": "Crystal 100D / 5294"
+    },
+    {
+      "id": "crystal-film-8522",
+      "stock": "Crystal F-64D / 8522"
+    },
+    {
+      "id": "crystal-film-fpan100",
+      "stock": "Crystal FPAN100"
+    },
+    {
+      "id": "crystal-film-fpan200",
+      "stock": "Crystal FPAN200"
+    },
+    {
+      "id": "crystal-film-fpan400",
+      "stock": "Crystal FPAN400"
+    },
+    {
+      "id": "crystal-film-sp-color400",
+      "stock": "Crystal Color400"
+    },
+    {
+      "id": "crystal-film-sp-halo",
+      "stock": "Crystal Halo Film"
+    },
+    {
+      "id": "crystal-film-sp-lucky-shd400",
+      "stock": "Lucky SHD 400"
+    },
+    {
+      "id": "fomapan-100",
+      "stock": "Fomapan 100"
+    },
+    {
+      "id": "fomapan-200",
+      "stock": "Fomapan 200"
+    },
+    {
+      "id": "fuji-c200",
+      "stock": "Fujifilm C200"
+    },
+    {
+      "id": "fuji-c400",
+      "stock": "Fujifilm C400"
+    },
+    {
+      "id": "fuji-color-100",
+      "stock": "Fujicolor 100"
+    },
+    {
+      "id": "fuji-gyomu-100",
+      "stock": "Fujifilm Gyomu 100"
+    },
+    {
+      "id": "fuji-premium-400",
+      "stock": "Fujifilm Superia Premium 400"
+    },
+    {
+      "id": "fuji-provia-100f",
+      "stock": "Fujifilm Provia 100F"
+    },
+    {
+      "id": "fuji-velvia-100",
+      "stock": "Fujifilm Velvia 100"
+    },
+    {
+      "id": "fuji-velvia-50",
+      "stock": "Fujifilm Velvia 50"
+    },
+    {
+      "id": "kodak-colorplus-200",
+      "stock": "Kodak ColorPlus 200"
+    },
+    {
+      "id": "kodak-e100",
+      "stock": "Kodak Ektachrome E100"
+    },
+    {
+      "id": "kodak-portra-160",
+      "stock": "Kodak Portra 160"
+    },
+    {
+      "id": "kodak-portra-800",
+      "stock": "Kodak Portra 800"
+    },
+    {
+      "id": "kodak-tmax-100",
+      "stock": "Kodak T-Max 100"
+    },
+    {
+      "id": "kodak-tmax-400",
+      "stock": "Kodak T-Max 400"
+    },
+    {
+      "id": "kodak-tmax-p3200",
+      "stock": "Kodak T-Max P3200"
+    },
+    {
+      "id": "kodak-ultramax-400",
+      "stock": "Kodak UltraMax 400"
+    }
+  ],
+  "note": "Unused by roll metadata does not mean unused in the interface: the independent packaging library intentionally exposes all available covers."
+}

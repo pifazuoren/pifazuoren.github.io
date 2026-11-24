@@ -50,3 +50,7 @@ Personal text, original image files and linked blog pages come from the audited 
 The photo viewer uses Yet Another React Lightbox 3.33.1 and its Zoom plugin (MIT). Its full installed license accompanies both builds in `/licenses/runtime.txt`. Local conversion uses sharp 0.34.5 (Apache-2.0) and image-q 4.0.0 (MIT); the dependency inventory records their transitive packages and licenses. These image tools run in Node.
 
 The tide studies in `dev/film-source/` are original geometric illustrations drawn for development, using no photographic material. They are built only for the isolated local demo. Personal film rolls are published from user-supplied scans selected in the private source manifest.
+
+## Film-stock packaging
+
+The color packaging thumbnails were imported from the user's separate film-covers collection for this personal website. They retain the supplied artwork, logotypes and colors. The initial 38 JPEGs came without an upstream creator, download URL or redistribution license. The website ships an attribution and rights record at `/licenses/film-stock-covers.txt`. Per-file source names, fingerprints and any filename corrections are recorded in `docs/film-covers/source-audit.json`.

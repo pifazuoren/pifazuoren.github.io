@@ -52,7 +52,7 @@ test('D01–D08: real image import, deterministic reuse, privacy, failure preser
       photo('frame-portrait', 'portrait.jpg', 10, { frameNo: '03' }),
       photo('frame-panorama', 'panorama.jpg', 30),
       photo('private-frame', 'unavailable-draft.jpg', 40, { publication: 'draft', caption: 'PRIVATE DRAFT DESCRIPTION' }),
-    ], { note: 'Public test note', shootingPeriod: { start: { value: '2026', precision: 'year' }, end: { value: '2026-11', precision: 'month' }, label: 'Approximate period' }, film: { stock: 'Test fixture', boxIso: 100, exposureIndex: 200 } }),
+    ], { archiveNo: '024', note: 'Public test note', shootingPeriod: { start: { value: '2026', precision: 'year' }, end: { value: '2026-11', precision: 'month' }, label: 'Approximate period' }, film: { stock: 'Test fixture', exposures: 36, boxIso: 100, exposureIndex: 200 } }),
     roll('roll-b', [photo('small-image', 'second/scan.jpg', 5)]),
     roll('private-roll', [photo('private-roll-frame', 'missing-private.jpg', 1)], { publication: 'draft', note: 'PRIVATE ROLL NOTE' }),
     roll('empty-roll', [photo('only-draft', 'missing-draft.jpg', 1, { publication: 'draft' })]),
@@ -68,6 +68,9 @@ test('D01–D08: real image import, deterministic reuse, privacy, failure preser
     catalog = JSON.parse(await readFile(path.join(publicRoot, 'film/catalog.json')));
     assert.deepEqual(catalog.rolls[0].photos.map(item => item.id), ['frame-portrait', 'frame-landscape', 'frame-panorama']);
     assert.equal(catalog.rolls[0].coverPhotoId, 'frame-portrait');
+    assert.equal(catalog.rolls[0].archiveNo, '024');
+    assert.equal(catalog.rolls[0].film.exposures, 36);
+    assert.equal(catalog.rolls[0].photos.length, 3);
     assert.equal(catalog.rolls[0].photos[0].frameNo, '03');
     const portrait = catalog.rolls[0].photos[0];
     assert.deepEqual([portrait.display.width, portrait.display.height], [240, 360]);
@@ -205,4 +208,17 @@ test('extremely thin panoramas and portrait strips remain valid after integer ro
   await writeFile(path.join(sourceDirectory, 'rolls.json'), jsonText({ schemaVersion: 1, rolls: [roll('thin', [photo('wide', 'wide.jpg', 1), photo('tall', 'tall.jpg', 2)])] }));
   assert.equal((await importFilm({ root })).photos, 2);
   assert.equal((await validateFilm({ root })).photos, 2);
+});
+
+test('archive numbers identify rolls independently of stock, photo count and sort order', () => {
+  const source = { schemaVersion: 1, rolls: [
+    roll('roll-a', [], { archiveNo: '024', film: { stock: 'Gold 200', exposures: 36 } }),
+    roll('roll-b', [], { archiveNo: '025', film: { stock: 'Gold 200' } }),
+  ] };
+  assert.doesNotThrow(() => validateCatalogData(source, { source: true }));
+  source.rolls[1].archiveNo = '#024';
+  assert.throws(() => validateCatalogData(source, { source: true }), /duplicate archive number/);
+  delete source.rolls[1].archiveNo;
+  source.rolls[1].film.exposures = 1.5;
+  assert.throws(() => validateCatalogData(source, { source: true }), /nominal roll capacity/);
 });
