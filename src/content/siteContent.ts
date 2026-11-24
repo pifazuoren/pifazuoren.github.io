@@ -37,7 +37,7 @@ export const siteContent = {
     'I am a fourth-year undergraduate in the School of Computer Science and Artificial Intelligence at Shanghai University of Finance and Economics. After graduation, I will begin a master’s program in the same school.',
     'I am currently in a bit of a dilemma about the future, and I am still exploring what kind of path I want to take next.',
   ],
-  research: 'I am currently researching social simulation with large language models (LLMs).',
+  research: 'I am currently researching social simulation with large language models (LLMs). I also study how LLMs can act as routers, choosing which model should handle a given query.',
   interests: 'My hobbies include film photography and collecting medals from various countries.',
   portrait: {
     src: '/legacy/TouXiang.png',
