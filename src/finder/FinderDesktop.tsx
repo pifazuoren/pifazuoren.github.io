@@ -6,13 +6,14 @@ import type { ContentId } from '../content/siteContent';
 import { PixelIcon } from './PixelIcon';
 import { DESKTOP_WIDTH, initialWindowState, windowReducer } from './windowState';
 import type { WindowFrame } from './windowState';
+import { useSiteMusic } from '../hooks/useSiteMusic';
 import './finder.css';
 
 const FilmArchive = lazy(() => import('../film/FilmArchive').then(module => ({ default: module.FilmArchive })));
 
 const menuNames = ['Apple', 'File', 'Edit', 'View', 'Special'] as const;
 type MenuName = typeof menuNames[number];
-type MenuEntry = { label: string; action?: () => void; checked?: boolean; shortcut?: string; divider?: boolean };
+type MenuEntry = { label: string; action?: () => void; href?: string; checked?: boolean; shortcut?: string; divider?: boolean; music?: boolean };
 type Drag = { id: string; pointerId: number; grabX: number; grabY: number };
 const extraTitles: Record<string, string> = { macintosh: 'Macintosh', trash: 'Trash', help: 'Using this Macintosh' };
 const isContent = (id: string): id is ContentId => Object.hasOwn(contentTitles, id);
@@ -32,6 +33,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
   const [menu, setMenu] = useState<MenuName | null>(null);
   const [view, setView] = useState<'icons' | 'list'>('icons');
   const [announcement, setAnnouncement] = useState('');
+  const music = useSiteMusic();
   const menuId = `finder-menu-${useId().replaceAll(':', '')}`;
   const activeId = windows.order.at(-1);
 
@@ -89,14 +91,17 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
       { label: 'by Date' }, { label: 'by Size' },
     ],
     Special: [
-      { label: 'Clean Up' },
+      { label: music.label, action: music.toggle, music: true },
+      { label: 'Music credits…', href: import.meta.env.BASE_URL + 'audio/credits.html' },
+      ...(music.state === 'error' ? [{ label: 'Music unavailable.' }] : []),
+      { label: 'Clean Up', divider: true },
       { label: 'Empty Trash' }, { label: 'Restart', divider: true }, { label: 'Shut Down' },
     ],
   };
 
   function focusMenuEntry(last = false) {
     requestAnimationFrame(() => {
-      const buttons = menuPanel.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      const buttons = menuPanel.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
       const target = last ? buttons?.[buttons.length - 1] : buttons?.[0];
       target?.focus();
     });
@@ -118,11 +123,13 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
       if (!inPanel) { setMenu(name); focusMenuEntry(event.key === 'ArrowUp' || event.key === 'End'); return; }
-      const buttons = [...(menuPanel.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? [])];
-      const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      const buttons = [...(menuPanel.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]') ?? [])];
+      const index = buttons.indexOf(document.activeElement as HTMLElement);
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1
         : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
       buttons[next]?.focus();
+    } else if (event.key === ' ' && (event.target as HTMLElement).tagName === 'A') {
+      event.preventDefault(); (event.target as HTMLAnchorElement).click();
     } else if (event.key === 'Tab') setMenu(null);
   }
 
@@ -208,9 +215,17 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
         </button>
         {menu === name && <div className="finder-menu-panel" id={menuId} role="menu" aria-label={`${name} menu`} ref={menuPanel}
           onKeyDown={event => menuKey(event, name, true)}>
-          {entries[name].map(entry => <button key={entry.label} type="button" role={entry.checked === undefined ? 'menuitem' : 'menuitemradio'}
+          {entries[name].map(entry => entry.href ? <a key={entry.label} role="menuitem" className="finder-menu-entry"
+            href={entry.href} target="_blank" rel="noopener noreferrer" onClick={() => {
+              setMenu(null); menuBar.current?.querySelector<HTMLButtonElement>(`[data-menu="${name}"]`)?.focus({ preventScroll: true });
+            }}><span className="finder-menu-check" aria-hidden="true"/><span>{entry.label}</span></a>
+            : <button key={entry.music ? 'site-music' : entry.label} type="button" role={entry.checked === undefined ? 'menuitem' : 'menuitemradio'}
+            data-testid={entry.music ? 'music-toggle' : undefined} data-music-state={entry.music ? music.state : undefined}
             aria-checked={entry.checked} disabled={!entry.action} className={`finder-menu-entry${entry.divider ? ' has-divider' : ''}`}
-            onClick={() => { entry.action?.(); setMenu(null); }}>
+            onClick={() => {
+              entry.action?.(); setMenu(null);
+              if (entry.music) menuBar.current?.querySelector<HTMLButtonElement>(`[data-menu="${name}"]`)?.focus({ preventScroll: true });
+            }}>
             <span className="finder-menu-check" aria-hidden="true">{entry.checked ? '✓' : ''}</span>
             <span>{entry.label}</span><span className="finder-menu-shortcut" aria-hidden="true">{entry.shortcut}</span>
           </button>)}
@@ -258,5 +273,8 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
       </section>;
     })}
     <div className="finder-announcement" role="status" aria-live="polite">{announcement}</div>
+    <div className="finder-announcement" data-testid="music-announcement" role="status" aria-live="polite" aria-atomic="true">{music.announcement}</div>
+    <audio ref={music.audio} data-testid="site-music" data-state={music.state} preload="none" loop hidden aria-hidden="true"
+      onPlaying={music.playing} onPause={music.paused} onWaiting={music.waiting} onError={music.fail}/>
   </div>;
 }
