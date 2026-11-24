@@ -3,7 +3,7 @@ import type { ContentId } from '../content/siteContent';
 import { PixelIcon } from '../finder/PixelIcon';
 import './content.css';
 
-type Props = { id: ContentId; onOpen: (id: ContentId) => void };
+type Props = { id: Exclude<ContentId, 'photography'>; onOpen: (id: ContentId) => void };
 
 export function PersonalContent({ id, onOpen }: Props) {
   if (id === 'about') {
@@ -32,18 +32,6 @@ export function PersonalContent({ id, onOpen }: Props) {
         <PixelIcon kind="folder" />
         <p>This folder is empty.</p>
       </section>
-    );
-  }
-
-  if (id === 'photography') {
-    return (
-      <article className="personal-content">
-        <p className="personal-content__count">0 photos</p>
-        <p>{siteContent.interests}</p>
-        <button className="personal-content__button" type="button" onClick={() => onOpen('notes')}>
-          Desk Notes…
-        </button>
-      </article>
     );
   }
 

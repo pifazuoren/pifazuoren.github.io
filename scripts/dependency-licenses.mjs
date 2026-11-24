@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const lock = JSON.parse(await readFile(join(root, 'package-lock.json'), 'utf8'));
 const project = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-const requiredRuntimeNames = ['react', 'react-dom', 'scheduler'];
+const requiredRuntimeNames = ['react', 'react-dom', 'scheduler', 'yet-another-react-lightbox'];
 const reportPath = join(root, 'docs/audit/dependency-licenses.md');
 const runtimePath = join(root, 'public/licenses/runtime.txt');
 const missing = [];
@@ -110,7 +110,7 @@ const runtimeLines = [
   'THIRD-PARTY RUNTIME LICENSES',
   '',
   'This file accompanies the Macintosh 128K personal-site build.',
-  'It contains the complete installed license and notice files for the React runtime dependencies.',
+  'It contains the complete installed license and notice files for the browser runtime dependencies.',
   'Copyright statements below are copied verbatim from those files, not supplied or inferred by this project.',
   '',
 ];
@@ -140,7 +140,7 @@ const report = [
   '',
   '## Distributed production notices',
   '',
-  '`public/licenses/runtime.txt` contains full installed LICENSE/NOTICE text for `react`, `react-dom`, and `scheduler`, including their original copyright lines.',
+  '`public/licenses/runtime.txt` contains full installed LICENSE/NOTICE text for `react`, `react-dom`, `scheduler`, and `yet-another-react-lightbox`, including their original copyright lines.',
   'Vite copies this file unchanged to `dist/licenses/runtime.txt`; retain it when publishing the build. Development/build dependencies are documented below and are not imported as browser runtime libraries by this project.',
   '',
   '## Complete locked dependency inventory',
@@ -163,7 +163,7 @@ for (const pkg of packages) {
 }
 report.push('', '## Audit limits and failures', '');
 if (missing.length) report.push(...missing.map((failure) => `- **MISSING / MISMATCH:** ${failure}`));
-else report.push('- All three required runtime packages have complete license files; installed package versions match the lockfile.');
+else report.push('- All required runtime packages have complete license files; installed package versions match the lockfile.');
 report.push(
   '- Source artwork, historical photographs, Apple marks, legacy fonts, and original site assets are outside this npm inventory; see the separate visual/source notices and legacy audit.',
   '- Only top-level license/notice documents in each installed package are inventoried; no missing declaration is filled by assuming MIT or another license.',

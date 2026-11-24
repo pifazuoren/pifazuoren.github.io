@@ -1,0 +1,1355 @@
+{
+  "capturedAt": "2026-11-24T13:54:17.296Z",
+  "command": "node scripts/film-qa.mjs",
+  "productionURL": "http://127.0.0.1:4173",
+  "demoURL": "http://127.0.0.1:4174",
+  "productionDir": "/Users/pifazuoren/Desktop/life/macintosh-128k-redesign/dist",
+  "demoDir": "/Users/pifazuoren/Desktop/life/macintosh-128k-redesign/dist-film-demo",
+  "status": "passed",
+  "browser": "158.0.8127.37",
+  "checks": [
+    {
+      "ids": [
+        "D05",
+        "D07"
+      ],
+      "name": "Production and demo build artifacts remain separate",
+      "status": "passed",
+      "evidence": {
+        "productionRolls": 0,
+        "demoRolls": [
+          {
+            "id": "tide-studies",
+            "photos": 12
+          },
+          {
+            "id": "single-study",
+            "photos": 1
+          }
+        ],
+        "productionFiles": 44
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-1440-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6640625,
+        "scaleY": 0.6640625,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-1440-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6640625,
+        "scaleY": 0.6640625,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-1440-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 1.402191400527954,
+        "scaleY": 1.4021913405747441,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-1440-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 1.402191400527954,
+        "scaleY": 1.4021913405747441,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up",
+        "firstImageVisibleHeight": 78.50079345703125
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-1440-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 2,
+        "scaleY": 2,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-1440-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 2,
+        "scaleY": 2,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus",
+        "firstImageVisibleHeight": 111.96875
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-390-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.4520566463470459,
+        "scaleY": 0.45205670630025585,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-390-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.4520566463470459,
+        "scaleY": 0.45205670630025585,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-390-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6872870922088623,
+        "scaleY": 0.6872870908146016,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-390-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.6872870922088623,
+        "scaleY": 0.6872870908146016,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up",
+        "firstImageVisibleHeight": 42.482940673828125
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-390-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.71484375,
+        "scaleY": 0.71484375,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-390-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.71484375,
+        "scaleY": 0.71484375,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus",
+        "firstImageVisibleHeight": 42.26513671875
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-320-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.3626718819141388,
+        "scaleY": 0.3626718799970303,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-320-overview",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.3626718819141388,
+        "scaleY": 0.3626718799970303,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "overview"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-320-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.5639042854309082,
+        "scaleY": 0.5639043439898574,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-320-close-up",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.5639042854309082,
+        "scaleY": 0.5639043439898574,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "close-up",
+        "firstImageVisibleHeight": 43.473480224609375
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "production-320-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.578125,
+        "scaleY": 0.578125,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus"
+      }
+    },
+    {
+      "ids": [
+        "A10",
+        "LAYOUT"
+      ],
+      "name": "demo-320-focus",
+      "status": "passed",
+      "evidence": {
+        "viewport": {
+          "width": 320,
+          "height": 640
+        },
+        "logical": {
+          "width": 512,
+          "height": 342
+        },
+        "scaleX": 0.578125,
+        "scaleY": 0.578125,
+        "documentOverflow": 0,
+        "overflow": 0,
+        "cutControls": [],
+        "mode": "focus",
+        "firstImageVisibleHeight": 43.359375
+      }
+    },
+    {
+      "ids": [
+        "A01"
+      ],
+      "name": "Finder Photography entry opens catalog, roll, and original color photo",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A02",
+        "A04"
+      ],
+      "name": "Middle-index origin survives multiple next photos and Escape",
+      "status": "passed",
+      "evidence": {
+        "top": 180,
+        "maximum": 256
+      }
+    },
+    {
+      "ids": [
+        "A03"
+      ],
+      "name": "First, last, and single-photo boundaries do not wrap",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A05",
+        "REGRESSION"
+      ],
+      "name": "Closed viewer releases Finder menus and other-window keyboard movement",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A07"
+      ],
+      "name": "Window drag stays distinct from index/photo interaction",
+      "status": "passed",
+      "evidence": {
+        "before": {
+          "x": 50,
+          "y": 58
+        },
+        "moved": {
+          "x": 56,
+          "y": 62
+        }
+      }
+    },
+    {
+      "ids": [
+        "A08",
+        "A09"
+      ],
+      "name": "Landscape, portrait, panorama, and long captions retain composition and color",
+      "status": "passed",
+      "evidence": {
+        "photos": [
+          {
+            "id": "channel-light",
+            "src": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+            "alt": "A banded lighthouse rises above a rocky headland.",
+            "width": 1600,
+            "height": 1067,
+            "bounds": {
+              "x": 240.140625,
+              "y": 84,
+              "width": 959.6875,
+              "height": 640
+            },
+            "objectFit": "contain",
+            "ancestors": [
+              {
+                "tag": "IMG",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "BODY",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "HTML",
+                "filter": "none",
+                "backdropFilter": "none"
+              }
+            ],
+            "insideCRT": false,
+            "pixelDimensions": {
+              "width": 1600,
+              "height": 1067
+            }
+          },
+          {
+            "id": "outer-buoy",
+            "src": "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+            "alt": "A red navigation buoy floats in an open channel.",
+            "width": 427,
+            "height": 640,
+            "bounds": {
+              "x": 506.484375,
+              "y": 84,
+              "width": 427,
+              "height": 640
+            },
+            "objectFit": "contain",
+            "ancestors": [
+              {
+                "tag": "IMG",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "BODY",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "HTML",
+                "filter": "none",
+                "backdropFilter": "none"
+              }
+            ],
+            "insideCRT": false,
+            "pixelDimensions": {
+              "width": 427,
+              "height": 640
+            }
+          },
+          {
+            "id": "across-the-inlet",
+            "src": "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-color-1600x533.webp",
+            "alt": "Two triangular sails cross the mouth of an inlet.",
+            "width": 1600,
+            "height": 533,
+            "bounds": {
+              "x": 15.984375,
+              "y": 169.484375,
+              "width": 1408.015625,
+              "height": 469.03125
+            },
+            "objectFit": "contain",
+            "ancestors": [
+              {
+                "tag": "IMG",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "DIV",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "BODY",
+                "filter": "none",
+                "backdropFilter": "none"
+              },
+              {
+                "tag": "HTML",
+                "filter": "none",
+                "backdropFilter": "none"
+              }
+            ],
+            "insideCRT": false,
+            "pixelDimensions": {
+              "width": 1600,
+              "height": 533
+            }
+          }
+        ],
+        "pixelEvidence": [
+          {
+            "path": "film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+            "binary": true,
+            "hasColor": false,
+            "levels": 2
+          },
+          {
+            "path": "film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+            "binary": false,
+            "hasColor": true,
+            "levels": 244
+          }
+        ]
+      }
+    },
+    {
+      "ids": [
+        "A06"
+      ],
+      "name": "Owner close and mode changes dispose viewer, listeners, and scroll locks",
+      "status": "passed",
+      "evidence": {
+        "trigger": "DOM click on existing inert background controls for external lifecycle coverage"
+      }
+    },
+    {
+      "ids": [
+        "A07"
+      ],
+      "name": "Trusted touch swipe and zoom/pan target the color photo",
+      "status": "passed",
+      "evidence": {
+        "before": {
+          "x": 15.984375,
+          "y": 107.703125,
+          "width": 358.015625,
+          "height": 536.59375
+        },
+        "zoomed": {
+          "x": -163.0234375,
+          "y": -160.84375,
+          "width": 716.03125,
+          "height": 1073.6875
+        },
+        "panned": {
+          "x": -73.0234375,
+          "y": -130.84375,
+          "width": 716.03125,
+          "height": 1073.6875
+        }
+      }
+    },
+    {
+      "ids": [
+        "A07",
+        "A09"
+      ],
+      "name": "A long caption scrolls independently and resets on navigation",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A02",
+        "A06"
+      ],
+      "name": "Reopening Photography reconciles a withdrawn roll with the refreshed catalog",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A10"
+      ],
+      "name": "Failed thumbnail retains a labeled entry and opens its color photo",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A10"
+      ],
+      "name": "Failed color image offers Retry and an always-available Close",
+      "status": "passed"
+    },
+    {
+      "ids": [
+        "A10"
+      ],
+      "name": "Manifest failure recovers through Retry archive to the truthful empty state",
+      "status": "passed"
+    }
+  ],
+  "screenshots": [
+    "production-1440-overview.png",
+    "demo-1440-overview.png",
+    "demo-1440-close-up.png",
+    "catalog-1440.png",
+    "demo-1440-focus.png",
+    "viewer-1440.png",
+    "production-390-overview.png",
+    "demo-390-overview.png",
+    "demo-390-close-up.png",
+    "demo-390-focus.png",
+    "viewer-390.png",
+    "production-320-overview.png",
+    "demo-320-overview.png",
+    "demo-320-close-up.png",
+    "demo-320-focus.png",
+    "viewer-320.png",
+    "contact-sheet-midroll.png",
+    "orientation-channel-light.png",
+    "orientation-outer-buoy.png",
+    "orientation-across-the-inlet.png",
+    "mobile-zoom-pan.png",
+    "thumbnail-failure-390.png",
+    "color-failure-390.png",
+    "catalog-failure-320.png"
+  ],
+  "network": [
+    {
+      "name": "production-1440-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-1440-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png"
+      ]
+    },
+    {
+      "name": "production-1440-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-1440-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png"
+      ]
+    },
+    {
+      "name": "production-1440-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-1440-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "production-390-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-390-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png"
+      ]
+    },
+    {
+      "name": "production-390-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-390-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png"
+      ]
+    },
+    {
+      "name": "production-390-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-390-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "production-320-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-320-overview",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png"
+      ]
+    },
+    {
+      "name": "production-320-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-320-close-up",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png"
+      ]
+    },
+    {
+      "name": "production-320-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    },
+    {
+      "name": "demo-320-focus",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp"
+      ]
+    },
+    {
+      "name": "desktop-core",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-color-1600x533.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-color-1600x800.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-color-1600x667.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-color-640x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-color-1600x1138.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-color-480x640.webp",
+        "http://127.0.0.1:4174/legacy/TouXiang.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-color-640x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-1600x1067.webp"
+      ]
+    },
+    {
+      "name": "mobile-gestures",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-color-640x213.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-1067x1600.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-color-1600x533.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-color-640x640.webp"
+      ]
+    },
+    {
+      "name": "caption-scroll",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-color-640x213.webp"
+      ]
+    },
+    {
+      "name": "withdrawn-roll",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [
+        {
+          "url": "http://127.0.0.1:4174/film/catalog.json",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png"
+      ]
+    },
+    {
+      "name": "image-failures",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+          "reason": "net::ERR_FAILED"
+        },
+        {
+          "url": "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/hardware/macintosh-128k.svg",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/single-study/harbor-mouth/84b3db54d2e8fea2bb70-mono-192x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/across-the-inlet/123e9d8ad6909d1d228b-mono-256x85.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/pilings/b87cf2202f7d7d0fd1e2-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/inner-light/73d622043c190ea4eec0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/windward/da26deb6fd8f8f873b60-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/west-channel/81acd343ea77136276b3-mono-256x128.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/short-pier/a3618d3b98eca65f59b0-mono-171x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/last-light/31bacd03300fa4dfeab8-mono-256x107.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/lee-shore/e7bfbe3361ede85f42f1-mono-256x256.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/tideline/808988f908cbc31618de-mono-256x182.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/red-marker/b6001d6601ec2b1e2030-mono-256x171.png",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/outer-buoy/82f926bf83cda749e31a-color-427x640.webp",
+        "http://127.0.0.1:4174/film/generated/tide-studies/channel-light/7c61117c32236a79efa1-color-640x427.webp?retry=1"
+      ]
+    },
+    {
+      "name": "catalog-failure",
+      "errors": [],
+      "failed": [],
+      "deliberateFailures": [
+        {
+          "url": "http://127.0.0.1:4173/film/catalog.json",
+          "reason": "net::ERR_FAILED"
+        }
+      ],
+      "ignoredCancellations": [],
+      "imageRequests": [
+        "http://127.0.0.1:4173/hardware/macintosh-128k.svg"
+      ]
+    }
+  ],
+  "limitations": [
+    "Demo images are explicitly labeled illustrations, not the user’s scans. Real scan color and photographic quality await user-supplied originals.",
+    "Lifecycle teardown uses DOM clicks on existing background controls while inert, explicitly exercising external state changes rather than claiming an available user interaction."
+  ],
+  "coveredAcceptance": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "D05",
+    "D07",
+    "LAYOUT",
+    "REGRESSION"
+  ],
+  "unexecutedAcceptance": []
+}

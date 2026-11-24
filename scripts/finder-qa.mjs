@@ -7,9 +7,10 @@
 import { chromium } from 'playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
-const out = fileURLToPath(new URL('../docs/qa/finder/', import.meta.url));
+const out = process.env.FINDER_QA_OUT || fileURLToPath(new URL('../docs/qa/finder/', import.meta.url));
 const baseURL = process.env.QA_URL || 'http://127.0.0.1:4173';
 const executablePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const report = { capturedAt: new Date().toISOString(), timezone: 'Asia/Shanghai', baseURL, status: 'running', browser: '', viewports: [], zoomScenarios: [], checks: [] };
@@ -178,7 +179,7 @@ async function assertReturnedToFullMachine(page, originalMetrics, desktopHandle)
 
 async function save(page, filename) {
   await settle(page);
-  await page.screenshot({ path: `${out}${filename}`, fullPage: false, scale: 'css' });
+  await page.screenshot({ path: join(out, filename), fullPage: false, scale: 'css' });
 }
 
 async function openMenu(page, name) {
@@ -675,12 +676,12 @@ try {
   report.status = 'failed';
   report.failure = { message: error.message, stack: error.stack };
   if (currentPage && !currentPage.isClosed()) {
-    await currentPage.screenshot({ path: `${out}failure.png`, fullPage: false, scale: 'css' }).catch(() => {});
+    await currentPage.screenshot({ path: join(out, 'failure.png'), fullPage: false, scale: 'css' }).catch(() => {});
   }
   process.exitCode = 1;
   console.error(error);
 } finally {
-  await writeFile(`${out}browser-report.json`, JSON.stringify(report, null, 2) + '\n');
+  await writeFile(join(out, 'browser-report.json'), JSON.stringify(report, null, 2) + '\n');
   await browser.close();
-  console.log(`Finder QA ${report.status}: ${out}browser-report.json`);
+  console.log(`Finder QA ${report.status}: ${join(out, 'browser-report.json')}`);
 }

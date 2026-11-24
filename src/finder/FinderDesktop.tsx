@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { PersonalContent } from '../apps/PersonalContent';
 import { contentItems, contentTitles } from '../content/siteContent';
@@ -7,6 +7,8 @@ import { PixelIcon } from './PixelIcon';
 import { DESKTOP_WIDTH, initialWindowState, windowReducer } from './windowState';
 import type { WindowFrame } from './windowState';
 import './finder.css';
+
+const FilmArchive = lazy(() => import('../film/FilmArchive').then(module => ({ default: module.FilmArchive })));
 
 const menuNames = ['Apple', 'File', 'Edit', 'View', 'Special'] as const;
 type MenuName = typeof menuNames[number];
@@ -18,7 +20,7 @@ const validId = (id: string) => isContent(id) || Object.hasOwn(extraTitles, id);
 const titleFor = (id: string) => isContent(id) ? contentTitles[id] : extraTitles[id] ?? id;
 
 /** A single persistent 512×342 DOM desktop. The hardware/focus host owns scaling. */
-export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: string[]; onOpenDisk?: () => void }) {
+export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overview' }: { initialOpen?: string[]; onOpenDisk?: () => void; viewKey?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const menuBar = useRef<HTMLDivElement>(null);
   const menuPanel = useRef<HTMLDivElement>(null);
@@ -247,7 +249,11 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk }: { initialOpen?: 
               <dt>触屏</dt><dd>轻点图标即可打开。可在机身外放大屏幕后阅读与操作。</dd>
               <dt>键盘</dt><dd>Tab 切换控件，Enter 打开图标。标题栏聚焦后使用方向键移动窗口。菜单支持方向键，Esc 收起菜单。</dd></dl>
             <p>这是以 1984 System 1 为视觉参考的新网页。灰色菜单项当前不可用。</p></div>
-          : isContent(frame.id) ? <PersonalContent id={frame.id} onOpen={openWindow}/> : null}
+          : !isContent(frame.id) ? null
+          : frame.id === 'photography' ? <Suspense fallback={<p role="status">Opening Film Archive…</p>}>
+              <FilmArchive open={frame.open} viewKey={viewKey}/>
+            </Suspense>
+          : <PersonalContent id={frame.id} onOpen={openWindow}/>}
         </div>
       </section>;
     })}

@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "rolls": [
+    {
+      "id": "tide-studies",
+      "title": "Tide studies",
+      "publication": "published",
+      "provenance": "demo-illustration",
+      "photos": [
+        {
+          "id": "channel-light",
+          "order": 10,
+          "frameNo": "01",
+          "title": "Channel light",
+          "alt": "A banded lighthouse rises above a rocky headland.",
+          "file": "scans/tide-studies/channel-light.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "lighthouse",
+            "width": 2460,
+            "height": 1640,
+            "variation": 0
+          }
+        },
+        {
+          "id": "outer-buoy",
+          "order": 20,
+          "frameNo": "03",
+          "title": "Outer buoy",
+          "alt": "A red navigation buoy floats in an open channel.",
+          "file": "scans/tide-studies/outer-buoy.png",
+          "caption": "The upright marker breaks the horizontal bands of sea and sky. The narrow composition leaves open water around the buoy and a few small strokes along the surface. This print is one of several variations on the same four coastal shapes.",
+          "publication": "published",
+          "illustration": {
+            "subject": "buoy",
+            "width": 1280,
+            "height": 1920,
+            "variation": 1
+          }
+        },
+        {
+          "id": "across-the-inlet",
+          "order": 30,
+          "frameNo": "04",
+          "title": "Across the inlet",
+          "alt": "Two triangular sails cross the mouth of an inlet.",
+          "file": "scans/tide-studies/across-the-inlet.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "sails",
+            "width": 2640,
+            "height": 880,
+            "variation": 2
+          }
+        },
+        {
+          "id": "pilings",
+          "order": 40,
+          "frameNo": "07",
+          "title": "Pilings at low tide",
+          "alt": "A row of weathered pilings follows the shoreline.",
+          "file": "scans/tide-studies/pilings.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "pilings",
+            "width": 1440,
+            "height": 1440,
+            "variation": 3
+          }
+        },
+        {
+          "id": "inner-light",
+          "order": 50,
+          "frameNo": "08",
+          "title": "Inner light",
+          "alt": "A banded lighthouse rises above a rocky headland.",
+          "file": "scans/tide-studies/inner-light.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "lighthouse",
+            "width": 1200,
+            "height": 1800,
+            "variation": 4
+          }
+        },
+        {
+          "id": "windward",
+          "order": 60,
+          "frameNo": "12A",
+          "title": "Windward",
+          "alt": "Two triangular sails cross the mouth of an inlet.",
+          "file": "scans/tide-studies/windward.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "sails",
+            "width": 1800,
+            "height": 1200,
+            "variation": 5
+          }
+        },
+        {
+          "id": "west-channel",
+          "order": 70,
+          "title": "West channel",
+          "alt": "A red navigation buoy floats in an open channel.",
+          "file": "scans/tide-studies/west-channel.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "buoy",
+            "width": 2040,
+            "height": 1020,
+            "variation": 6
+          }
+        },
+        {
+          "id": "short-pier",
+          "order": 80,
+          "frameNo": "15",
+          "title": "Short pier",
+          "alt": "A row of weathered pilings follows the shoreline.",
+          "file": "scans/tide-studies/short-pier.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "pilings",
+            "width": 1280,
+            "height": 1920,
+            "variation": 7
+          }
+        },
+        {
+          "id": "last-light",
+          "order": 90,
+          "frameNo": "19",
+          "title": "Last light",
+          "alt": "A banded lighthouse rises above a rocky headland.",
+          "file": "scans/tide-studies/last-light.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "lighthouse",
+            "width": 2400,
+            "height": 1000,
+            "variation": 8
+          }
+        },
+        {
+          "id": "lee-shore",
+          "order": 100,
+          "frameNo": "21",
+          "title": "Lee shore",
+          "alt": "Two triangular sails cross the mouth of an inlet.",
+          "file": "scans/tide-studies/lee-shore.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "sails",
+            "width": 1440,
+            "height": 1440,
+            "variation": 9
+          }
+        },
+        {
+          "id": "tideline",
+          "order": 110,
+          "frameNo": "26",
+          "title": "Tideline",
+          "alt": "A row of weathered pilings follows the shoreline.",
+          "file": "scans/tide-studies/tideline.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "pilings",
+            "width": 1800,
+            "height": 1280,
+            "variation": 10
+          }
+        },
+        {
+          "id": "red-marker",
+          "order": 120,
+          "frameNo": "31",
+          "title": "Red marker",
+          "alt": "A red navigation buoy floats in an open channel.",
+          "file": "scans/tide-studies/red-marker.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "buoy",
+            "width": 1920,
+            "height": 1280,
+            "variation": 11
+          }
+        }
+      ],
+      "coverPhotoId": "channel-light",
+      "note": "A sequence of original coastal illustrations. Four shapes recur throughout the series: a lighthouse, a channel buoy, two sails, and a row of pilings. Follow the silhouettes across the contact sheet to see how they read in a narrow portrait and a wide panorama. The open sea and sky leave room to compare the black-and-white dots with each print’s flat colors."
+    },
+    {
+      "id": "single-study",
+      "title": "A sail in the inlet",
+      "publication": "published",
+      "provenance": "demo-illustration",
+      "photos": [
+        {
+          "id": "harbor-mouth",
+          "order": 10,
+          "title": "Harbor mouth",
+          "alt": "Two triangular sails cross the mouth of an inlet.",
+          "file": "scans/single-study/harbor-mouth.png",
+          "publication": "published",
+          "illustration": {
+            "subject": "sails",
+            "width": 1500,
+            "height": 2000,
+            "variation": 3
+          }
+        }
+      ]
+    }
+  ]
+}

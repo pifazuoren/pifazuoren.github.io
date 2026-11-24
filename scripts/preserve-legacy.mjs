@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const output = process.argv.includes('--demo') ? 'dist-film-demo' : 'dist';
 const inventory = JSON.parse(await readFile(join(root, 'docs/audit/legacy-inventory.json'), 'utf8'));
 const unchangedRoutes = inventory.files.filter(({ path }) => path !== 'index.html' && path !== 'README.md');
 
@@ -15,10 +16,10 @@ for (const file of unchangedRoutes) {
   if (hash !== file.sha256) {
     throw new Error(`Preserved source changed unexpectedly: ${file.path}`);
   }
-  const destination = join(root, 'dist', file.path);
+  const destination = join(root, output, file.path);
   await mkdir(dirname(destination), { recursive: true });
   await copyFile(source, destination);
 }
 
-await copyFile(join(root, 'THIRD_PARTY_NOTICES.md'), join(root, 'dist/THIRD_PARTY_NOTICES.md'));
-console.log(`Preserved ${unchangedRoutes.length} original blog/image URLs in dist; original homepage remains at /legacy/.`);
+await copyFile(join(root, 'THIRD_PARTY_NOTICES.md'), join(root, output, 'THIRD_PARTY_NOTICES.md'));
+console.log(`Preserved ${unchangedRoutes.length} original blog/image URLs in ${output}; original homepage remains at /legacy/.`);

@@ -94,7 +94,7 @@ export default function App() {
       </button>
       {closeUp && <button className="screen-control camera-return" type="button" aria-label="返回机身" title="返回机身 · Esc" onClick={returnToMachine}><ReturnIcon/></button>}
       <MacintoshHardware ref={machine} view={view}>
-        <FinderDesktop initialOpen={initialOpen} onOpenDisk={() => { if (view === 'overview') changeView('close-up'); }}/>
+        <FinderDesktop viewKey={view} initialOpen={initialOpen} onOpenDisk={() => { if (view === 'overview') changeView('close-up'); }}/>
       </MacintoshHardware>
     </div>
   </main>;

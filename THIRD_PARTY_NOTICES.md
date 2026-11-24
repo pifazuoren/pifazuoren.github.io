@@ -44,3 +44,9 @@ Complete runtime license/copyright text is distributed in `public/licenses/runti
 The user accepted the hardware on 2026-11-17 and authorized continuation. `src/finder/` is a new DOM implementation, not an emulator or an import of GE97/system1.css. `PixelIcon.tsx` contains independently drawn 32×32 monochrome geometric disk/folder/document/trash/apple icons. Apple logo/trademark rights remain with Apple Inc.; no affiliation is implied. The interface uses locally installed system fonts; no original Chicago font, Apple ROM, system executable, third-party icon pack, or GE97 artwork is distributed.
 
 Personal text, original image files and linked blog pages come from the audited user-provided website. Empty projects/photos collections remain empty. Original content is retained under `public/legacy` and remains subject to its original rights.
+
+## Film Archive
+
+The photo viewer uses Yet Another React Lightbox 3.33.1 and its Zoom plugin (MIT). Its full installed license accompanies both builds in `/licenses/runtime.txt`. Local conversion uses sharp 0.34.5 (Apache-2.0) and image-q 4.0.0 (MIT); the dependency inventory records their transitive packages and licenses. These image tools run in Node.
+
+The tide studies in `dev/film-source/` are original geometric illustrations drawn for development, using no photographic material. They are built only for the isolated local demo. Personal film rolls are published from user-supplied scans selected in the private source manifest.

@@ -4,3 +4,8 @@ dist/
 .DS_Store
 .vite/
 .pages-tools/
+private-film/
+.cache/film/
+dev/film-source/scans/
+dev/film-public/
+dist-film-demo/
