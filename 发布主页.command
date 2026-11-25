@@ -11,10 +11,27 @@ revision=$(git rev-parse HEAD)
 printf '准备将以下本地提交发布到 %s\n' "$site"
 git log -1 --format='%h %s' "$revision"
 
-# Some Mac login shells inherit a loopback proxy after the proxy app has quit.
-if ! curl -fsSI --max-time 5 https://github.com/ >/dev/null 2>&1; then
-  if curl --noproxy '*' -fsSI --max-time 8 https://github.com/ >/dev/null 2>&1; then
-    unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+# curl/Git and gh give different precedence to upper- and lowercase proxy variables.
+export https_proxy="${HTTPS_PROXY:-${https_proxy:-${ALL_PROXY:-${all_proxy:-}}}}"
+export HTTPS_PROXY="$https_proxy"
+export no_proxy="${NO_PROXY:-${no_proxy:-}}"
+export NO_PROXY="$no_proxy"
+
+github_reachable() {
+  local host
+  for host in github.com api.github.com; do
+    curl -q -fsSI --connect-timeout 5 --max-time 10 "$@" "https://$host/" >/dev/null 2>&1 || return 1
+  done
+}
+
+if ! github_reachable; then
+  if [[ -n "$https_proxy" ]] && github_reachable --noproxy '*' --retry 1; then
+    export no_proxy="${no_proxy:+$no_proxy,}github.com,api.github.com"
+    export NO_PROXY="$no_proxy"
+    echo '当前代理无法访问 GitHub，本次发布将直连 GitHub。'
+  else
+    echo '当前网络无法连接 GitHub。请检查网络，或启动平时使用的代理，再双击发布主页。' >&2
+    exit 1
   fi
 fi
 
@@ -22,9 +39,17 @@ if ! command -v gh >/dev/null; then
   echo '首次使用，正在通过 Homebrew 安装 GitHub CLI…'
   HOMEBREW_NO_AUTO_UPDATE=1 brew install gh
 fi
-if ! gh auth status --hostname github.com >/dev/null 2>&1; then
-  echo '请在浏览器中授权拥有此仓库的 GitHub 账号。'
-  gh auth login --hostname github.com --web --git-protocol https --scopes workflow
+if ! auth_error=$(gh api --hostname github.com user --silent 2>&1); then
+  case "$auth_error" in
+    *'HTTP 401'*|*'gh auth login'*)
+      echo '请在浏览器中授权拥有此仓库的 GitHub 账号。'
+      gh auth login --hostname github.com --web --git-protocol https --scopes workflow
+      ;;
+    *)
+      echo "无法验证 GitHub 登录状态：$auth_error" >&2
+      exit 1
+      ;;
+  esac
 fi
 
 # Use this login for this repository operation, including on Macs with an expired Keychain login.
