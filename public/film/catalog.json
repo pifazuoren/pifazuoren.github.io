@@ -1,4 +1,1502 @@
 {
   "schemaVersion": 1,
-  "rolls": []
+  "rolls": [
+    {
+      "id": "yunnan-1103-5294",
+      "title": "云南 · 1103",
+      "archiveNo": "001",
+      "provenance": "user-film",
+      "places": [
+        "云南"
+      ],
+      "film": {
+        "stock": "5294"
+      },
+      "coverPhotoId": "yunnan-1103-5294-0038",
+      "photos": [
+        {
+          "id": "yunnan-1103-5294-0038",
+          "scanNo": "0038",
+          "order": 38,
+          "alt": "Jagged mountain peaks seen through a wooden window, with an orange glow along the lower edge.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0038/5fe4f1383420a3af7a3f-color-498x640.webp",
+            "width": 498,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0038/5fe4f1383420a3af7a3f-mono-100x128.png",
+            "width": 100,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0038/5fe4f1383420a3af7a3f-color-1244x1600.webp",
+            "width": 1244,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0038/5fe4f1383420a3af7a3f-color-498x640.webp",
+              "width": 498,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0038/5fe4f1383420a3af7a3f-color-1244x1600.webp",
+              "width": 1244,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0038/5fe4f1383420a3af7a3f-color-1866x2400.webp",
+              "width": 1866,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0039",
+          "scanNo": "0039",
+          "order": 39,
+          "alt": "A wooden window frames a steep mountain ridge beneath a clear blue sky.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0039/d92bed7640018760ff61-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0039/d92bed7640018760ff61-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0039/d92bed7640018760ff61-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0039/d92bed7640018760ff61-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0039/d92bed7640018760ff61-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0039/d92bed7640018760ff61-color-1645x2400.webp",
+              "width": 1645,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0040",
+          "scanNo": "0040",
+          "order": 40,
+          "alt": "Sunlight falls across a jagged rocky ridge above steep green slopes.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0040/e8c917853cac30003f4b-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0040/e8c917853cac30003f4b-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0040/e8c917853cac30003f4b-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0040/e8c917853cac30003f4b-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0040/e8c917853cac30003f4b-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0040/e8c917853cac30003f4b-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0041",
+          "scanNo": "0041",
+          "order": 41,
+          "alt": "A pale river winds through a deep gorge below green mountain slopes.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0041/02cf6691fb6d818af0ce-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0041/02cf6691fb6d818af0ce-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0041/02cf6691fb6d818af0ce-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0041/02cf6691fb6d818af0ce-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0041/02cf6691fb6d818af0ce-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0041/02cf6691fb6d818af0ce-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0042",
+          "scanNo": "0042",
+          "order": 42,
+          "alt": "Jagged ridges rise behind a shadowed green hillside under wisps of cloud.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0042/1ef7747ed14bc42d6bf6-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0042/1ef7747ed14bc42d6bf6-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0042/1ef7747ed14bc42d6bf6-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0042/1ef7747ed14bc42d6bf6-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0042/1ef7747ed14bc42d6bf6-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0042/1ef7747ed14bc42d6bf6-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0043",
+          "scanNo": "0043",
+          "order": 43,
+          "alt": "Rocky, grassy ground overlooks a narrow stretch of river between steep cliffs.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0043/96a87dd12ef151432465-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0043/96a87dd12ef151432465-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0043/96a87dd12ef151432465-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0043/96a87dd12ef151432465-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0043/96a87dd12ef151432465-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0043/96a87dd12ef151432465-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0044",
+          "scanNo": "0044",
+          "order": 44,
+          "alt": "Cables cross a view of a winding river and terraced green slopes in a deep mountain valley.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0044/9e84439917c6219cae11-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0044/9e84439917c6219cae11-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0044/9e84439917c6219cae11-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0044/9e84439917c6219cae11-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0044/9e84439917c6219cae11-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0044/9e84439917c6219cae11-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0045",
+          "scanNo": "0045",
+          "order": 45,
+          "alt": "A pale river curves through a deep valley between dark mountains and green fields.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0045/e81301a0b136a66109f0-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0045/e81301a0b136a66109f0-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0045/e81301a0b136a66109f0-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0045/e81301a0b136a66109f0-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0045/e81301a0b136a66109f0-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0045/e81301a0b136a66109f0-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0046",
+          "scanNo": "0046",
+          "order": 46,
+          "alt": "Sunlight catches a jagged mountain ridge beneath large white clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0046/caa8d05f208146ba6311-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0046/caa8d05f208146ba6311-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0046/caa8d05f208146ba6311-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0046/caa8d05f208146ba6311-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0046/caa8d05f208146ba6311-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0046/caa8d05f208146ba6311-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0047",
+          "scanNo": "0047",
+          "order": 47,
+          "alt": "Green hills and a broad valley floor lie beneath scattered clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0047/fd9d0b22d28619aed655-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0047/fd9d0b22d28619aed655-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0047/fd9d0b22d28619aed655-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0047/fd9d0b22d28619aed655-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0047/fd9d0b22d28619aed655-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0047/fd9d0b22d28619aed655-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0048",
+          "scanNo": "0048",
+          "order": 48,
+          "alt": "Dark mountain slopes frame a distant valley beneath a bright, cloud-filled sky.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0048/189009e63c79ddedc333-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0048/189009e63c79ddedc333-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0048/189009e63c79ddedc333-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0048/189009e63c79ddedc333-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0048/189009e63c79ddedc333-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0048/189009e63c79ddedc333-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0049",
+          "scanNo": "0049",
+          "order": 49,
+          "alt": "Layered mountain ridges stretch beneath a blue sky dotted with small white clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0049/582e6f6d31f9a5bc2df9-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0049/582e6f6d31f9a5bc2df9-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0049/582e6f6d31f9a5bc2df9-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0049/582e6f6d31f9a5bc2df9-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0049/582e6f6d31f9a5bc2df9-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0049/582e6f6d31f9a5bc2df9-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0050",
+          "scanNo": "0050",
+          "order": 50,
+          "alt": "Pink-tinted clouds hang above distant ridges and dark wooded slopes.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0050/97da602e738182888a24-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0050/97da602e738182888a24-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0050/97da602e738182888a24-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0050/97da602e738182888a24-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0050/97da602e738182888a24-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0050/97da602e738182888a24-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0051",
+          "scanNo": "0051",
+          "order": 51,
+          "alt": "A rippled lake sits below forested slopes and a sunlit rocky ridge.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0051/8e0953cde28b6a610f3a-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0051/8e0953cde28b6a610f3a-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0051/8e0953cde28b6a610f3a-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0051/8e0953cde28b6a610f3a-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0051/8e0953cde28b6a610f3a-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0051/8e0953cde28b6a610f3a-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0052",
+          "scanNo": "0052",
+          "order": 52,
+          "alt": "Ripples cover a lake beneath shadowed forest and sunlit mountain slopes.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0052/aa7b05e9f71d86652bc5-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0052/aa7b05e9f71d86652bc5-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0052/aa7b05e9f71d86652bc5-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0052/aa7b05e9f71d86652bc5-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0052/aa7b05e9f71d86652bc5-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0052/aa7b05e9f71d86652bc5-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0053",
+          "scanNo": "0053",
+          "order": 53,
+          "alt": "A pointed rocky peak rises above a dark hillside and rippling lake.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0053/7c9c2c1125dabe2aa00d-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0053/7c9c2c1125dabe2aa00d-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0053/7c9c2c1125dabe2aa00d-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0053/7c9c2c1125dabe2aa00d-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0053/7c9c2c1125dabe2aa00d-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0053/7c9c2c1125dabe2aa00d-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0054",
+          "scanNo": "0054",
+          "order": 54,
+          "alt": "Sunlit mountain peaks overlook a lake bordered by deep green forest.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0054/30d0dd048fbe96d5d7d8-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0054/30d0dd048fbe96d5d7d8-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0054/30d0dd048fbe96d5d7d8-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0054/30d0dd048fbe96d5d7d8-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0054/30d0dd048fbe96d5d7d8-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0054/30d0dd048fbe96d5d7d8-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0055",
+          "scanNo": "0055",
+          "order": 55,
+          "alt": "A grassy shore borders a narrow lake beneath steep, shadowed mountains.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0055/ba18ff62e8275e7eba2f-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0055/ba18ff62e8275e7eba2f-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0055/ba18ff62e8275e7eba2f-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0055/ba18ff62e8275e7eba2f-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0055/ba18ff62e8275e7eba2f-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0055/ba18ff62e8275e7eba2f-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0056",
+          "scanNo": "0056",
+          "order": 56,
+          "alt": "A small stream runs over mossy rocks beneath trees, with a lake visible beyond.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0056/f25c6daf21949d043b9b-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0056/f25c6daf21949d043b9b-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0056/f25c6daf21949d043b9b-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0056/f25c6daf21949d043b9b-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0056/f25c6daf21949d043b9b-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0056/f25c6daf21949d043b9b-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0057",
+          "scanNo": "0057",
+          "order": 57,
+          "alt": "Sunlight falls across moss-covered rocks and slender trees on a forest floor.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0057/217b3bf2f15a95ea7167-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0057/217b3bf2f15a95ea7167-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0057/217b3bf2f15a95ea7167-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0057/217b3bf2f15a95ea7167-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0057/217b3bf2f15a95ea7167-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0057/217b3bf2f15a95ea7167-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0058",
+          "scanNo": "0058",
+          "order": 58,
+          "alt": "Tents stand in a grassy clearing beneath steep, forested mountains and large clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0058/f87b5a77d1d1f9e42ff6-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0058/f87b5a77d1d1f9e42ff6-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0058/f87b5a77d1d1f9e42ff6-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0058/f87b5a77d1d1f9e42ff6-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0058/f87b5a77d1d1f9e42ff6-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0058/f87b5a77d1d1f9e42ff6-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0059",
+          "scanNo": "0059",
+          "order": 59,
+          "alt": "A winding path crosses a grassy mountain basin surrounded by forested slopes and rocky ridges.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0059/913252cb01f50f657c39-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0059/913252cb01f50f657c39-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0059/913252cb01f50f657c39-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0059/913252cb01f50f657c39-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0059/913252cb01f50f657c39-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0059/913252cb01f50f657c39-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0060",
+          "scanNo": "0060",
+          "order": 60,
+          "alt": "Golden grass overlooks layered mountain valleys beneath a clear blue sky.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0060/44ab5a1da04e03d62482-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0060/44ab5a1da04e03d62482-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0060/44ab5a1da04e03d62482-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0060/44ab5a1da04e03d62482-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0060/44ab5a1da04e03d62482-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0060/44ab5a1da04e03d62482-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0061",
+          "scanNo": "0061",
+          "order": 61,
+          "alt": "Colorful prayer flags radiate from a central pole against a blue sky.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0061/39ef6253c5b56c9e4152-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0061/39ef6253c5b56c9e4152-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0061/39ef6253c5b56c9e4152-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0061/39ef6253c5b56c9e4152-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0061/39ef6253c5b56c9e4152-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0061/39ef6253c5b56c9e4152-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0062",
+          "scanNo": "0062",
+          "order": 62,
+          "alt": "Several animals graze on a rocky hillside with layered blue mountains in the distance.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0062/63cdec7ae4d14685dac6-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0062/63cdec7ae4d14685dac6-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0062/63cdec7ae4d14685dac6-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0062/63cdec7ae4d14685dac6-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0062/63cdec7ae4d14685dac6-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0062/63cdec7ae4d14685dac6-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0063",
+          "scanNo": "0063",
+          "order": 63,
+          "alt": "Dark mountain slopes frame layers of distant blue ridges beneath scattered clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0063/172c2427c2ef8baa85ac-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0063/172c2427c2ef8baa85ac-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0063/172c2427c2ef8baa85ac-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0063/172c2427c2ef8baa85ac-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0063/172c2427c2ef8baa85ac-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0063/172c2427c2ef8baa85ac-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0064",
+          "scanNo": "0064",
+          "order": 64,
+          "alt": "A snow-covered mountain range rises above a dark ridge beneath a pale blue sky.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0064/0bf95a4c6053c33e28c4-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0064/0bf95a4c6053c33e28c4-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0064/0bf95a4c6053c33e28c4-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0064/0bf95a4c6053c33e28c4-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0064/0bf95a4c6053c33e28c4-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0064/0bf95a4c6053c33e28c4-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0065",
+          "scanNo": "0065",
+          "order": 65,
+          "alt": "Snow-covered peaks rise above dark mountains, with a broad snowy gully descending from the central summit.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0065/ca88b3c6e71919afedf2-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0065/ca88b3c6e71919afedf2-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0065/ca88b3c6e71919afedf2-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0065/ca88b3c6e71919afedf2-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0065/ca88b3c6e71919afedf2-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0065/ca88b3c6e71919afedf2-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0066",
+          "scanNo": "0066",
+          "order": 66,
+          "alt": "Warm light illuminates a snowy summit above a dark mountain ridge.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0066/a87151a62b79993f6284-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0066/a87151a62b79993f6284-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0066/a87151a62b79993f6284-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0066/a87151a62b79993f6284-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0066/a87151a62b79993f6284-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0066/a87151a62b79993f6284-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0067",
+          "scanNo": "0067",
+          "order": 67,
+          "alt": "Snow-covered peaks stretch beneath streaks of white cloud above a shadowed ridge.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0067/267f4b1632fc468500a7-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0067/267f4b1632fc468500a7-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0067/267f4b1632fc468500a7-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0067/267f4b1632fc468500a7-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0067/267f4b1632fc468500a7-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0067/267f4b1632fc468500a7-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0068",
+          "scanNo": "0068",
+          "order": 68,
+          "alt": "Snow-covered mountains rise behind wooded hills and a row of utility poles.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0068/fd29e494d6ef7e22b26a-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0068/fd29e494d6ef7e22b26a-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0068/fd29e494d6ef7e22b26a-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0068/fd29e494d6ef7e22b26a-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0068/fd29e494d6ef7e22b26a-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0068/fd29e494d6ef7e22b26a-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0069",
+          "scanNo": "0069",
+          "order": 69,
+          "alt": "Jagged rocky peaks tower over steep grassy slopes dotted with conifers.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0069/4fd33d0c11a42c11cd37-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0069/4fd33d0c11a42c11cd37-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0069/4fd33d0c11a42c11cd37-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0069/4fd33d0c11a42c11cd37-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0069/4fd33d0c11a42c11cd37-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0069/4fd33d0c11a42c11cd37-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0070",
+          "scanNo": "0070",
+          "order": 70,
+          "alt": "Tall, sparsely branched trees frame a rugged mountain slope beneath white clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0070/19704f4ad356236652b0-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0070/19704f4ad356236652b0-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0070/19704f4ad356236652b0-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0070/19704f4ad356236652b0-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0070/19704f4ad356236652b0-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0070/19704f4ad356236652b0-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0071",
+          "scanNo": "0071",
+          "order": 71,
+          "alt": "A mountain lake lies below a pointed rocky peak, with trees and a path along its grassy banks.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0071/3c8135378e80667f25a3-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0071/3c8135378e80667f25a3-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0071/3c8135378e80667f25a3-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0071/3c8135378e80667f25a3-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0071/3c8135378e80667f25a3-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0071/3c8135378e80667f25a3-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0072",
+          "scanNo": "0072",
+          "order": 72,
+          "alt": "A sharp mountain peak overlooks shadowed ridges and a small lake beneath large clouds.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0072/2c74f949bf36a17623fe-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0072/2c74f949bf36a17623fe-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0072/2c74f949bf36a17623fe-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0072/2c74f949bf36a17623fe-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0072/2c74f949bf36a17623fe-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0072/2c74f949bf36a17623fe-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0073",
+          "scanNo": "0073",
+          "order": 73,
+          "alt": "A stone cairn stands on a grassy slope above a small lake and rugged mountain peaks.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0073/a6ef2a3ba71df2435838-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0073/a6ef2a3ba71df2435838-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0073/a6ef2a3ba71df2435838-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0073/a6ef2a3ba71df2435838-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0073/a6ef2a3ba71df2435838-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0073/a6ef2a3ba71df2435838-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0074",
+          "scanNo": "0074",
+          "order": 74,
+          "alt": "A pointed mountain rises above shaded ridges, a small bright lake, and a foreground stone cairn.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0074/5a92ede8d3dc591d5de2-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0074/5a92ede8d3dc591d5de2-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0074/5a92ede8d3dc591d5de2-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0074/5a92ede8d3dc591d5de2-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0074/5a92ede8d3dc591d5de2-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0074/5a92ede8d3dc591d5de2-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0075",
+          "scanNo": "0075",
+          "order": 75,
+          "alt": "A rocky mountain peak rises above a shrub-covered basin dotted with small pools.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0075/fef66bcf6cfe2cf1e7df-color-439x640.webp",
+            "width": 439,
+            "height": 640
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0075/fef66bcf6cfe2cf1e7df-mono-88x128.png",
+            "width": 88,
+            "height": 128
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0075/fef66bcf6cfe2cf1e7df-color-1097x1600.webp",
+            "width": 1097,
+            "height": 1600
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0075/fef66bcf6cfe2cf1e7df-color-439x640.webp",
+              "width": 439,
+              "height": 640
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0075/fef66bcf6cfe2cf1e7df-color-1097x1600.webp",
+              "width": 1097,
+              "height": 1600
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0075/fef66bcf6cfe2cf1e7df-color-1646x2400.webp",
+              "width": 1646,
+              "height": 2400
+            }
+          ]
+        },
+        {
+          "id": "yunnan-1103-5294-0076",
+          "scanNo": "0076",
+          "order": 76,
+          "alt": "A jagged mountain and white clouds are reflected in a gently rippling lake.",
+          "colorThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0076/c0c0ded4dda665b5dc9e-color-640x439.webp",
+            "width": 640,
+            "height": 439
+          },
+          "monochromeThumbnail": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0076/c0c0ded4dda665b5dc9e-mono-128x88.png",
+            "width": 128,
+            "height": 88
+          },
+          "display": {
+            "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0076/c0c0ded4dda665b5dc9e-color-1600x1097.webp",
+            "width": 1600,
+            "height": 1097
+          },
+          "responsive": [
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0076/c0c0ded4dda665b5dc9e-color-640x439.webp",
+              "width": 640,
+              "height": 439
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0076/c0c0ded4dda665b5dc9e-color-1600x1097.webp",
+              "width": 1600,
+              "height": 1097
+            },
+            {
+              "path": "film/generated/yunnan-1103-5294/yunnan-1103-5294-0076/c0c0ded4dda665b5dc9e-color-2400x1646.webp",
+              "width": 2400,
+              "height": 1646
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

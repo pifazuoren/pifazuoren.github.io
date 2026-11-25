@@ -257,13 +257,15 @@ export function FilmArchive({ open, viewKey }: Props) {
         </header>
         {loadError}
         {currentRoll ? <>
-          <div className="film-contact-sheet film-strip" data-testid="film-contact-sheet">
+          <div className="film-contact-sheet" data-testid="film-contact-sheet">
             {currentRoll.photos.map((photo, index) => <button key={photo.id} type="button"
               className={`film-photo${selectedPhotoId === photo.id ? ' is-selected' : ''}`}
               data-testid={`film-photo-${photo.id}`} aria-label={`View ${photoLabel(photo, index)}`}
               onClick={event => { event.stopPropagation(); openPhoto(currentRoll, photo, event.currentTarget); }}>
               <span className="film-photo__image"><Thumbnail photo={photo} /></span>
-              <span className="film-photo__label" title={photo.frameNo ? undefined : `Frame number not recorded · Photo ${index + 1}`}>{photo.frameNo ?? '—'}</span>
+              <span className="film-photo__label" title={photo.frameNo ? undefined : photo.scanNo ? photoLabel(photo, index) : `Frame number not recorded · Photo ${index + 1}`}>
+                {photo.frameNo ?? (photo.scanNo ? `S${photo.scanNo}` : '—')}
+              </span>
             </button>)}
           </div>
           <RollDetails roll={currentRoll} />

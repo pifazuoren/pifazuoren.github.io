@@ -59,4 +59,4 @@ getFilmStockCover('Unknown film');
 
 移走某张原图后重新导入，会从可用库中移除对应封面及旧派生文件；人工清单中缺少的文件列入 `missingSourceFiles`，其他图片继续导入。全部移走也会生成合法的空库；查询未知或已移除型号返回 `undefined`，界面使用默认图标，构建不会因空库失败。源目录不存在、图片损坏等读取／解码错误仍保留上次输出并报错，避免把暂时不可读误判为用户删除素材。
 
-`usage-report.json` 同时检查正式和独立示例清单的 `film.stock`。正式胶卷和演示卷的导入命令均自动刷新引用关系。`matchedRolls` 逐卷列出目录类型、卷 ID、胶片型号和封面 ID。若只需重新生成报告，运行 `node scripts/film-covers-report.mjs`，无需访问原图。`unusedByRollMetadata` 仅表示未被已归档胶卷引用；包装目录本身可以展示这些封面。当前示例 Gold 200 与 Pro 400H 匹配，其余 36 张保留在独立包装库，不因此虚构胶卷。
+`usage-report.json` 同时检查正式和独立示例清单的 `film.stock`。正式胶卷和演示卷的导入命令均自动刷新引用关系。`matchedRolls` 逐卷列出目录类型、卷 ID、胶片型号和封面 ID。若只需重新生成报告，运行 `node scripts/film-covers-report.mjs`，无需访问原图。`unusedByRollMetadata` 仅表示未被已归档胶卷引用；包装目录本身可以展示这些封面。示例卷使用 Gold 200 和 Pro 400H。对于源记录只给出片号的 5294，保留型号原文，按明确的片号别名匹配库中的 Crystal 100D / 5294 包装。每次导入后的引用数量见报告。

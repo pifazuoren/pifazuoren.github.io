@@ -6,7 +6,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { importFilm } from './importer.mjs';
 import { validateFilm } from './validator.mjs';
-import { imageVariants, validateCatalogData } from './schema.mjs';
+import { imageVariants, publicPhotoMetadata, validateCatalogData } from './schema.mjs';
 import { jsonText, sha256 } from './io.mjs';
 
 async function colorFixture(file, width, height, orientation = 1) {
@@ -48,9 +48,9 @@ test('D01–D08: real image import, deterministic reuse, privacy, failure preser
   await colorFixture(path.join(sourceDirectory, 'panorama.jpg'), 1500, 300);
   const input = { schemaVersion: 1, rolls: [
     roll('roll-a', [
-      photo('frame-landscape', 'first/scan.jpg', 20, { frameNo: '12A', shotAt: { value: '2026-10', precision: 'month' }, scannedAt: { value: '2026-11-24', precision: 'day' } }),
+      photo('frame-landscape', 'first/scan.jpg', 20, { frameNo: '12A', scanNo: '0038', shotAt: { value: '2026-10', precision: 'month' }, scannedAt: { value: '2026-11-24', precision: 'day' } }),
       photo('frame-portrait', 'portrait.jpg', 10, { frameNo: '03' }),
-      photo('frame-panorama', 'panorama.jpg', 30),
+      photo('frame-panorama', 'panorama.jpg', 30, { scanNo: '0040' }),
       photo('private-frame', 'unavailable-draft.jpg', 40, { publication: 'draft', caption: 'PRIVATE DRAFT DESCRIPTION' }),
     ], { archiveNo: '024', note: 'Public test note', shootingPeriod: { start: { value: '2026', precision: 'year' }, end: { value: '2026-11', precision: 'month' }, label: 'Approximate period' }, film: { stock: 'Test fixture', exposures: 36, boxIso: 100, exposureIndex: 200 } }),
     roll('roll-b', [photo('small-image', 'second/scan.jpg', 5)]),
@@ -72,6 +72,11 @@ test('D01–D08: real image import, deterministic reuse, privacy, failure preser
     assert.equal(catalog.rolls[0].film.exposures, 36);
     assert.equal(catalog.rolls[0].photos.length, 3);
     assert.equal(catalog.rolls[0].photos[0].frameNo, '03');
+    assert.equal(catalog.rolls[0].photos[1].frameNo, '12A');
+    assert.equal(catalog.rolls[0].photos[1].scanNo, '0038', 'scan number and real frame number remain separate');
+    assert.equal(catalog.rolls[0].photos[2].scanNo, '0040');
+    assert.equal(catalog.rolls[0].photos[2].frameNo, undefined, 'scan number is not promoted to a film frame number');
+    assert.equal(catalog.rolls[1].photos[0].scanNo, undefined, 'missing scan number is not inferred from its filename');
     const portrait = catalog.rolls[0].photos[0];
     assert.deepEqual([portrait.display.width, portrait.display.height], [240, 360]);
     assert.equal(catalog.rolls[1].photos[0].responsive.length, 1, 'small scan has no enlarged/duplicate responsive variants');
@@ -221,4 +226,21 @@ test('archive numbers identify rolls independently of stock, photo count and sor
   delete source.rolls[1].archiveNo;
   source.rolls[1].film.exposures = 1.5;
   assert.throws(() => validateCatalogData(source, { source: true }), /nominal roll capacity/);
+});
+
+test('scan numbers are optional explicit strings and preserve leading zeros independently of frame numbers', () => {
+  const item = photo('scan', 'RGB_0038.jpeg', 20, { scanNo: '0038', frameNo: '12A' });
+  const source = { schemaVersion: 1, rolls: [roll('scans', [item])] };
+  assert.doesNotThrow(() => validateCatalogData(source, { source: true }));
+  assert.deepEqual(publicPhotoMetadata(item), { id: 'scan', scanNo: '0038', frameNo: '12A', order: 20, alt: 'Synthetic test pattern scan' });
+  delete item.frameNo;
+  assert.doesNotThrow(() => validateCatalogData(source, { source: true }));
+  assert.equal(publicPhotoMetadata(item).frameNo, undefined);
+  delete item.scanNo;
+  assert.doesNotThrow(() => validateCatalogData(source, { source: true }));
+  assert.equal(publicPhotoMetadata(item).scanNo, undefined);
+  for (const invalid of [38, '', '  ', null]) {
+    item.scanNo = invalid;
+    assert.throws(() => validateCatalogData(source, { source: true }), /photo\[scan\].scanNo: expected a non-empty string/);
+  }
 });

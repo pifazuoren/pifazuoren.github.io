@@ -201,6 +201,52 @@ async function layout(page) {
   return data;
 }
 
+async function filmstripRows(page) {
+  const data = await page.getByTestId('film-contact-sheet').evaluate(sheet => {
+    const box = sheet.getBoundingClientRect(), style = getComputedStyle(sheet);
+    const scale = document.querySelector('[data-testid="finder-desktop"]').getBoundingClientRect().width / 512;
+    const cells = [...sheet.querySelectorAll('.film-photo')].map(node => {
+      const rect = node.getBoundingClientRect(), style = getComputedStyle(node);
+      const bands = ['::before', '::after'].map(pseudo => {
+        const band = getComputedStyle(node, pseudo);
+        return { width: parseFloat(band.width) * scale, height: parseFloat(band.height) * scale, content: band.content,
+          position: band.position, pattern: [band.backgroundImage, band.backgroundSize, band.backgroundRepeat].join('|') };
+      });
+      return { top: rect.top, bottom: rect.bottom, left: rect.left - box.left, right: rect.right - box.left,
+        width: rect.width, background: style.backgroundColor, flow: `${style.display}/${style.flexDirection}`, bands };
+    });
+    return { width: box.width, background: style.backgroundColor, columnGap: parseFloat(style.columnGap) || 0, cells,
+      sheetBands: ['::before', '::after'].map(pseudo => getComputedStyle(sheet, pseudo).content) };
+  });
+  assert.ok(data.cells.length, 'Filmstrip contains photo frames');
+  assert.equal(data.background, 'rgb(255, 255, 255)', 'Row gaps and unused final-row columns stay white');
+  assert.equal(data.columnGap, 0, 'Frames join without a column gap');
+  assert.ok(data.sheetBands.every(value => value === 'none' || value === 'normal'), 'No sheet-wide bands extend beyond the last frame');
+  const rows = [];
+  for (const cell of data.cells) {
+    if (!rows.length || Math.abs(rows.at(-1).top - cell.top) > .5) rows.push({ top: cell.top, bottom: cell.bottom, frames: 0, width: 0 });
+    const row = rows.at(-1);
+    near(cell.left, row.width, .5, 'Each row starts at the edge and adjacent frames are continuous');
+    near(cell.bottom, row.bottom, .5, 'Frames share the upper and lower row edges');
+    near(cell.width, data.cells[0].width, .1, 'Equal frame widths preserve the same perforation pitch');
+    assert.equal(cell.background, 'rgb(0, 0, 0)');
+    assert.equal(cell.flow, 'flex/column');
+    for (const band of cell.bands) {
+      assert.ok(band.height > 0 && !['none', 'normal'].includes(band.content), 'Every frame has both perforation bands');
+      assert.equal(band.position, 'static', 'Upper and lower bands participate in frame layout');
+      near(band.width, cell.width, .5, 'Both bands span their frame width');
+      assert.match(band.pattern, /linear-gradient.*repeat-x/);
+      assert.equal(band.pattern, data.cells[0].bands[0].pattern, 'Both bands use the same pattern and pitch on every frame');
+    }
+    row.width = cell.right; row.frames++;
+  }
+  rows.forEach((row, index) => {
+    row.unusedWidth = data.width - row.width;
+    if (index < rows.length - 1) { near(row.unusedWidth, 0, .5, 'Nonfinal rows fill the strip'); assert.ok(rows[index + 1].top > row.bottom, 'Each layout row has a separate white gap'); }
+  });
+  return { photos: data.cells.length, rows };
+}
+
 async function openRoll(page, roll) {
   if (!await page.getByTestId(`film-roll-${roll.id}`).isVisible()) {
     await activate(page, page.getByRole('button', { name: 'All rolls', exact: true }));
@@ -401,9 +447,12 @@ try {
                 assert.ok(back.height >= 43.5, 'Scaled Finder back button has a 44px touch target');
               }
             }
+            if (await page.getByTestId('film-contact-sheet').count()) {
+              result.filmstrip = await filmstripRows(page);
+            }
             return result;
           });
-          if (target === 'demo' || view === 'overview' || (target === 'production' && width === 1440 && view === 'close-up')) await screenshot(page, `${name}.png`);
+          await screenshot(page, `${name}.png`);
           if (target === 'demo' && view === 'focus') {
             await openPhoto(page, longRoll.photos[0]);
             await controlBounds(page);
@@ -524,12 +573,7 @@ try {
   await group('reference-composition', () => contextCase('reference-composition', 1440, 1086, async page => {
     await openThroughDesktop(page); await openRoll(page, longRoll);
     await check(['DESIGN', 'A08'], 'Unmodified near view shows the filmstrip and Notes after closing the color viewer', async () => {
-      const sheet = page.getByTestId('film-contact-sheet');
-      assert.match(await sheet.getAttribute('class'), /film-strip/);
-      const perforations = await sheet.evaluate(el => ({ background: getComputedStyle(el).backgroundColor,
-        top: getComputedStyle(el, '::before').backgroundImage, bottom: getComputedStyle(el, '::after').backgroundImage }));
-      assert.match(perforations.top, /gradient/, 'Filmstrip has a rendered perforation band');
-      assert.match(perforations.bottom, /gradient/, 'Filmstrip has a second rendered perforation band');
+      const perforations = await filmstripRows(page);
       assert.equal(await detail(page).getByTestId('film-stock-cover').count(), 0, 'Selected packaging is not duplicated beside the photos');
       assert.match(await page.getByTestId('film-photo-count').innerText(), new RegExp(String(longRoll.photos.length)));
       const notes = page.getByTestId('film-notes');

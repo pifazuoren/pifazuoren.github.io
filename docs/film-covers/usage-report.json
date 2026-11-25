@@ -9,10 +9,17 @@
   "sourceNotes": [],
   "inferredCovers": [],
   "matchedCoverIds": [
+    "crystal-film-5294",
     "fuji-pro400h",
     "kodak-gold-200"
   ],
   "matchedRolls": [
+    {
+      "mode": "production",
+      "rollId": "yunnan-1103-5294",
+      "stock": "5294",
+      "coverId": "crystal-film-5294"
+    },
     {
       "mode": "demo",
       "rollId": "tide-studies",
@@ -68,10 +75,6 @@
     {
       "id": "crystal-film-5222",
       "stock": "Crystal Double-X 5222"
-    },
-    {
-      "id": "crystal-film-5294",
-      "stock": "Crystal 100D / 5294"
     },
     {
       "id": "crystal-film-8522",

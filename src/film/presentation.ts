@@ -1,7 +1,7 @@
 import type { Photo, RecordedDate, RenderableRoll } from './catalog';
 
 export function photoLabel(photo: Photo, index: number): string {
-  return photo.frameNo ? `Frame ${photo.frameNo}` : `Photo ${index + 1}`;
+  return photo.frameNo ? `Frame ${photo.frameNo}` : photo.scanNo ? `Scan ${photo.scanNo}` : `Photo ${index + 1}`;
 }
 
 export function archiveNumber(roll: RenderableRoll): string | undefined {

@@ -13,7 +13,7 @@ const definitions = [
   ['crystal-film-5213', 'Crystal 200T / 5213', ['Crystal 5213', 'Crystal Film 5213', 'Crystal 200T']],
   ['crystal-film-5219', 'Crystal 500T / 5219', ['Crystal 5219', 'Crystal Film 5219', 'Crystal 500T']],
   ['crystal-film-5222', 'Crystal Double-X 5222', ['Crystal 5222', 'Crystal Film 5222', 'Crystal Double X 5222']],
-  ['crystal-film-5294', 'Crystal 100D / 5294', ['Crystal 5294', 'Crystal Film 5294', 'Crystal 100D']],
+  ['crystal-film-5294', 'Crystal 100D / 5294', ['Crystal 5294', 'Crystal Film 5294', 'Crystal 100D', '5294']],
   ['crystal-film-8522', 'Crystal F-64D / 8522', ['Crystal 8522', 'Crystal Film 8522', 'Crystal F64D']],
   ['crystal-film-fpan100', 'Crystal FPAN100', ['Crystal FPAN 100', 'Crystal Film FPAN100']],
   ['crystal-film-fpan200', 'Crystal FPAN200', ['Crystal FPAN 200', 'Crystal Film FPAN200']],

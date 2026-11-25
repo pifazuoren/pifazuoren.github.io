@@ -19,7 +19,7 @@ npm run dev
 ## 操作
 
 - 打开首页先看到整台 Macintosh。单击软盘（触屏轻点，键盘按 Enter）会打开六项资料，同时将机身和 CRT 拉近。启用系统「减少动态效果」时直接显示近景。
-- 打开 About Me、Research、Projects、Photography、Contact、Desk Notes。Photography 进入胶卷档案，当前正式目录等待第一卷个人扫描。Projects 仍为空，简介、研究、兴趣、博客与联系方式来自原站。
+- 打开 About Me、Research、Projects、Photography、Contact、Desk Notes。Photography 打开按卷整理的个人扫描。Projects 仍为空，简介、研究、兴趣、博客与联系方式来自原站。
 - 在 Finder 的 Special 菜单点 Play Gymnopédie No. 1，可以听萨蒂《第一号裸体舞曲》。首次点播放才加载音乐，同一菜单可暂停或继续。翻阅照片、切换窗口和缩放机身时，曲目持续播放。[录音署名与许可](public/audio/credits.html)
 - 拖动标题栏、点击窗口激活置顶、点左上角小框关闭。标题栏聚焦后可用方向键移动，Shift 加速。
 - 近景支持滚轮、触控板或手指上下滑动：向下浏览软驱和底座，向上回到 CRT。指针或手指位于长文上时优先滚动文章。

@@ -67,7 +67,7 @@ function commonRoll(roll, where, publicOnly) {
 }
 function commonPhoto(photo, where, publicOnly) {
   id(photo.id, `${where}.id`); text(photo.alt, `${where}.alt`);
-  for (const field of ['frameNo', 'title', 'caption']) text(photo[field], `${where}.${field}`, true);
+  for (const field of ['frameNo', 'scanNo', 'title', 'caption']) text(photo[field], `${where}.${field}`, true);
   if (!Number.isSafeInteger(photo.order) || photo.order < 0) fail(`${where}.order`, 'expected a nonnegative safe integer');
   if (photo.shotAt !== undefined) recordedDate(photo.shotAt, `${where}.shotAt`, publicOnly);
 }
@@ -116,7 +116,7 @@ export function validateCatalogData(catalog, { source = false, demo = false } = 
         sourceFileName(photo.file, `${photoWhere}.file`);
         if (photo.scannedAt !== undefined) recordedDate(photo.scannedAt, `${photoWhere}.scannedAt`, false);
       } else {
-        keys(photo, ['id', 'frameNo', 'order', 'title', 'alt', 'caption', 'shotAt', 'colorThumbnail', 'monochromeThumbnail', 'display', 'responsive'], photoWhere);
+        keys(photo, ['id', 'frameNo', 'scanNo', 'order', 'title', 'alt', 'caption', 'shotAt', 'colorThumbnail', 'monochromeThumbnail', 'display', 'responsive'], photoWhere);
         if (!Array.isArray(photo.responsive) || !photo.responsive.length) fail(`${photoWhere}.responsive`, 'expected at least one color variant');
         imageVariants(photo).forEach((item, index) => variant(item, `${photoWhere}.variant[${index}]`, roll.id, photo.id));
         if (!photo.monochromeThumbnail.path.endsWith('.png') || !photo.monochromeThumbnail.path.includes('-mono-')) fail(`${photoWhere}.monochromeThumbnail`, 'expected a dedicated monochrome PNG');
@@ -142,7 +142,7 @@ export function publicRollMetadata(roll) {
   return result;
 }
 export function publicPhotoMetadata(photo) {
-  const result = pick(photo, ['id', 'frameNo', 'order', 'title', 'alt', 'caption']);
+  const result = pick(photo, ['id', 'frameNo', 'scanNo', 'order', 'title', 'alt', 'caption']);
   if (photo.shotAt) result.shotAt = pick(photo.shotAt, ['value', 'precision']);
   return result;
 }

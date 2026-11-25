@@ -14,6 +14,7 @@ export interface ImageVariant {
 export interface Photo {
   id: string;
   frameNo?: string;
+  scanNo?: string;
   order: number;
   title?: string;
   alt: string;
