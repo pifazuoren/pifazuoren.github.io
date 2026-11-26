@@ -43,6 +43,13 @@
 
 /* Rest the upper-left tip on the disk's upper-right corner; keep its label clear. */
 .finder-welcome { position: absolute; z-index: 1; left: calc(50% + 9px); top: 5px; width: max(16px, calc(8px / var(--finder-scale, 1))); height: auto; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .finder-welcome { animation: finder-cursor-blink 1.4s step-end infinite; }
+}
+@keyframes finder-cursor-blink {
+  0%, 100% { opacity: 1; }
+  70% { opacity: 0; }
+}
 @media (pointer: coarse) {
   .finder-menu-panel { max-height: 318px; overflow-y: auto; overscroll-behavior: contain; }
   .finder-menu-entry { min-height: max(21px, calc(32px / var(--finder-scale, 1))); }

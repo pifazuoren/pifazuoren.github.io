@@ -150,6 +150,8 @@ async function assertWelcomeCursor(page) {
     return { bounds: box(svg), image: box(disk.querySelector('svg')), label: box(disk.querySelector('.finder-icon-label')),
       ink: box(svg.querySelector('path:last-child')), tip: { x: tip.x, y: tip.y }, tail: { x: tail.x, y: tail.y },
       pointerEvents: getComputedStyle(svg).pointerEvents, animation: getComputedStyle(svg).animationName,
+      reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, duration: getComputedStyle(svg).animationDuration,
+      opacity: Number(getComputedStyle(svg).opacity), iterations: getComputedStyle(svg).animationIterationCount,
       hit: disk.contains(document.elementFromPoint(tip.x + 1, tip.y + 1)),
       description: document.getElementById(disk.getAttribute('aria-describedby'))?.textContent };
   });
@@ -161,7 +163,14 @@ async function assertWelcomeCursor(page) {
   assert.ok(data.bounds.width >= 7.5, 'Cursor remains legible when the CRT shrinks');
   assert.equal(data.pointerEvents, 'none');
   assert.ok(data.hit, 'Clicks pass through the decorative cursor to the actual disk button');
-  assert.equal(data.animation, 'none', 'The entry cue is stable with either motion preference');
+  if (data.reducedMotion) {
+    assert.equal(data.animation, 'none', 'Reduced motion disables the cursor blink');
+    assert.equal(data.opacity, 1, 'Reduced motion keeps the cursor fully visible');
+  } else {
+    assert.equal(data.animation, 'finder-cursor-blink');
+    assert.equal(data.duration, '1.4s');
+    assert.equal(data.iterations, 'infinite');
+  }
   assert.match(data.description, /Enter.*空格.*触屏/, 'The disk keeps an accessible opening instruction');
 }
 
@@ -625,6 +634,23 @@ async function zoomInputAndMotionRegression() {
       await page.goto(baseURL, { waitUntil: 'networkidle' });
       await settle(page);
       await assertPlainRootStartup(page);
+      if (method === 'click' || touch) {
+        scenario.cursorOpacity = await page.getByTestId('finder-welcome').evaluate((svg, reduced) => new Promise(resolve => {
+          const values = [], start = performance.now();
+          const sample = now => {
+            const opacity = Number(getComputedStyle(svg).opacity);
+            if (values.at(-1) !== opacity) values.push(opacity);
+            if (now - start >= (reduced ? 1500 : 3000) || (!reduced && values.join(',').includes('1,0,1'))) resolve(values);
+            else requestAnimationFrame(sample);
+          };
+          requestAnimationFrame(sample);
+        }), motion === 'reduce');
+        if (motion === 'reduce') assert.deepEqual(scenario.cursorOpacity, [1], 'Reduced-motion opacity stays visible across a full normal blink period');
+        else {
+          assert.ok(scenario.cursorOpacity.every(value => value === 0 || value === 1), 'Blink opacity changes in discrete steps');
+          assert.ok(scenario.cursorOpacity.join(',').includes('1,0,1'), 'Real rendered opacity completes visible → hidden → visible');
+        }
+      }
       const initial = await assertGeometry(page);
       const initialShell = await page.locator('.hardware-shell').boundingBox();
       const originalDesktop = await desktop(page).elementHandle();
@@ -664,6 +690,8 @@ async function zoomInputAndMotionRegression() {
       if (method === 'Enter') await page.keyboard.press('Escape');
       else await page.getByRole('button', { name: '返回机身', exact: true })[touch ? 'tap' : 'click']();
       scenario.returned = await assertReturnedToFullMachine(page, initial, originalDesktop);
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(await page.getByTestId('finder-welcome').count(), 0, 'After opening the disk, a returning visitor sees no blinking cursor');
       assert.deepEqual(errors, [], `${method}/${motion} has no console errors`);
       assert.deepEqual(failedRequests, [], `${method}/${motion} has no failed resources`);
       report.checks.push({ name: `Automatic chassis close-up: ${method}, motion=${motion}, six items, persistent Finder, return`, status: 'pass' });
