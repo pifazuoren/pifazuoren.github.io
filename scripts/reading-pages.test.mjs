@@ -5,9 +5,22 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { deskNotes, publishedNotes, noteBodyFromLegacy } from '../src/content/deskNotes.mjs';
-import { isReadingRoute, readingRoutes } from './reading-pages.mjs';
+import { isReadingRoute, readingPagesPlugin, readingRoutes } from './reading-pages.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+
+test('development serves article pages but lets Vite load their raw source into the Finder', async () => {
+  let handle;
+  readingPagesPlugin(root).configureServer({ middlewares: { use(middleware) { handle = middleware; } } });
+  const route = publishedNotes[0].href;
+  let body = '';
+  const response = { setHeader() {}, end(value) { body = value; } };
+  await handle({ url: route }, response, () => assert.fail('article should be served'));
+  assert.match(body, /<!doctype html>/i);
+  let delegated = false;
+  await handle({ url: route + '?import&raw' }, response, () => { delegated = true; });
+  assert.ok(delegated, 'raw source must be transformed into a JavaScript module by Vite');
+});
 
 test('reading wrappers preserve every original prose block and correct Home on both old addresses', async () => {
   const routes = await readingRoutes(root);

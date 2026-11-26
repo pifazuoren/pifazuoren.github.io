@@ -487,6 +487,8 @@ try {
         return { actualPublishedRolls: production.rolls.length, isolatedEmptyCatalog, coverLibrary: 'empty', before, moved, covers: [] };
       }
       const choice = rollList(page).locator('button[aria-label^="Select film stock:"]').last();
+      // A wrapped stock label can make its button taller than its cover. Measure from the actual click target.
+      await choice.scrollIntoViewIfNeeded();
       const scroll = await rollList(page).evaluate(el => el.scrollTop);
       await activate(page, choice);
       assert.equal(await choice.getAttribute('aria-pressed'), 'true');
@@ -530,6 +532,9 @@ try {
     await mode(page, 'focus'); await openRoll(page, roll);
     await check(['DESIGN', 'A08', 'A09'], 'Large and compact frames preserve composition, while empty descriptions release image space', async () => {
       const row = page.getByTestId(`film-roll-${roll.id}`);
+      const sidebarShare = await rollList(page).evaluate(el =>
+        el.getBoundingClientRect().width / el.parentElement.getBoundingClientRect().width);
+      near(sidebarShare, .25, .01, 'The roll directory occupies a quarter of the two-pane archive');
       const mainLabel = [roll.archiveNo ? `#${roll.archiveNo.replace(/^#/, '')}` : undefined, roll.title].filter(Boolean).join(' ');
       assert.equal(await row.locator('.film-roll__copy strong').innerText(), mainLabel, 'The roll title is the primary list identity');
       assert.equal(await row.locator('.film-roll__copy > span').innerText(), [roll.film?.stock, `${roll.photos.length} 张`].filter(Boolean).join(' · '),

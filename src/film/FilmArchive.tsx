@@ -279,7 +279,7 @@ export function FilmArchive({ open, viewKey }: Props) {
           ref={element => { if (element) rollButtons.current.set(roll.id, element); else rollButtons.current.delete(roll.id); }}
           data-testid={`film-roll-${roll.id}`} aria-label={`Open roll: ${roll.title}`} aria-pressed={roll.id === rollId} onClick={() => openRoll(roll)}>
           <StockCover stock={roll.film?.stock} />
-          <span className="film-roll__copy"><strong>{[archiveNumber(roll), roll.title].filter(Boolean).join(' ')}</strong>
+          <span className="film-roll__copy"><strong>{archiveNumber(roll)}{' '}<span className="film-roll__title">{roll.title}</span></strong>
             <span>{[roll.film?.stock, `${roll.photos.length} 张`].filter(Boolean).join(' · ')}</span>
           </span>
         </button>) : filmStockCovers.map(cover => <button key={cover.stock} type="button"

@@ -252,13 +252,19 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
       <span className="finder-active-name" title={activeId ? titleFor(activeId) : 'Finder'}>{activeId ? titleFor(activeId) : 'Finder'}</span>
     </div>
     <div className="finder-desktop-icons" onPointerDown={event => { if (event.target === event.currentTarget) { setSelected(null); setMenu(null); } }}>
-      <div className="finder-disk-position">{icon('macintosh', 'disk', 'desktop')}</div>
+      <div className="finder-disk-position">
+        {icon('macintosh', 'disk', 'desktop')}
+        {showWelcome && <>
+          <svg className="finder-welcome" data-testid="finder-welcome" viewBox="0 0 16 24"
+            aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+            <path d="M0 0V21L5 16L9 24L14 22L10 14H16Z" fill="#fff"/>
+            <path d="M1 3V18L5 14L10 22L12 21L8 13H13Z" fill="#000"/>
+          </svg>
+          <span className="finder-announcement" id={welcomeId}>打开 Macintosh 磁盘浏览文件。按 Enter 或空格打开；触屏可轻点。</span>
+        </>}
+      </div>
       <div className="finder-trash-position">{icon('trash', 'trash', 'desktop')}</div>
     </div>
-    {showWelcome && <p className="finder-welcome" id={welcomeId} data-testid="finder-welcome">
-      <span className="finder-welcome-pointer">打开 Macintosh，看看文件。</span>
-      <span className="finder-welcome-touch">轻点 Macintosh，看看文件。</span>
-    </p>}
     {Object.values(windows.frames).map(frame => {
       const active = activeId === frame.id;
       const title = titleFor(frame.id);

@@ -73,7 +73,9 @@ export function readingPagesPlugin(root) {
     name: 'desk-notes-reading-pages',
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
-        const pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+        const { pathname, searchParams } = new URL(request.url ?? '/', 'http://localhost');
+        // DeskNotes imports these same source files as Vite modules.
+        if (searchParams.has('import') || searchParams.has('raw') || searchParams.has('url')) return next();
         if (!isReadingRoute(pathname) && pathname !== '/reading.css') return next();
         try {
           const body = pathname === '/reading.css' ? await readFile(join(root, 'src/apps/reading.css'), 'utf8') : (await readingRoutes(root)).get(pathname);

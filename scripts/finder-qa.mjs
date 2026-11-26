@@ -137,12 +137,41 @@ async function assertMachineOnlyExterior(page) {
 const expectedDiskItems = ['about', 'research', 'projects', 'photography', 'contact', 'notes'];
 const originalInterestsText = 'My hobbies include film photography and collecting medals from various countries.';
 
+async function assertWelcomeCursor(page) {
+  const cursor = page.getByTestId('finder-welcome');
+  assert.ok(await cursor.isVisible(), 'A new visitor sees the small entry cursor');
+  assert.equal(await cursor.getAttribute('aria-hidden'), 'true', 'The visual cursor is decorative');
+  assert.equal((await cursor.textContent()).trim(), '', 'The entry cue has no visible words');
+  const data = await cursor.evaluate(svg => {
+    const disk = document.querySelector('[data-testid="icon-macintosh"]');
+    const box = node => { const r = node.getBoundingClientRect(); return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width }; };
+    const tip = new DOMPoint(0, 0).matrixTransform(svg.getScreenCTM());
+    const tail = new DOMPoint(10, 22).matrixTransform(svg.getScreenCTM());
+    return { bounds: box(svg), image: box(disk.querySelector('svg')), label: box(disk.querySelector('.finder-icon-label')),
+      ink: box(svg.querySelector('path:last-child')), tip: { x: tip.x, y: tip.y }, tail: { x: tail.x, y: tail.y },
+      pointerEvents: getComputedStyle(svg).pointerEvents, animation: getComputedStyle(svg).animationName,
+      hit: disk.contains(document.elementFromPoint(tip.x + 1, tip.y + 1)),
+      description: document.getElementById(disk.getAttribute('aria-describedby'))?.textContent };
+  });
+  const crt = await desktop(page).boundingBox();
+  assert.ok(data.bounds.x >= crt.x && data.bounds.y >= crt.y && data.bounds.right <= crt.x + crt.width && data.bounds.bottom <= crt.y + crt.height, 'Cursor stays inside the CRT');
+  assert.ok(data.tip.x > data.image.x && data.tip.x < data.image.right && data.tip.y > data.image.y && data.tip.y < data.image.bottom, 'The upper-left tip rests on the Macintosh disk');
+  assert.ok(data.tip.x < data.tail.x && data.tip.y < data.tail.y, 'The arrow points upper-left toward the disk, not away from it');
+  assert.ok(data.ink.bottom <= data.label.y + .5, 'The black cursor clears the disk label');
+  assert.ok(data.bounds.width >= 7.5, 'Cursor remains legible when the CRT shrinks');
+  assert.equal(data.pointerEvents, 'none');
+  assert.ok(data.hit, 'Clicks pass through the decorative cursor to the actual disk button');
+  assert.equal(data.animation, 'none', 'The entry cue is stable with either motion preference');
+  assert.match(data.description, /Enter.*空格.*触屏/, 'The disk keeps an accessible opening instruction');
+}
+
 async function assertPlainRootStartup(page) {
   assert.equal(new URL(page.url()).pathname, '/', 'Startup is the plain root page');
   assert.equal(new URL(page.url()).search, '', 'Startup has no open-content parameters');
   assert.equal(await page.locator('.close-up,.focus-mode').count(), 0, 'Fresh plain-root visit shows the complete machine');
   assert.equal(await page.locator('[data-window-id]:not([hidden])').count(), 0, 'Fresh startup does not pre-open a window');
   await assertMachineOnlyExterior(page);
+  await assertWelcomeCursor(page);
 }
 
 async function assertSixDiskItems(page) {
@@ -646,14 +675,12 @@ async function zoomInputAndMotionRegression() {
 }
 
 try {
-  await check('First-visit CRT hint, transient enlargement label, and Space opening', async () => {
+  await check('First-visit Mac cursor, transient enlargement label, and Space opening', async () => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
     const page = await context.newPage(); currentPage = page;
     await page.goto(baseURL, { waitUntil: 'networkidle' }); await settle(page);
     const hint = page.getByTestId('finder-welcome');
-    assert.ok(await hint.isVisible(), 'New visitors get one light entry clue');
-    const bounds = await hint.boundingBox(), crt = await desktop(page).boundingBox();
-    assert.ok(bounds.x >= crt.x && bounds.y >= crt.y && bounds.x + bounds.width <= crt.x + crt.width && bounds.y + bounds.height <= crt.y + crt.height, 'The entry clue stays inside the CRT');
+    await assertWelcomeCursor(page);
     const zoom = page.getByRole('button', { name: '放大屏幕', exact: true });
     assert.equal(await zoom.locator('.screen-control-label').evaluate(el => getComputedStyle(el).visibility), 'hidden');
     await zoom.hover();

@@ -18,16 +18,17 @@
 .film-archive .film-directory-toggle { display: flex; align-items: center; gap: 7px; border: 0; padding: 1px 0; background: transparent; font-size: 11px; font-weight: bold; white-space: nowrap; cursor: pointer; }
 .film-toolbar__title { font-size: 11px; font-weight: normal; margin-left: auto; }
 .film-toolbar__count { margin-left: auto; white-space: nowrap; font-size: 10px; font-family: var(--finder-number-font, monospace); }
-.film-layout { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 4px; flex: 1; min-height: 0; margin: 0 4px 4px; }
+.film-layout { display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 4px; flex: 1; min-height: 0; margin: 0 4px 4px; }
 .film-scroll { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .film-roll-list { border: 1px solid #000; padding: 0; background: #fff; overflow-y: scroll; }
-.film-archive .film-roll { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 5px 5px; border: 0; border-bottom: 1px solid #000; background: #fff; color: #000; text-align: left; line-height: 1.25; cursor: pointer; }
+.film-archive .film-roll { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px; width: 100%; min-height: 44px; padding: 5px 4px; border: 0; border-bottom: 1px solid #000; background: #fff; color: #000; text-align: left; line-height: 1.25; cursor: pointer; }
 .film-archive .film-roll.is-selected { background: #000; color: #fff; }
 .film-archive .film-roll:hover:not(.is-selected) { background: #eee; }
-.film-stock-cover { width: 40px; height: 32px; object-fit: contain; object-position: center; image-rendering: auto; flex-shrink: 0; }
+.film-stock-cover { width: 32px; height: 30px; object-fit: contain; object-position: center; image-rendering: auto; flex-shrink: 0; }
 .film-stock-cover--generic { color: #000; }
 .film-roll__copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .film-roll__copy strong { font-size: 11px; line-height: 1.2; }
+.film-roll__title { display: inline-block; max-width: 100%; vertical-align: top; }
 .film-roll__copy > span { font-size: 10px; font-weight: normal; }
 .film-roll-detail { border: 1px solid #000; padding: 6px; background: #fff; }
 .film-detail-heading { margin-bottom: 3px; }
@@ -77,7 +78,7 @@
 .is-compact .film-directory-toggle, .is-compact .film-toolbar__count { font-size: var(--finder-content-size, 12px); }
 .is-compact .film-toolbar__title { display: none; }
 .is-compact .film-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-.is-compact .film-roll { min-height: calc(44px / var(--finder-scale, 1)); }
+.is-compact .film-roll { gap: 6px; padding-inline: 5px; min-height: calc(44px / var(--finder-scale, 1)); }
 .is-compact .film-stock-cover { width: 40px; height: 32px; }
 .is-compact .film-roll__copy strong { font-size: var(--finder-content-size, 12px); }
 .is-compact .film-roll__copy > span { font-size: calc(var(--finder-content-size, 12px) * .9); }
