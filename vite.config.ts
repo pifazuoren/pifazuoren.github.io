@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { cp } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { readingPagesPlugin } from './scripts/reading-pages.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 
@@ -12,7 +13,7 @@ export default defineConfig(({ mode }) => {
   const outDir = demo ? 'dist-film-demo' : 'dist';
   return {
     base: '/',
-    plugins: [react(), demo && {
+    plugins: [react(), readingPagesPlugin(root), demo && {
       name: 'copy-film-demo-public',
       apply: 'build',
       async writeBundle() {

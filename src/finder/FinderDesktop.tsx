@@ -4,6 +4,7 @@ import { PersonalContent } from '../apps/PersonalContent';
 import { contentItems, contentTitles } from '../content/siteContent';
 import type { ContentId } from '../content/siteContent';
 import { PixelIcon } from './PixelIcon';
+import type { PixelIconKind } from './PixelIcon';
 import { DESKTOP_WIDTH, initialWindowState, windowReducer } from './windowState';
 import type { WindowFrame } from './windowState';
 import { useSiteMusic } from '../hooks/useSiteMusic';
@@ -19,6 +20,7 @@ const extraTitles: Record<string, string> = { macintosh: 'Macintosh', trash: 'Tr
 const isContent = (id: string): id is ContentId => Object.hasOwn(contentTitles, id);
 const validId = (id: string) => isContent(id) || Object.hasOwn(extraTitles, id);
 const titleFor = (id: string) => isContent(id) ? contentTitles[id] : extraTitles[id] ?? id;
+const welcomeStorageKey = 'macintosh-finder-entered';
 
 /** A single persistent 512×342 DOM desktop. The hardware/focus host owns scaling. */
 export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overview' }: { initialOpen?: string[]; onOpenDisk?: () => void; viewKey?: string }) {
@@ -28,14 +30,27 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
   const drag = useRef<Drag | null>(null);
   const pointerKind = useRef('mouse');
   const pendingFocus = useRef<string | null | undefined>(undefined);
-  const [windows, dispatch] = useReducer(windowReducer, initialOpen.filter(validId), initialWindowState);
+  const initialIds = useRef(initialOpen.filter(validId)).current;
+  const [windows, dispatch] = useReducer(windowReducer, initialIds, initialWindowState);
   const [selected, setSelected] = useState<string | null>(null);
   const [menu, setMenu] = useState<MenuName | null>(null);
   const [view, setView] = useState<'icons' | 'list'>('icons');
   const [announcement, setAnnouncement] = useState('');
+  const [welcome, setWelcome] = useState(() => {
+    try { return initialIds.length === 0 && localStorage.getItem(welcomeStorageKey) !== 'true'; }
+    catch { return initialIds.length === 0; }
+  });
   const music = useSiteMusic();
   const menuId = `finder-menu-${useId().replaceAll(':', '')}`;
   const activeId = windows.order.at(-1);
+  const showWelcome = welcome && viewKey === 'overview' && !activeId;
+  const welcomeId = `${menuId}-welcome`;
+
+  useEffect(() => {
+    if (initialIds.length) {
+      try { localStorage.setItem(welcomeStorageKey, 'true'); } catch { /* Storage is optional. */ }
+    }
+  }, [initialIds]);
 
   useEffect(() => {
     const outside = (event: globalThis.PointerEvent) => {
@@ -56,6 +71,8 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
 
   function openWindow(id: string) {
     if (!validId(id)) return;
+    setWelcome(false);
+    try { localStorage.setItem(welcomeStorageKey, 'true'); } catch { /* Storage is optional. */ }
     pendingFocus.current = id;
     dispatch({ type: 'open', id });
     if (id === 'macintosh') onOpenDisk?.();
@@ -189,16 +206,17 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
     }
   }
 
-  function icon(id: string, kind: 'disk' | 'trash' | 'folder' | 'document', location: 'desktop' | 'folder') {
+  function icon(id: string, kind: PixelIconKind, location: 'desktop' | 'folder') {
     const label = titleFor(id);
     const quickOpen = id === 'macintosh' && Boolean(onOpenDisk);
     return <button key={id} type="button" className={`finder-icon finder-icon--${location}${selected === id ? ' is-selected' : ''}`}
       data-testid={`icon-${id}`} aria-label={label} aria-pressed={selected === id}
+      aria-describedby={id === 'macintosh' && showWelcome ? welcomeId : undefined}
       onPointerDown={event => { pointerKind.current = event.pointerType; }}
       onClick={event => { event.stopPropagation(); setSelected(id); setMenu(null); if ((quickOpen && event.detail < 2) || pointerKind.current === 'touch') openWindow(id); }}
       onDoubleClick={event => { event.preventDefault(); event.stopPropagation(); if (!quickOpen) openWindow(id); }}
-      onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); openWindow(id); } }}>
-      <span className="finder-icon-picture"><PixelIcon kind={kind} size={32}/></span><span className="finder-icon-label">{label}</span>
+      onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openWindow(id); } }}>
+      <span className="finder-icon-picture"><PixelIcon kind={id === 'photography' ? 'film' : id === 'notes' ? 'notes' : kind} size={32}/></span><span className="finder-icon-label">{label}</span>
     </button>;
   }
 
@@ -210,7 +228,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
           aria-expanded={menu === name} aria-controls={menu === name ? menuId : undefined}
           className={`finder-menu-trigger${menu === name ? ' is-open' : ''}`}
           onClick={() => setMenu(menu === name ? null : name)} onKeyDown={event => menuKey(event, name)}
-          onPointerEnter={() => { if (menu) setMenu(name); }}>
+          onPointerEnter={event => { if (menu && event.pointerType !== 'touch') setMenu(name); }}>
           {name === 'Apple' ? <PixelIcon kind="apple" size={15}/> : name}
         </button>
         {menu === name && <div className="finder-menu-panel" id={menuId} role="menu" aria-label={`${name} menu`} ref={menuPanel}
@@ -224,7 +242,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
             aria-checked={entry.checked} disabled={!entry.action} className={`finder-menu-entry${entry.divider ? ' has-divider' : ''}`}
             onClick={() => {
               entry.action?.(); setMenu(null);
-              if (entry.music) menuBar.current?.querySelector<HTMLButtonElement>(`[data-menu="${name}"]`)?.focus({ preventScroll: true });
+              if (entry.music || name === 'View') menuBar.current?.querySelector<HTMLButtonElement>(`[data-menu="${name}"]`)?.focus({ preventScroll: true });
             }}>
             <span className="finder-menu-check" aria-hidden="true">{entry.checked ? '✓' : ''}</span>
             <span>{entry.label}</span><span className="finder-menu-shortcut" aria-hidden="true">{entry.shortcut}</span>
@@ -237,6 +255,10 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
       <div className="finder-disk-position">{icon('macintosh', 'disk', 'desktop')}</div>
       <div className="finder-trash-position">{icon('trash', 'trash', 'desktop')}</div>
     </div>
+    {showWelcome && <p className="finder-welcome" id={welcomeId} data-testid="finder-welcome">
+      <span className="finder-welcome-pointer">打开 Macintosh，看看文件。</span>
+      <span className="finder-welcome-touch">轻点 Macintosh，看看文件。</span>
+    </p>}
     {Object.values(windows.frames).map(frame => {
       const active = activeId === frame.id;
       const title = titleFor(frame.id);
@@ -262,7 +284,7 @@ export function FinderDesktop({ initialOpen = [], onOpenDisk, viewKey = 'overvie
           : frame.id === 'help' ? <div className="finder-help"><h2>Welcome to Macintosh.</h2><p>打开右上角 Macintosh 软盘，浏览孙翌的个人资料。</p>
             <dl><dt>鼠标</dt><dd>{onOpenDisk && '单击 Macintosh 软盘，机身会拉近。'}双击文件图标打开，拖动标题栏移动窗口，点左上角小方框关闭。</dd>
               <dt>触屏</dt><dd>轻点图标即可打开。可在机身外放大屏幕后阅读与操作。</dd>
-              <dt>键盘</dt><dd>Tab 切换控件，Enter 打开图标。标题栏聚焦后使用方向键移动窗口。菜单支持方向键，Esc 收起菜单。</dd></dl>
+              <dt>键盘</dt><dd>Tab 切换控件，Enter 或空格打开图标。标题栏聚焦后使用方向键移动窗口。菜单支持方向键，Esc 收起菜单。</dd></dl>
             <p>这是以 1984 System 1 为视觉参考的新网页。灰色菜单项当前不可用。</p></div>
           : !isContent(frame.id) ? null
           : frame.id === 'photography' ? <Suspense fallback={<p role="status">Opening Film Archive…</p>}>

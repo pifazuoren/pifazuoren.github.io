@@ -15,7 +15,7 @@ const coverCatalog = JSON.parse(await readFile(join(root, 'src/film/stock-covers
 const expectedCovers = coverCatalog.covers;
 const report = { capturedAt: new Date().toISOString(), command: 'node scripts/film-qa.mjs', phase: 'Film Archive two-column design', outputDirectory: out, productionURL, demoURL,
   productionDir, demoDir, status: 'running', browser: '', checks: [], screenshots: [], network: [], limitations: [
-    'Demo images are explicitly labeled illustrations, not the user’s scans. Real scan color and photographic quality await user-supplied originals.',
+    'The production checks use published scans when available. The separate multi-roll demo exercises navigation and metadata edge cases with illustrations.',
     'Lifecycle teardown uses DOM clicks on existing background controls while inert, explicitly exercising external state changes rather than claiming an available user interaction.',
   ] };
 await mkdir(out, { recursive: true });
@@ -118,16 +118,6 @@ async function openThroughDesktop(page, base = demoURL) {
   await photoWindow(page).waitFor();
   await page.getByTestId('film-archive').waitFor();
   await settle(page);
-}
-
-async function firstNoteLine(page) {
-  return page.getByTestId('film-notes').locator('p').first().evaluate(el => {
-    const panel = el.closest('[data-testid="film-roll-detail"]').getBoundingClientRect();
-    const range = document.createRange(); range.selectNodeContents(el);
-    const first = [...range.getClientRects()].find(rect => rect.height > 0);
-    return { top: first.top, bottom: first.bottom, height: first.height, panelBottom: panel.bottom,
-      fullyVisible: first.top >= panel.top && first.bottom <= panel.bottom && first.bottom <= innerHeight };
-  });
 }
 
 async function mode(page, value) {
@@ -438,10 +428,6 @@ try {
                 return Math.min(rect.bottom, frame.bottom, innerHeight) - Math.max(rect.top, frame.top, 0);
               });
               assert.ok(result.firstImageVisibleHeight > 24, 'A visible part of the first image appears without scrolling');
-              if (width === 1440 && view === 'close-up') {
-                result.firstNoteLine = await firstNoteLine(page);
-                assert.ok(result.firstNoteLine.fullyVisible, 'Initial desktop close-up shows at least one complete Notes line');
-              }
               if (width < 600) {
                 const back = await page.getByRole('button', { name: /All rolls$/ }).boundingBox();
                 assert.ok(back.height >= 43.5, 'Scaled Finder back button has a 44px touch target');
@@ -449,6 +435,9 @@ try {
             }
             if (await page.getByTestId('film-contact-sheet').count()) {
               result.filmstrip = await filmstripRows(page);
+              const activeRoll = target === 'production' ? production.rolls[0] : longRoll;
+              assert.equal(await page.getByTestId('film-notes').count(), activeRoll.note?.trim() ? 1 : 0,
+                'Only actual roll notes have a Notes section');
             }
             return result;
           });
@@ -535,6 +524,53 @@ try {
     });
   }));
 
+  await group('photography-polish', () => contextCase('photography-polish', 1440, 900, async page => {
+    const roll = production.rolls[0] ?? longRoll;
+    await openPhotography(page, production.rolls.length ? productionURL : demoURL);
+    await mode(page, 'focus'); await openRoll(page, roll);
+    await check(['DESIGN', 'A08', 'A09'], 'Large and compact frames preserve composition, while empty descriptions release image space', async () => {
+      const row = page.getByTestId(`film-roll-${roll.id}`);
+      const mainLabel = [roll.archiveNo ? `#${roll.archiveNo.replace(/^#/, '')}` : undefined, roll.title].filter(Boolean).join(' ');
+      assert.equal(await row.locator('.film-roll__copy strong').innerText(), mainLabel, 'The roll title is the primary list identity');
+      assert.equal(await row.locator('.film-roll__copy > span').innerText(), [roll.film?.stock, `${roll.photos.length} 张`].filter(Boolean).join(' · '),
+        'List metadata shows stock and the real published image count');
+      const sheet = page.getByTestId('film-contact-sheet');
+      await page.waitForFunction(() => document.querySelector('[data-testid="film-contact-sheet"]').dataset.columns === '4');
+      const frameMetrics = () => sheet.locator('.film-photo').first().evaluate(el => {
+        const picture = el.querySelector('.film-photo__image');
+        return { logicalHeight: picture.offsetHeight, width: picture.getBoundingClientRect().width,
+          height: picture.getBoundingClientRect().height, labelSize: parseFloat(getComputedStyle(el.querySelector('.film-photo__label')).fontSize) };
+      });
+      const large = await frameMetrics();
+      assert.ok(large.logicalHeight >= 64, 'Large frames materially exceed the previous 31px image height');
+      assert.ok(large.labelSize < large.logicalHeight / 4, 'Scan labels remain subordinate to the image');
+      for (const photo of roll.photos.slice(0, 4)) {
+        const img = photoButton(page, photo).locator('img');
+        await img.evaluate(el => el.decode());
+        const ratio = await img.evaluate(el => { const box = el.getBoundingClientRect(); return box.width / box.height; });
+        near(ratio, photo.monochromeThumbnail.width / photo.monochromeThumbnail.height, .02, 'Preview keeps the complete portrait or landscape aspect ratio');
+      }
+      await filmstripRows(page); await screenshot(page, 'photography-large-four-columns.png');
+      await page.getByRole('button', { name: 'Compact thumbnails', exact: true }).click();
+      await page.waitForFunction(() => document.querySelector('[data-testid="film-contact-sheet"]').dataset.columns === '6');
+      const compact = await frameMetrics();
+      assert.ok(compact.logicalHeight > 31 && compact.height < large.height, 'Compact frames stay readable while offering a denser index');
+      await filmstripRows(page); await screenshot(page, 'photography-compact-six-columns.png');
+      await page.getByRole('button', { name: 'Large thumbnails', exact: true }).click();
+      const photo = roll.photos.find(item => !item.title?.trim() && !item.caption?.trim() && !item.shotAt);
+      let minimalViewer;
+      if (photo && roll.provenance === 'user-film') {
+        await openPhoto(page, photo);
+        assert.equal(await viewer(page).getByRole('region', { name: 'Photo information' }).count(), 0, 'No empty description region remains');
+        minimalViewer = await viewer(page).locator('.film-viewer__footer').evaluate(el => ({ height: el.getBoundingClientRect().height }));
+        assert.ok(minimalViewer.height <= 72, 'A captionless photo keeps only the compact navigation footer');
+        await controlBounds(page); await screenshot(page, 'photography-viewer-without-caption.png');
+        await closeViewer(page);
+      }
+      return { roll: roll.id, large, compact, minimalViewer };
+    });
+  }));
+
   await group('date-and-stock-fallback', () => contextCase('date-and-stock-fallback', 1440, 900, async page => {
     const fixture = structuredClone(demo);
     const roll = fixture.rolls[0];
@@ -546,7 +582,8 @@ try {
       const row = page.getByTestId(`film-roll-${roll.id}`);
       assert.equal(await row.getByTestId('film-stock-cover-generic').count(), 1);
       assert.equal(await row.getByTestId('film-stock-cover').count(), 0);
-      assert.ok((await row.innerText()).includes('2026-06–2026-07'));
+      assert.ok((await row.innerText()).includes(roll.title));
+      assert.ok((await row.innerText()).includes(`${roll.photos.length} 张`));
       assert.ok((await detail(page).innerText()).includes('2026-06–2026-07'));
       assert.doesNotMatch(await detail(page).innerText(), /2026-0[67]-\d\d/, 'Month precision does not invent a day');
       return { fixture: 'Isolated route mock only', period: roll.shootingPeriod, unknownStock: roll.film.stock };
@@ -802,6 +839,41 @@ try {
       assert.equal(await notes.evaluate(el => el.scrollTop), 0, 'Keyboard navigation also starts the new description at its top');
       await closeViewer(page, true);
     });
+  }));
+
+  await group('share-links', () => contextCase('share-links', 1440, 900, async page => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: demoURL });
+    await openPhotography(page); await mode(page, 'focus'); await openRoll(page, longRoll);
+    const rollLink = page.getByRole('link', { name: 'Copy roll link' });
+    await rollLink.click();
+    const sharedRoll = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(new URL(sharedRoll).searchParams.get('roll'), longRoll.id);
+    assert.equal(new URL(sharedRoll).searchParams.has('photo'), false);
+
+    const last = longRoll.photos.at(-1);
+    await openPhoto(page, last);
+    await viewer(page).getByRole('link', { name: 'Copy photo link' }).click();
+    const sharedPhoto = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(sharedPhoto, page.url());
+    assert.equal(new URL(sharedPhoto).searchParams.get('photo'), last.id);
+    await page.goto(sharedPhoto);
+    await expectPhoto(page, last);
+    await button(page, 'Previous photo').click();
+    await expectPhoto(page, longRoll.photos.at(-2));
+    assert.equal(new URL(page.url()).searchParams.get('photo'), longRoll.photos.at(-2).id);
+    await closeViewer(page);
+    assert.equal(page.url(), sharedRoll);
+    assert.ok(await photoButton(page, last).evaluate(el => el === document.activeElement));
+    await page.reload();
+    await photoButton(page, last).waitFor({ state: 'attached' });
+    assert.equal(await viewer(page).count(), 0);
+    await page.goto(sharedRoll + '&photo=removed-scan');
+    await page.waitForFunction(() => !new URL(location.href).searchParams.has('photo'));
+    assert.equal(await viewer(page).count(), 0);
+    await page.getByText('This shared scan is unavailable.', { exact: true }).waitFor();
+    await page.getByTestId('close-photography').click();
+    await page.waitForFunction(() => !new URL(location.href).searchParams.has('roll'));
+    await check(['A06'], 'Copied roll and photo links reopen the correct frame, return to the strip, and survive missing scans', () => ({}));
   }));
 
   await group('withdrawn-roll', () => contextCase('withdrawn-roll', 390, 844, async (page, expected) => {

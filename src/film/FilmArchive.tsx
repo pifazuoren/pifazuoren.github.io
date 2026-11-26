@@ -2,13 +2,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Photo, RenderableRoll } from './catalog';
 import { imageUrl, loadCatalog } from './catalog';
 import { FilmViewer } from './FilmViewer';
+import { FilmShareLink } from './FilmShareLink';
+import { syncFilmAddress } from './filmLinks';
 import { archiveNumber, compactPeriodLabel, photoLabel } from './presentation';
 import { filmStockCovers, getFilmStockCover } from './stockCovers';
 import './film.css';
 
 type Props = { open: boolean; viewKey: string };
 type ViewerSession = {
-  rollId: string; photoId: string; originPhotoId: string; originScrollTop: number; viewKey: string;
+  rollId: string; photoId: string; originPhotoId: string; originScrollTop: number | null; viewKey: string;
 };
 
 function FolderIcon() {
@@ -51,9 +53,9 @@ function RollDetails({ roll }: { roll: RenderableRoll }) {
     ['Box ISO', roll.film?.boxIso?.toString()], ['Exposure index', roll.film?.exposureIndex?.toString()],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
   return <>
-    <section className="film-note" data-testid="film-notes" aria-label="Roll notes">
-      <h3><NoteIcon />Notes</h3><p className={roll.note ? undefined : 'film-note__empty'}>{roll.note || 'No notes yet.'}</p>
-    </section>
+    {roll.note?.trim() && <section className="film-note" data-testid="film-notes" aria-label="Roll notes">
+      <h3><NoteIcon />Notes</h3><p>{roll.note}</p>
+    </section>}
     {facts.length > 0 && <dl className="film-roll-facts">
       {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>}
@@ -69,11 +71,11 @@ function Thumbnail({ photo }: { photo: Photo }) {
 }
 
 const stockId = (stock: string) => stock.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const stockName = (stock: string) => stock.replace(/^(Kodak|Fujifilm)\s+/i, '');
 
 export function FilmArchive({ open, viewKey }: Props) {
   const root = useRef<HTMLElement>(null);
   const detail = useRef<HTMLElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLElement>(null);
   const detailHeading = useRef<HTMLHeadingElement>(null);
   const returnButton = useRef<HTMLButtonElement>(null);
@@ -85,15 +87,20 @@ export function FilmArchive({ open, viewKey }: Props) {
   const stockButtons = useRef(new Map<string, HTMLButtonElement>());
   const restoreFrame = useRef<number | undefined>(undefined);
   const initialized = useRef(false);
+  const liveView = useRef(viewKey);
+  useLayoutEffect(() => { liveView.current = viewKey; }, [viewKey]);
   const [rolls, setRolls] = useState<RenderableRoll[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [rollId, setRollId] = useState<string | null>(null);
   const [selectedStock, setSelectedStock] = useState(filmStockCovers[0]?.stock);
   const [selectedPhotoId, setSelectedPhotoId] = useState<string | null>(null);
+  const [linkNotice, setLinkNotice] = useState('');
   const [viewer, setViewer] = useState<ViewerSession | null>(null);
   const [compact, setCompact] = useState(false);
   const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [density, setDensity] = useState<'large' | 'compact'>('large');
+  const [columns, setColumns] = useState(4);
   const currentRoll = rolls.find(roll => roll.id === rollId);
   const viewerRoll = viewer && rolls.find(roll => roll.id === viewer.rollId);
   const activeViewer = open && viewer?.viewKey === viewKey && viewerRoll
@@ -102,16 +109,26 @@ export function FilmArchive({ open, viewKey }: Props) {
   useLayoutEffect(() => {
     const node = root.current;
     if (!node) return;
-    const measure = () => setCompact(node.clientWidth < 330
-      || (window.innerWidth < 700 && node.getBoundingClientRect().width < 440));
-    const observer = new ResizeObserver(measure);
+    const measure = () => {
+      setCompact(node.clientWidth < 330 || (window.innerWidth < 700 && node.getBoundingClientRect().width < 440));
+      const preferredColumns = density === 'large' ? 4 : 6;
+      const scale = Number.parseFloat(getComputedStyle(node).getPropertyValue('--finder-scale')) || 1;
+      const width = (sheet.current?.clientWidth ?? 0) * scale;
+      // Keep the miniature desktop recognizable; enlarged views use their actual screen space.
+      setColumns(viewKey === 'overview' || !width ? preferredColumns
+        : Math.max(1, Math.min(preferredColumns, Math.floor(width / (density === 'large' ? 88 : 56)))));
+    };
+    let frame = 0;
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
+    const observer = new ResizeObserver(schedule);
     observer.observe(node);
+    if (sheet.current) observer.observe(sheet.current);
     const screen = node.closest('.crt-raster');
     if (screen) observer.observe(screen);
-    const frame = requestAnimationFrame(measure);
-    window.addEventListener('resize', measure);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', measure); };
-  }, [viewKey]);
+    schedule();
+    window.addEventListener('resize', schedule);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('resize', schedule); };
+  }, [viewKey, currentRoll?.id, density]);
 
   useEffect(() => {
     if (!open) return;
@@ -119,12 +136,22 @@ export function FilmArchive({ open, viewKey }: Props) {
     setStatus('loading');
     loadCatalog().then(catalog => {
       if (cancelled) return;
+      const params = new URLSearchParams(window.location.search);
+      const linkedRoll = !initialized.current && catalog.rolls.find(roll => roll.id === params.get('roll'));
       if (!initialized.current) {
         setDirectoryOpen(catalog.rolls.length === 0 && filmStockCovers.length > 0);
+        const photo = linkedRoll && linkedRoll.photos.find(item => item.id === params.get('photo'));
+        if (params.has('roll') && !linkedRoll) setLinkNotice('This shared roll is unavailable.');
+        else if (params.has('photo') && !photo) setLinkNotice('This shared scan is unavailable.');
+        if (linkedRoll && photo) {
+          setSelectedPhotoId(photo.id);
+          setViewer({ rollId: linkedRoll.id, photoId: photo.id, originPhotoId: photo.id, originScrollTop: null, viewKey: liveView.current });
+        }
         initialized.current = true;
       }
       setRolls(catalog.rolls);
       setRollId(previous => {
+        if (linkedRoll) return linkedRoll.id;
         if (catalog.rolls.some(roll => roll.id === previous)) return previous;
         if (previous) { pendingScroll.current = 0; pendingFocus.current = 'detail'; }
         return catalog.rolls[0]?.id ?? null;
@@ -135,6 +162,11 @@ export function FilmArchive({ open, viewKey }: Props) {
   }, [loadAttempt, open]);
 
   useEffect(() => {
+    if (!open || status === 'ready') syncFilmAddress(open, rollId, activeViewer?.photoId);
+  }, [open, status, rollId, activeViewer?.photoId]);
+
+  useEffect(() => {
+    if (!open) setLinkNotice('');
     if (!open || (viewer && viewer.viewKey !== viewKey)) setViewer(null);
   }, [open, viewKey, viewer]);
 
@@ -158,6 +190,7 @@ export function FilmArchive({ open, viewKey }: Props) {
   }, []);
 
   function openRoll(roll: RenderableRoll) {
+    setLinkNotice('');
     if (rollId && !detail.current?.hidden) scrollByRoll.current.set(rollId, detail.current?.scrollTop ?? 0);
     pendingScroll.current = scrollByRoll.current.get(roll.id) ?? 0;
     pendingFocus.current = 'detail';
@@ -187,6 +220,7 @@ export function FilmArchive({ open, viewKey }: Props) {
   }
 
   function openPhoto(roll: RenderableRoll, photo: Photo, trigger: HTMLButtonElement) {
+    setLinkNotice('');
     if (restoreFrame.current !== undefined) cancelAnimationFrame(restoreFrame.current);
     const originScrollTop = detail.current?.scrollTop ?? 0;
     originTrigger.current = trigger;
@@ -202,8 +236,14 @@ export function FilmArchive({ open, viewKey }: Props) {
     restoreFrame.current = requestAnimationFrame(() => {
       const host = detail.current;
       if (!host || host.closest('[hidden]')) return;
-      host.scrollTop = session.originScrollTop;
-      const trigger = originTrigger.current;
+      let trigger = originTrigger.current;
+      if (session.originScrollTop === null) {
+        // A shared link has no originating click. Reveal its own frame in the index.
+        trigger = host.querySelector<HTMLButtonElement>(`[data-film-photo="${CSS.escape(session.originPhotoId)}"]`);
+        trigger?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      } else {
+        host.scrollTop = session.originScrollTop;
+      }
       (trigger?.isConnected ? trigger : detailHeading.current ?? returnButton.current ?? root.current)?.focus({ preventScroll: true });
     });
   }
@@ -218,14 +258,19 @@ export function FilmArchive({ open, viewKey }: Props) {
   const hasRolls = rolls.length > 0;
   const hasDirectory = hasRolls || filmStockCovers.length > 0;
   const showingDirectory = directoryOpen && hasDirectory;
+  const photoCount = <span className="film-toolbar__count" data-testid="film-photo-count">{currentRoll?.photos.length ?? 0} {currentRoll?.photos.length === 1 ? 'photo' : 'photos'}</span>;
 
   return <section className={`film-archive${compact ? ' is-compact' : ''}${showingDirectory ? ' is-directory-open' : ''}`}
-    data-testid="film-archive" ref={root} tabIndex={-1} aria-label="Film Archive">
+    data-testid="film-archive" data-view={viewKey} ref={root} tabIndex={-1} aria-label="Film Archive">
     <header className="film-toolbar">
       <button type="button" className="film-directory-toggle" ref={returnButton} aria-label={hasRolls ? 'All rolls' : 'Film stocks'}
         aria-expanded={compact ? showingDirectory : true} disabled={!hasDirectory} onClick={allRolls}><FolderIcon /><span>{hasRolls ? 'All rolls' : 'Film stocks'}</span></button>
       <strong className="film-toolbar__title">{hasRolls ? `Film archive (${rolls.length} ${rolls.length === 1 ? 'roll' : 'rolls'})` : 'Film packaging'}</strong>
-      <span className="film-toolbar__count" data-testid="film-photo-count">{currentRoll?.photos.length ?? 0} {currentRoll?.photos.length === 1 ? 'photo' : 'photos'}</span>
+      {currentRoll && !(compact && showingDirectory) && <div className="film-sheet-controls" role="group" aria-label="Contact sheet density">
+        <button type="button" aria-label="Large thumbnails" aria-pressed={density === 'large'} onClick={() => setDensity('large')}>Large</button>
+        <button type="button" aria-label="Compact thumbnails" aria-pressed={density === 'compact'} onClick={() => setDensity('compact')}>Compact</button>
+      </div>}
+      {currentRoll && compact && !showingDirectory ? <FilmShareLink key={currentRoll.id} roll={currentRoll.id}>{photoCount}</FilmShareLink> : photoCount}
     </header>
     <div className="film-layout">
       <nav className="film-roll-list film-scroll" data-testid="film-roll-list" aria-label={hasRolls ? 'Film rolls' : 'Film stocks'}
@@ -234,8 +279,8 @@ export function FilmArchive({ open, viewKey }: Props) {
           ref={element => { if (element) rollButtons.current.set(roll.id, element); else rollButtons.current.delete(roll.id); }}
           data-testid={`film-roll-${roll.id}`} aria-label={`Open roll: ${roll.title}`} aria-pressed={roll.id === rollId} onClick={() => openRoll(roll)}>
           <StockCover stock={roll.film?.stock} />
-          <span className="film-roll__copy"><strong>{[archiveNumber(roll), roll.film?.stock ? stockName(roll.film.stock) : roll.title].filter(Boolean).join(' ')}</strong>
-            <span>{[compactPeriodLabel(roll), roll.film?.exposures ? `${roll.film.exposures} exp` : undefined].filter(Boolean).join(' · ')}</span>
+          <span className="film-roll__copy"><strong>{[archiveNumber(roll), roll.title].filter(Boolean).join(' ')}</strong>
+            <span>{[roll.film?.stock, `${roll.photos.length} 张`].filter(Boolean).join(' · ')}</span>
           </span>
         </button>) : filmStockCovers.map(cover => <button key={cover.stock} type="button"
           ref={element => { if (element) stockButtons.current.set(cover.stock, element); else stockButtons.current.delete(cover.stock); }}
@@ -252,15 +297,18 @@ export function FilmArchive({ open, viewKey }: Props) {
       <article className="film-roll-detail film-scroll" data-testid="film-roll-detail" data-reading-pane ref={detail} tabIndex={0}
         aria-label="Roll details" hidden={compact && showingDirectory}>
         <header className="film-detail-heading">
+          {currentRoll && !compact && <FilmShareLink key={currentRoll.id} roll={currentRoll.id} />}
           <h2 ref={detailHeading} tabIndex={-1}>{currentRoll ? [archiveNumber(currentRoll), currentRoll.title].filter(Boolean).join(' ') : selectedStock ?? 'Film Archive'}</h2>
           {currentRoll && <p>{rollMeta}{currentRoll.provenance === 'demo-illustration' && <span className="film-demo-notice" aria-label="Demo illustrations — not personal photographs">{rollMeta ? ' · ' : ''}Demo illustrations</span>}</p>}
         </header>
         {loadError}
+        {linkNotice && <p className="film-status" role="status">{linkNotice}</p>}
         {currentRoll ? <>
-          <div className="film-contact-sheet" data-testid="film-contact-sheet">
+          <div className={`film-contact-sheet film-contact-sheet--${density}`} data-testid="film-contact-sheet" data-density={density}
+            data-columns={columns} ref={sheet} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
             {currentRoll.photos.map((photo, index) => <button key={photo.id} type="button"
               className={`film-photo${selectedPhotoId === photo.id ? ' is-selected' : ''}`}
-              data-testid={`film-photo-${photo.id}`} aria-label={`View ${photoLabel(photo, index)}`}
+              data-film-photo={photo.id} data-testid={`film-photo-${photo.id}`} aria-label={`View ${photoLabel(photo, index)}`}
               onClick={event => { event.stopPropagation(); openPhoto(currentRoll, photo, event.currentTarget); }}>
               <span className="film-photo__image"><Thumbnail photo={photo} /></span>
               <span className="film-photo__label" title={photo.frameNo ? undefined : photo.scanNo ? photoLabel(photo, index) : `Frame number not recorded · Photo ${index + 1}`}>

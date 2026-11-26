@@ -6,6 +6,7 @@ import type { ControllerRef, SlideImage } from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import type { RenderableRoll } from './catalog';
 import { imageUrl } from './catalog';
+import { FilmShareLink } from './FilmShareLink';
 import { formatDate, photoLabel } from './presentation';
 
 type Props = {
@@ -57,7 +58,8 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
   useLayoutEffect(() => {
     if (notes.current) notes.current.scrollTop = 0;
     if (restoreNotesFocus.current) {
-      notes.current?.focus({ preventScroll: true });
+      if (notes.current) notes.current.focus({ preventScroll: true });
+      else controller.current?.focus();
       restoreNotesFocus.current = false;
     }
   }, [photoId]);
@@ -65,14 +67,16 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
   if (!photo) return null;
   const frame = photoLabel(photo, index);
   const date = formatDate(photo.shotAt);
+  const hasDescription = Boolean(photo.title?.trim() || photo.caption?.trim() || date || roll.provenance === 'demo-illustration');
   return <Lightbox open close={onClose} slides={slides} index={index} plugins={[Zoom]}
+    toolbar={{ buttons: [<FilmShareLink key={photoId} roll={roll.id} photo={photoId} />, 'zoom', 'close'] }}
     carousel={{ finite: true, preload: 1, imageFit: 'contain', padding: 16 }}
     controller={{ ref: controller, closeOnEscape: true, closeOnBackdropClick: false, closeOnPullDown: false, closeOnPullUp: false }}
     animation={{ fade: 0, swipe: 220, navigation: 220 }}
     zoom={{ maxZoomPixelRatio: 1, scrollToZoom: true }}
     labels={{ Lightbox: 'Film viewer', Previous: 'Previous photo', Next: 'Next photo', Close: 'Close viewer' }}
     portal={{ root: document.body, container: {
-      className: 'film-viewer',
+      className: `film-viewer${hasDescription ? '' : ' film-viewer--minimal'}`,
       ...{ 'data-testid': 'film-viewer', 'data-photo-id': photoId, 'data-origin-photo-id': originPhotoId, 'data-zoom': zoom },
       onFocus: event => event.stopPropagation(),
       onKeyDown: containKeyboard,
@@ -103,7 +107,7 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
             <strong>{frame}</strong><span>{index + 1} / {roll.photos.length}</span>
           </div>
           {/* Replacing the scroll node also discards the previous photo's native scroll momentum. */}
-          <div key={photo.id} className="film-viewer__notes" ref={notes} role="region" tabIndex={0} aria-label="Photo information"
+          {hasDescription && <div key={photo.id} className="film-viewer__notes" ref={notes} role="region" tabIndex={0} aria-label="Photo information"
             onPointerDown={event => event.stopPropagation()} onPointerMove={event => event.stopPropagation()}
             onPointerUp={event => event.stopPropagation()}
             onWheelCapture={event => event.stopPropagation()}
@@ -113,7 +117,7 @@ export function FilmViewer({ roll, photoId, originPhotoId, onPhotoChange, onClos
             {roll.provenance === 'demo-illustration' && <p className="film-viewer__demo">Demo illustration — not a personal photograph</p>}
             {(photo.title || date) && <p className="film-viewer__title">{photo.title && <strong>{photo.title}</strong>}{date && <span>{date}</span>}</p>}
             {photo.caption && <p>{photo.caption}</p>}
-          </div>
+          </div>}
         </div>
       </>,
       iconError: () => <div className="film-viewer__error" role="alert"

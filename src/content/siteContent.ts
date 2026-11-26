@@ -1,3 +1,5 @@
+import { publishedNotes } from './deskNotes.mjs';
+
 export type ContentId =
   | 'about'
   | 'research'
@@ -38,6 +40,22 @@ export const siteContent = {
     'I am currently in a bit of a dilemma about the future, and I am still exploring what kind of path I want to take next.',
   ],
   research: 'I am currently researching social simulation with large language models (LLMs). I also study how LLMs can act as routers, choosing which model should handle a given query.',
+  researchQuestions: [
+    'How can large language models be used in social simulation?',
+    'How can a router choose which model should handle a given query?',
+  ],
+  projects: [{
+    title: 'A Macintosh for a personal archive',
+    kind: 'This website · In use',
+    description: 'A personal homepage inside a 1984 Macintosh 128K: a static SVG enclosure around a working, System 1-style desktop.',
+    approach: 'The design keeps personal material inside the screen. Film photography uses a monochrome contact sheet in the Finder and a separate full-color viewer for the photographs.',
+    features: ['Independent SVG hardware and DOM Finder, with no runtime 3D or emulator.', 'Movable windows, keyboard navigation, close-up and focus views.', 'A film archive, short notes, and preserved original pages and links.'],
+    href: 'https://github.com/pifazuoren/pifazuoren.github.io',
+    images: [
+      { src: '/projects/macintosh-128k-phase-1.png', alt: 'Actual Phase 1 browser screenshot of the Macintosh enclosure before the Finder was added', caption: 'Phase 1 · the enclosure, before Finder', width: 1440, height: 900 },
+      { src: '/share/macintosh-film-archive.jpg', alt: 'Current Macintosh homepage with its Photography window open', caption: 'Now · a home for photographs and notes', width: 1200, height: 630 },
+    ],
+  }],
   interests: 'My hobbies include film photography and collecting medals from various countries.',
   portrait: {
     src: '/legacy/TouXiang.png',
@@ -47,7 +65,7 @@ export const siteContent = {
   },
   github: 'https://github.com/pifazuoren',
   email: 'lalegebo@gmail.com',
-  archive: '/legacy/blog.html',
+  archive: '/blog.html',
   archiveReference: 'https://aritang.github.io/archives/',
   qr: {
     wechat: {
@@ -63,27 +81,5 @@ export const siteContent = {
       height: 1629,
     },
   },
-  notes: [
-    {
-      title: 'Desk Notes Opens',
-      date: '2026-03-21',
-      kind: 'note',
-      href: '/legacy/blog/2026-03-21-desk-notes-opens.html',
-      excerpt: 'A short opener explaining what belongs in this archive and why it lives separately from the homepage.',
-    },
-    {
-      title: 'Photo Roll Template',
-      date: '2026-03-21',
-      kind: 'template',
-      href: '/legacy/blog/2026-03-21-photo-roll-template.html',
-      excerpt: 'A starter format for image-led entries: a few photos, a short caption trail, and one compact reflection.',
-    },
-    {
-      title: 'Short Thought Template',
-      date: '2026-03-20',
-      kind: 'template',
-      href: '/legacy/blog/2026-03-20-short-thought-template.html',
-      excerpt: 'A text-first entry pattern for quick fragments, unfinished ideas, or one-day mood logs.',
-    },
-  ],
+  notes: publishedNotes,
 } as const;

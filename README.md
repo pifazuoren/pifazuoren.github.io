@@ -19,7 +19,7 @@ npm run dev
 ## 操作
 
 - 打开首页先看到整台 Macintosh。单击软盘（触屏轻点，键盘按 Enter）会打开六项资料，同时将机身和 CRT 拉近。启用系统「减少动态效果」时直接显示近景。
-- 打开 About Me、Research、Projects、Photography、Contact、Desk Notes。Photography 打开按卷整理的个人扫描。Projects 仍为空，简介、研究、兴趣、博客与联系方式来自原站。
+- Photography 按卷整理个人扫描。Projects 展示本站的机身和摄影档案设计。Desk Notes 在原窗口中打开短文，每篇文章另有可分享的独立阅读页。
 - 在 Finder 的 Special 菜单点 Play Gymnopédie No. 1，可以听萨蒂《第一号裸体舞曲》。首次点播放才加载音乐，同一菜单可暂停或继续。翻阅照片、切换窗口和缩放机身时，曲目持续播放。[录音署名与许可](public/audio/credits.html)
 - 拖动标题栏、点击窗口激活置顶、点左上角小框关闭。标题栏聚焦后可用方向键移动，Shift 加速。
 - 近景支持滚轮、触控板或手指上下滑动：向下浏览软驱和底座，向上回到 CRT。指针或手指位于长文上时优先滚动文章。
@@ -30,6 +30,8 @@ npm run dev
 ## 胶卷档案
 
 Macintosh → Photography 打开 Film Archive。左栏按卷显示真实彩色胶片包装，点选后右栏展示卷资料、带齿孔的黑白底片索引与手记。点任意一帧可在 CRT 外观看原色图、缩放与翻页，Esc 回到点入的位置。正式目录为空时，左侧可浏览包装型号，页面标明零卷、零照片。
+
+默认的大格索引可切换为 Compact 紧凑索引。卷标题旁的链接图标复制整卷地址（窄屏时在工具栏张数旁），原色看图器右上角的链接图标复制当前照片地址。复制的链接按卷和照片的固定 ID 定位，改名和重新排序后仍可使用。
 
 正式预览使用 `npm run build` 和 `npm run preview`，端口 4173。另开演示预览可运行 `npm run film:demo` 和 `npm run film:demo:preview`，端口 4174。两份构建使用同一个 Finder，演示卷来自 13 张原创插画。
 
@@ -47,6 +49,8 @@ npm run verify:preservation
 npm run preview
 node scripts/finder-qa.mjs
 node scripts/music-qa.mjs
+node --test scripts/reading-pages.test.mjs
+node scripts/reading-qa.mjs
 ```
 
 浏览器脚本使用本机 Google Chrome；可通过 `CHROME_PATH` 指定 Chromium 可执行文件、`QA_URL` 指定预览地址。默认预览端口 4173，不自动下载浏览器。当前交互验收产物在 `docs/qa/finder/`；`docs/qa/` 顶层保存 Phase 1 历史截图。旧 `scripts/browser-qa.mjs` 用于 Phase 1 提交的校准页，不适用于已删除外部文字/网格按钮的新首页。
@@ -69,7 +73,7 @@ node scripts/music-qa.mjs
 - 原站回滚标签：`archive/pre-macintosh-128k-2d-2026-11-17`
 - 已验收机身提交：`f7df579`
 - 完整原文件：`public/legacy/`，全部 SHA256 保留。
-- 构建继续保留 `/blog.html`、`/blog/*`、原图及 CSS URL。旧主页可通过 `/legacy/index.html` 访问。
+- `/blog.html` 和现有文章地址使用新版阅读样式，Home 回到 Macintosh 主页。构建将原始文件逐字节保存在 `/legacy/original/`，旧主页仍可通过 `/legacy/index.html` 访问。
 
 在这台 Mac 上，双击项目根目录的 **发布主页.command** 即可发布当前已提交的版本。首次运行会通过 Homebrew 安装 GitHub CLI（如尚未安装），并提示在浏览器中授权仓库账号。脚本将当前提交快进推送到 GitHub 的 `main`，配置 Pages 来源，等待部署成功后打开 <https://pifazuoren.github.io/>。
 

@@ -4,9 +4,9 @@
   padding: 10px 12px 12px;
   color: #000;
   background: #fff;
-  font-family: inherit;
+  font-family: var(--finder-reading-font, Arial, "PingFang SC", "Microsoft YaHei", sans-serif);
   font-size: var(--finder-content-size, 12px);
-  line-height: 1.4;
+  line-height: 1.55;
   text-align: left;
   overflow-wrap: anywhere;
   user-select: text;
@@ -61,6 +61,7 @@
   background: #fff;
   box-shadow: 1px 1px 0 #000;
   font: inherit;
+  font-family: var(--finder-ui-font, inherit);
   line-height: 1.2;
   cursor: pointer;
 }
@@ -157,3 +158,22 @@
 }
 
 .personal-content img { filter: grayscale(1); }
+
+.personal-content h3 { margin: 13px 0 5px; font-size: 1em; font-weight: 600; }
+.personal-content ul { margin: 0 0 10px; padding-left: 18px; }
+.personal-content li { margin-bottom: 5px; }
+.personal-content__section + .personal-content__section { margin-top: 14px; padding-top: 11px; border-top: 1px dotted #888; }
+.personal-content__section h2 { font-size: 1.08em; margin-bottom: 7px; }
+.personal-content .personal-content__eyebrow {
+  margin-bottom: 5px;
+  font-family: var(--finder-number-font, "Courier New", monospace);
+  font-size: .88em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.personal-content__reading-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #000; }
+.personal-content__reading-nav a { font-size: .92em; }
+.personal-content__project-images { display: grid; gap: 14px; margin: 14px 0; }
+.personal-content__project-images figure { margin: 0; }
+.personal-content__project-images img { display: block; width: 100%; height: auto; border: 1px solid #000; box-sizing: border-box; filter: none; }
+.personal-content__project-images figcaption { margin-top: 4px; font-size: .88em; }

@@ -1,0 +1,12 @@
+.film-detail-heading { position: relative; }
+.film-detail-heading:has(> .film-share) h2 { padding-inline-end: 24px; }
+.film-share { display: inline-grid; place-items: center; color: inherit; }
+.film-share svg { width: 13px; height: 13px; }
+.film-detail-heading > .film-share { position: absolute; top: -2px; right: 0; width: 20px; height: 21px; }
+.film-detail-heading > .film-share:hover { color: #fff; background: #000; }
+.film-viewer .film-share { width: 44px; min-height: 44px; }
+.film-viewer .film-viewer__heading { width: auto; right: calc(182px + max(10px, env(safe-area-inset-right, 0px))); }
+.film-viewer .film-share svg { width: 21px; height: 21px; }
+.film-viewer .film-share:is(:hover, :focus-visible) { color: #fff; outline: 1px solid currentColor; outline-offset: -4px; }
+.film-share__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.film-toolbar > .film-share { display: flex; align-items: center; gap: 4px; min-height: calc(44px / var(--finder-scale, 1)); margin-left: auto; }

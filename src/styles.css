@@ -18,6 +18,9 @@ figcaption{display:flex;justify-content:space-between;padding:0 5%;margin-top:0;
 .screen-control { position: absolute; z-index: 5; bottom: -22px; right: 4%; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #77786b; opacity: .65; padding: 12px; }
 .screen-control svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: square; }
 .screen-control:hover, .screen-control:focus-visible { opacity: 1; background: #ccc9ba44; }
+.screen-control-label { position: absolute; right: calc(100% + 4px); top: 50%; transform: translateY(-50%); padding: 5px 7px; border: 1px solid #bab8aa; background: #f7f6f1; color: #55574d; font: 11px/1.25 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; white-space: nowrap; pointer-events: none; visibility: hidden; }
+.screen-control:focus-visible .screen-control-label { visibility: visible; }
+@media (hover: hover) { .screen-control:hover .screen-control-label { visibility: visible; } }
 .finder-scale { position: absolute; left: 0; top: 0; transform-origin: top left; }
 .crt-raster--live { background: #fff; box-shadow: none; }
 .crt-raster--live > .finder-scale { color: #000; }

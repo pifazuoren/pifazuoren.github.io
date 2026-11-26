@@ -7,8 +7,11 @@ import type { MacintoshView } from './hardware/geometry';
 import { useReadingProgress } from './hooks/useReadingProgress';
 
 const legacyWindows = new Map([['blog', 'notes'], ['interests', 'about']]);
-const initialOpen = new URLSearchParams(window.location.search).get('open')
+const entryParams = new URLSearchParams(window.location.search);
+const initialOpen = entryParams.get('open')
   ?.split(',').map(key => key.trim().toLowerCase()).map(key => legacyWindows.get(key) ?? key) ?? [];
+const opensDocument = (initialOpen.includes('photography') && entryParams.has('roll'))
+  || (initialOpen.includes('notes') && entryParams.has('note'));
 const screenCenter = (hardware.raster.y + hardware.raster.height / 2) / hardware.viewBox.width;
 const closeUpCenter = 0.52;
 
@@ -17,7 +20,7 @@ function ReturnIcon() {
 }
 
 export default function App() {
-  const [view, setView] = useState<MacintoshView>('overview');
+  const [view, setView] = useState<MacintoshView>(opensDocument ? 'focus' : 'overview');
   const viewport = useRef<HTMLElement>(null);
   const control = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -91,8 +94,9 @@ export default function App() {
         aria-label={focused ? '返回机身' : '放大屏幕'} title={focused ? '返回机身 · Esc' : '放大屏幕'}
         aria-pressed={focused} onClick={() => focused ? returnToMachine() : changeView('focus')}>
         {focused ? <ReturnIcon/> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M4 4l6 6m10-6-6 6M4 20l6-6m10 6-6-6"/></svg>}
+        <span className="screen-control-label" aria-hidden="true">{focused ? '返回机身 · Esc' : '放大屏幕'}</span>
       </button>
-      {closeUp && <button className="screen-control camera-return" type="button" aria-label="返回机身" title="返回机身 · Esc" onClick={returnToMachine}><ReturnIcon/></button>}
+      {closeUp && <button className="screen-control camera-return" type="button" aria-label="返回机身" title="返回机身 · Esc" onClick={returnToMachine}><ReturnIcon/><span className="screen-control-label" aria-hidden="true">返回机身 · Esc</span></button>}
       <MacintoshHardware ref={machine} view={view}>
         <FinderDesktop viewKey={view} initialOpen={initialOpen} onOpenDisk={() => { if (view === 'overview') changeView('close-up'); }}/>
       </MacintoshHardware>

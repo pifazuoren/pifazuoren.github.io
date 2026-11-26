@@ -58,6 +58,14 @@ async function hidden(page, id) {
   await windowFor(page, id).waitFor({ state: 'hidden' });
 }
 
+async function openReadingNote(page) {
+  const notes = contentFor(page, 'notes');
+  if (!await notes.locator('.note-document').count()) {
+    await notes.getByRole('link', { name: 'Desk Notes Opens', exact: true })[page.viewportSize().width < 600 ? 'tap' : 'click']();
+  }
+  await notes.locator('.note-document').waitFor();
+}
+
 async function metrics(page) {
   return desktop(page).evaluate(el => {
     const box = node => {
@@ -118,7 +126,9 @@ async function assertMachineOnlyExterior(page) {
   assert.deepEqual(text, [], 'All visible homepage text belongs inside the Finder screen');
   assert.equal(await page.locator('.page-header,.page-footer,.exhibit-copy,.review-controls,figcaption').count(), 0, 'Old exterior labels and controls are removed');
   const control = page.getByRole('button', { name: '放大屏幕', exact: true });
-  assert.equal((await control.innerText()).trim(), '', 'Modern focus control is icon-only');
+  assert.equal(await control.locator('svg').count(), 1, 'Focus control keeps its compact icon');
+  const label = await control.locator('.screen-control-label').evaluate(el => ({ visible: getComputedStyle(el).visibility === 'visible', engaged: el.parentElement.matches(':hover,:focus-visible') }));
+  assert.ok(!label.visible || label.engaged, 'Exterior control text is only shown on hover or keyboard focus');
   const machine = await page.getByTestId('macintosh').boundingBox();
   const viewport = page.viewportSize();
   assert.ok(machine.x >= 0 && machine.y >= 0 && machine.x + machine.width <= viewport.width + .5 && machine.y + machine.height <= viewport.height + .5, 'Complete machine fits the viewport');
@@ -142,6 +152,12 @@ async function assertSixDiskItems(page) {
   assert.deepEqual(actual, [...expectedDiskItems].sort(), 'Macintosh contains exactly the six supported homepage items');
   assert.equal(await windowFor(page, 'macintosh').count(), 1, 'Opening the disk does not duplicate its window');
   for (const id of expectedDiskItems) assert.ok(await iconFor(page, id).isVisible(), `Disk item ${id} is visible`);
+  assert.equal(await page.getByTestId('finder-welcome').count(), 0, 'First-visit hint leaves no permanent folder message');
+  for (const [id, kind] of [['photography', 'film'], ['notes', 'notes']]) {
+    const icon = iconFor(page, id).locator('svg');
+    assert.equal(await icon.getAttribute('data-icon-kind'), kind, `${id} has its own original pixel icon`);
+    assert.equal(await icon.getAttribute('viewBox'), '0 0 32 32', 'File icons share the same pixel grid');
+  }
   assert.equal(await windowFor(page, 'macintosh').locator('.finder-window-info:visible').count(), 0, 'Macintosh has no visible status row');
   assert.doesNotMatch(await windowFor(page, 'macintosh').innerText(), /6 items|400K disk|轻点打开|双击打开\s*·\s*Enter/, 'Disk counts, capacity, and opening hints are not displayed');
 }
@@ -305,6 +321,7 @@ async function closeUpScrollRoundTrip(page, name, entry) {
     await check(`${name}: Notes scrolls before the surrounding chassis while it has room`, async () => {
       await iconFor(page, 'notes')[touch ? 'tap' : 'dblclick']();
       await shown(page, 'notes');
+      await openReadingNote(page);
       await settle(page);
       const content = contentFor(page, 'notes');
       const before = await content.evaluate(el => ({ top: el.scrollTop, maximum: el.scrollHeight - el.clientHeight }));
@@ -418,6 +435,7 @@ async function desktopBehavior(page, entry) {
   await closeFor(page, 'about').click();
   await iconFor(page, 'notes').dblclick();
   await shown(page, 'notes');
+  await openReadingNote(page);
   const notesHandle = await contentFor(page, 'notes').elementHandle();
 
   await check('Focus/return preserves the same window and document reading position', async () => {
@@ -468,6 +486,7 @@ async function desktopBehavior(page, entry) {
 async function mobileReadingRoundTrip(page) {
   await iconFor(page, 'notes').tap();
   await shown(page, 'notes');
+  await openReadingNote(page);
   await settle(page);
   const content = contentFor(page, 'notes');
   const handle = await content.elementHandle();
@@ -521,6 +540,13 @@ async function smallerViewportBehavior(page, name, width, height, entry) {
   await settle(page);
   entry.closeUp = await assertCloseUp(page, entry.hardware, entry.originalShell);
   await save(page, `${name}-close-up-${width}x${height}.png`);
+  if (touch) {
+    await page.getByRole('menuitem', { name: 'File', exact: true }).tap();
+    await page.getByRole('menu', { name: 'File menu', exact: true }).waitFor();
+    await page.getByRole('menuitem', { name: 'View', exact: true }).tap();
+    await page.getByRole('menu', { name: 'View menu', exact: true }).waitFor();
+    await page.keyboard.press('Escape');
+  }
   const desktopHandle = await desktop(page).elementHandle();
   await page.getByRole('button', { name: '放大屏幕', exact: true })[touch ? 'tap' : 'click']();
   await page.locator('.focus-mode').waitFor();
@@ -620,6 +646,38 @@ async function zoomInputAndMotionRegression() {
 }
 
 try {
+  await check('First-visit CRT hint, transient enlargement label, and Space opening', async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(); currentPage = page;
+    await page.goto(baseURL, { waitUntil: 'networkidle' }); await settle(page);
+    const hint = page.getByTestId('finder-welcome');
+    assert.ok(await hint.isVisible(), 'New visitors get one light entry clue');
+    const bounds = await hint.boundingBox(), crt = await desktop(page).boundingBox();
+    assert.ok(bounds.x >= crt.x && bounds.y >= crt.y && bounds.x + bounds.width <= crt.x + crt.width && bounds.y + bounds.height <= crt.y + crt.height, 'The entry clue stays inside the CRT');
+    const zoom = page.getByRole('button', { name: '放大屏幕', exact: true });
+    assert.equal(await zoom.locator('.screen-control-label').evaluate(el => getComputedStyle(el).visibility), 'hidden');
+    await zoom.hover();
+    assert.equal(await zoom.locator('.screen-control-label').evaluate(el => getComputedStyle(el).visibility), 'visible');
+    await page.mouse.move(0, 0); await page.keyboard.press('Tab');
+    assert.ok(await zoom.evaluate(el => el.matches(':focus-visible')));
+    assert.equal(await zoom.locator('.screen-control-label').evaluate(el => getComputedStyle(el).visibility), 'visible');
+    await iconFor(page, 'macintosh').focus(); await iconFor(page, 'macintosh').press('Space');
+    await shown(page, 'macintosh'); await settle(page); await assertSixDiskItems(page);
+    assert.equal(await zoom.locator('.screen-control-label').evaluate(el => getComputedStyle(el).visibility), 'hidden', 'Label hides when hover and keyboard focus leave');
+    await openMenu(page, 'View');
+    await page.getByRole('menuitemradio', { name: 'by Name', exact: true }).click();
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-menu')), 'View', 'Changing file view restores menu focus');
+    await page.goto(baseURL, { waitUntil: 'networkidle' }); await settle(page);
+    assert.equal(await hint.count(), 0, 'Returning visitors no longer see the entry clue');
+    await page.evaluate(() => localStorage.removeItem('macintosh-finder-entered'));
+    await page.goto(`${baseURL}/?open=unknown`, { waitUntil: 'networkidle' }); await settle(page);
+    assert.ok(await hint.isVisible(), 'An invalid deep link still offers the entry clue');
+    await page.goto(`${baseURL}/?open=about`, { waitUntil: 'networkidle' }); await settle(page);
+    assert.equal(await hint.count(), 0, 'A valid direct link opens without a tutorial');
+    await page.goto(baseURL, { waitUntil: 'networkidle' }); await settle(page);
+    assert.equal(await hint.count(), 0, 'A direct-link visitor is remembered when returning home');
+    await context.close(); currentPage = undefined;
+  });
   for (const [name, width, height] of [['desktop', 1440, 900], ['laptop', 1280, 800], ['mobile', 390, 844]]) {
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: name === 'mobile', hasTouch: name === 'mobile', reducedMotion: 'reduce' });
     const page = await context.newPage();

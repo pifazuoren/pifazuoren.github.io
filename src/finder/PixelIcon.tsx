@@ -1,4 +1,4 @@
-export type PixelIconKind = 'disk' | 'folder' | 'document' | 'trash' | 'apple';
+export type PixelIconKind = 'disk' | 'folder' | 'document' | 'film' | 'notes' | 'trash' | 'apple';
 
 type Props = { kind: PixelIconKind; size?: number };
 
@@ -12,6 +12,7 @@ export function PixelIcon({ kind, size = 32 }: Props) {
       width={size}
       height={size}
       viewBox="0 0 32 32"
+      data-icon-kind={kind}
       fill="none"
       shapeRendering="crispEdges"
       aria-hidden="true"
@@ -38,6 +39,22 @@ export function PixelIcon({ kind, size = 32 }: Props) {
           <path d="M7 2H20L26 8V29H7Z" fill="#fff" />
           <path d="M7 2H20L26 8V29H7ZM20 2V8H26" stroke="currentColor" strokeWidth="2" />
           <path d="M11 12H22M11 16H22M11 20H22M11 24H19" stroke="currentColor" strokeWidth="1" />
+        </>
+      )}
+      {kind === 'film' && (
+        <>
+          <path d="M2 5H30V27H2Z" fill="currentColor" />
+          <path d="M4 7H7V9H4ZM9 7H12V9H9ZM14 7H17V9H14ZM19 7H22V9H19ZM24 7H27V9H24ZM4 23H7V25H4ZM9 23H12V25H9ZM14 23H17V25H14ZM19 23H22V25H19ZM24 23H27V25H24ZM5 11H14V21H5ZM17 11H27V21H17Z" fill="#fff" />
+          <path d="M7 12H9V14H7ZM6 20V17H8V15H10V17H12V18H13V20ZM18 20V17H20V15H22V17H24V16H26V20Z" fill="currentColor" />
+        </>
+      )}
+      {kind === 'notes' && (
+        <>
+          <path d="M8 7H29V30H8Z" fill="currentColor" />
+          <path d="M9 8H28V29H9Z" fill="#fff" />
+          <path d="M4 3H26V28H4Z" fill="currentColor" />
+          <path d="M6 5H24V26H6Z" fill="#fff" />
+          <path d="M8 1H10V7H8ZM14 1H16V7H14ZM20 1H22V7H20ZM6 9H24V10H6ZM9 13H21V14H9ZM9 17H21V18H9ZM9 21H18V22H9Z" fill="currentColor" />
         </>
       )}
       {kind === 'trash' && (
