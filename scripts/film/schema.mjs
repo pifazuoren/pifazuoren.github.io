@@ -37,9 +37,21 @@ function recordedDate(value, where, publicOnly) {
     : value.precision === 'month' ? `${value.value}-${String(days).padStart(2, '0')}` : lower;
   return { lower, upper };
 }
+function labDate(value, where) {
+  if (typeof value !== 'string' || !/^(?:\d{4}-)?\d{2}-\d{2}$/.test(value)) fail(where, 'expected YYYY-MM-DD or MM-DD');
+  if (value.length === 10) {
+    recordedDate({ value, precision: 'day' }, where, false);
+    return;
+  }
+  const [month, day] = value.split('-').map(Number);
+  // Without a supplied year, February 29 remains possible; never infer a year.
+  const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1] ?? 0;
+  if (day < 1 || day > days) fail(where, 'invalid calendar date');
+}
 function commonRoll(roll, where, publicOnly) {
   id(roll.id, `${where}.id`); text(roll.title, `${where}.title`);
   for (const field of ['camera', 'lens', 'note', 'coverPhotoId']) text(roll[field], `${where}.${field}`, true);
+  if (roll.labDate !== undefined) labDate(roll.labDate, `${where}.labDate`);
   if (roll.places !== undefined) {
     if (!Array.isArray(roll.places)) fail(`${where}.places`, 'expected an array');
     roll.places.forEach((place, index) => text(place, `${where}.places[${index}]`));
@@ -102,7 +114,7 @@ export function validateCatalogData(catalog, { source = false, demo = false } = 
       if (!['draft', 'published'].includes(roll.publication)) fail(`${where}.publication`, 'expected draft or published');
       if (!['user-film', 'demo-illustration'].includes(roll.provenance)) fail(`${where}.provenance`, 'unknown source provenance');
     } else {
-      keys(roll, ['id', 'title', 'archiveNo', 'provenance', 'shootingPeriod', 'places', 'camera', 'lens', 'film', 'note', 'coverPhotoId', 'photos'], where);
+      keys(roll, ['id', 'title', 'archiveNo', 'provenance', 'shootingPeriod', 'labDate', 'places', 'camera', 'lens', 'film', 'note', 'coverPhotoId', 'photos'], where);
       if (roll.provenance !== modeProvenance(demo)) fail(`${where}.provenance`, `expected ${modeProvenance(demo)}`);
       if (!roll.photos.length) fail(`${where}.photos`, 'public rolls cannot be empty');
     }
@@ -133,7 +145,7 @@ export function validateCatalogData(catalog, { source = false, demo = false } = 
 
 export function pick(object, fields) { return Object.fromEntries(fields.filter(field => object[field] !== undefined).map(field => [field, object[field]])); }
 export function publicRollMetadata(roll) {
-  const result = pick(roll, ['id', 'title', 'archiveNo', 'provenance', 'places', 'camera', 'lens', 'note']);
+  const result = pick(roll, ['id', 'title', 'archiveNo', 'provenance', 'labDate', 'places', 'camera', 'lens', 'note']);
   if (roll.film) result.film = pick(roll.film, ['stock', 'exposures', 'boxIso', 'exposureIndex']);
   if (roll.shootingPeriod) {
     result.shootingPeriod = pick(roll.shootingPeriod, ['label']);

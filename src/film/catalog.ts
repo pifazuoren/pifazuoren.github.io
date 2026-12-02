@@ -32,6 +32,8 @@ export interface PublishedRoll {
   provenance: 'user-film';
   archiveNo?: string;
   shootingPeriod?: { start?: RecordedDate; end?: RecordedDate; label?: string };
+  /** User-recorded lab processing date: YYYY-MM-DD or MM-DD when the year is unknown. */
+  labDate?: string;
   places?: string[];
   camera?: string;
   lens?: string;

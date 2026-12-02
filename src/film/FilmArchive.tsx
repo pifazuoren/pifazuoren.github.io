@@ -254,7 +254,7 @@ export function FilmArchive({ open, viewKey }: Props) {
   </div>;
   const rollMeta = currentRoll && [currentRoll.film?.stock,
     currentRoll.film?.exposures ? `${currentRoll.film.exposures} exp` : undefined,
-    compactPeriodLabel(currentRoll)].filter(Boolean).join(' · ');
+    compactPeriodLabel(currentRoll), currentRoll.labDate ? `冲扫 ${currentRoll.labDate}` : undefined].filter(Boolean).join(' · ');
   const hasRolls = rolls.length > 0;
   const hasDirectory = hasRolls || filmStockCovers.length > 0;
   const showingDirectory = directoryOpen && hasDirectory;

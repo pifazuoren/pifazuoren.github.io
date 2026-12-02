@@ -9,6 +9,8 @@
   "sourceNotes": [],
   "inferredCovers": [],
   "matchedCoverIds": [
+    "crystal-film-5207",
+    "crystal-film-5219",
     "crystal-film-5294",
     "fuji-pro400h",
     "kodak-gold-200"
@@ -19,6 +21,30 @@
       "rollId": "yunnan-1103-5294",
       "stock": "5294",
       "coverId": "crystal-film-5294"
+    },
+    {
+      "mode": "production",
+      "rollId": "5207-2024-1020",
+      "stock": "5207",
+      "coverId": "crystal-film-5207"
+    },
+    {
+      "mode": "production",
+      "rollId": "gold-200-2025-0213",
+      "stock": "Kodak Gold 200",
+      "coverId": "kodak-gold-200"
+    },
+    {
+      "mode": "production",
+      "rollId": "5219-2025-0214",
+      "stock": "5219",
+      "coverId": "crystal-film-5219"
+    },
+    {
+      "mode": "production",
+      "rollId": "5207-2026-0930",
+      "stock": "5207",
+      "coverId": "crystal-film-5207"
     },
     {
       "mode": "demo",
@@ -61,16 +87,8 @@
       "stock": "Crystal 50D / 5203"
     },
     {
-      "id": "crystal-film-5207",
-      "stock": "Crystal 250D / 5207"
-    },
-    {
       "id": "crystal-film-5213",
       "stock": "Crystal 200T / 5213"
-    },
-    {
-      "id": "crystal-film-5219",
-      "stock": "Crystal 500T / 5219"
     },
     {
       "id": "crystal-film-5222",

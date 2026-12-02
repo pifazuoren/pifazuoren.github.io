@@ -6,7 +6,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { importFilm } from './importer.mjs';
 import { validateFilm } from './validator.mjs';
-import { imageVariants, publicPhotoMetadata, validateCatalogData } from './schema.mjs';
+import { imageVariants, publicPhotoMetadata, publicRollMetadata, validateCatalogData } from './schema.mjs';
 import { jsonText, sha256 } from './io.mjs';
 
 async function colorFixture(file, width, height, orientation = 1) {
@@ -52,8 +52,8 @@ test('D01–D08: real image import, deterministic reuse, privacy, failure preser
       photo('frame-portrait', 'portrait.jpg', 10, { frameNo: '03' }),
       photo('frame-panorama', 'panorama.jpg', 30, { scanNo: '0040' }),
       photo('private-frame', 'unavailable-draft.jpg', 40, { publication: 'draft', caption: 'PRIVATE DRAFT DESCRIPTION' }),
-    ], { archiveNo: '024', note: 'Public test note', shootingPeriod: { start: { value: '2026', precision: 'year' }, end: { value: '2026-11', precision: 'month' }, label: 'Approximate period' }, film: { stock: 'Test fixture', exposures: 36, boxIso: 100, exposureIndex: 200 } }),
-    roll('roll-b', [photo('small-image', 'second/scan.jpg', 5)]),
+    ], { archiveNo: '024', labDate: '2026-11-24', note: 'Public test note', shootingPeriod: { start: { value: '2026', precision: 'year' }, end: { value: '2026-11', precision: 'month' }, label: 'Approximate period' }, film: { stock: 'Test fixture', exposures: 36, boxIso: 100, exposureIndex: 200 } }),
+    roll('roll-b', [photo('small-image', 'second/scan.jpg', 5)], { labDate: '11-03' }),
     roll('private-roll', [photo('private-roll-frame', 'missing-private.jpg', 1)], { publication: 'draft', note: 'PRIVATE ROLL NOTE' }),
     roll('empty-roll', [photo('only-draft', 'missing-draft.jpg', 1, { publication: 'draft' })]),
     roll('demo-roll', [photo('demo-image', 'second/scan.jpg', 1)], { provenance: 'demo-illustration' }),
@@ -69,6 +69,8 @@ test('D01–D08: real image import, deterministic reuse, privacy, failure preser
     assert.deepEqual(catalog.rolls[0].photos.map(item => item.id), ['frame-portrait', 'frame-landscape', 'frame-panorama']);
     assert.equal(catalog.rolls[0].coverPhotoId, 'frame-portrait');
     assert.equal(catalog.rolls[0].archiveNo, '024');
+    assert.equal(catalog.rolls[0].labDate, '2026-11-24');
+    assert.equal(catalog.rolls[1].labDate, '11-03', 'an unknown lab-date year stays unknown after import');
     assert.equal(catalog.rolls[0].film.exposures, 36);
     assert.equal(catalog.rolls[0].photos.length, 3);
     assert.equal(catalog.rolls[0].photos[0].frameNo, '03');
@@ -242,5 +244,31 @@ test('scan numbers are optional explicit strings and preserve leading zeros inde
   for (const invalid of [38, '', '  ', null]) {
     item.scanNo = invalid;
     assert.throws(() => validateCatalogData(source, { source: true }), /photo\[scan\].scanNo: expected a non-empty string/);
+  }
+});
+
+test('roll lab dates retain supplied precision and validate real dates in source and public catalogs', () => {
+  const scan = photo('scan', 'scan.jpg', 1, { scannedAt: { value: '2026-11-24', precision: 'day' } });
+  const sourceRoll = roll('lab', [scan]);
+  const source = { schemaVersion: 1, rolls: [sourceRoll] };
+  const color = { path: 'film/generated/lab/scan/0123456789abcdef0123-color-100x100.webp', width: 100, height: 100 };
+  const mono = { ...color, path: 'film/generated/lab/scan/0123456789abcdef0123-mono-100x100.png' };
+  const publicCatalog = () => ({ schemaVersion: 1, rolls: [{ ...publicRollMetadata(sourceRoll), photos: [{
+    ...publicPhotoMetadata(scan), colorThumbnail: color, monochromeThumbnail: mono, display: color, responsive: [color],
+  }] }] });
+  assert.doesNotThrow(() => validateCatalogData(source, { source: true }));
+  assert.equal(publicRollMetadata(sourceRoll).labDate, undefined, 'no lab date is inferred from photo scannedAt');
+  for (const valid of ['11-03', '02-29', '2026-12-02', '2024-02-29', '2000-02-29']) {
+    sourceRoll.labDate = valid;
+    assert.doesNotThrow(() => validateCatalogData(source, { source: true }), valid);
+    const published = publicCatalog();
+    assert.equal(published.rolls[0].labDate, valid);
+    assert.equal(published.rolls[0].photos[0].scannedAt, undefined);
+    assert.doesNotThrow(() => validateCatalogData(published), valid);
+  }
+  for (const invalid of ['', null, 1103, '11-3', '2026-11', ' 11-03', '11-03 ', '00-03', '13-01', '11-00', '04-31', '02-30', '2026-02-29', '1900-02-29', '0000-01-01']) {
+    sourceRoll.labDate = invalid;
+    assert.throws(() => validateCatalogData(source, { source: true }), /roll\[lab\].labDate:/, String(invalid));
+    assert.throws(() => validateCatalogData(publicCatalog()), /roll\[lab\].labDate:/, String(invalid));
   }
 });
